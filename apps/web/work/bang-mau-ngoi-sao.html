@@ -1,0 +1,96 @@
+<section id="ngoi-sao-palette" lang="vi" aria-label="Bảng màu đề xuất cho Ngôi Sao Giáo Lý">
+  <style>
+    #ngoi-sao-palette {
+      --paper: #fffcf5;
+      --white: #ffffff;
+      --ink: #263248;
+      --muted-ink: #52617a;
+      --outline: #d6dfea;
+      --violet: #6246ea;
+      --violet-soft: #eee8ff;
+      --violet-ink: #403296;
+      --focus: #5139c6;
+      --sky: #d8f4ff;
+      --sky-ink: #174d76;
+      --lime: #d2f7a8;
+      --lime-ink: #245b12;
+      --lime-edge: #568d25;
+      --coral: #ffdace;
+      --coral-ink: #a12f25;
+      --coral-edge: #bb503c;
+      --gold: #ffc94a;
+      --gold-ink: #614000;
+      color-scheme: light;
+      background: var(--paper);
+      color: var(--ink);
+      box-sizing: border-box;
+      padding: clamp(16px, 4vw, 28px);
+      border-radius: 16px;
+      font: 1rem/1.45 Nunito, system-ui, sans-serif;
+    }
+    #ngoi-sao-palette h2 { margin: 0 0 12px; font-size: 1.25rem; }
+    #ngoi-sao-palette .palette-colors,
+    #ngoi-sao-palette .palette-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    #ngoi-sao-palette .palette-colors {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+      margin-bottom: 24px;
+    }
+    #ngoi-sao-palette .palette-colors li,
+    #ngoi-sao-palette .palette-tiles li {
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid var(--edge, transparent);
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+    }
+    #ngoi-sao-palette .palette-tiles li { gap: 8px; padding: 14px; }
+    #ngoi-sao-palette .palette-tiles strong { font-size: 1.125rem; color: var(--ink); }
+    #ngoi-sao-palette .palette-icon {
+      display: grid;
+      place-items: center;
+      inline-size: 30px;
+      block-size: 30px;
+      background: var(--white);
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-weight: 800;
+    }
+    #ngoi-sao-palette .tone-primary { --fill: var(--violet); --text: var(--white); }
+    #ngoi-sao-palette .tone-selected { --fill: var(--violet-soft); --text: var(--violet-ink); --edge: var(--focus); }
+    #ngoi-sao-palette .tone-sky { --fill: var(--sky); --text: var(--sky-ink); }
+    #ngoi-sao-palette .tone-correct { --fill: var(--lime); --text: var(--lime-ink); --edge: var(--lime-edge); }
+    #ngoi-sao-palette .tone-review { --fill: var(--coral); --text: var(--coral-ink); --edge: var(--coral-edge); }
+    #ngoi-sao-palette .tone-gold { --fill: var(--gold); --text: var(--gold-ink); }
+    #ngoi-sao-palette .tone-pending { --fill: var(--white); --text: var(--muted-ink); --edge: var(--outline); }
+    #ngoi-sao-palette .tone-paper { --fill: var(--paper); --text: var(--ink); --edge: var(--outline); }
+    #ngoi-sao-palette code { color: inherit; font-size: 0.8rem; }
+  </style>
+  <h2>Bảng màu</h2>
+  <ul class="palette-colors">
+    <li class="tone-primary"><strong>Tím lam · Nút chính</strong><code>#6246EA / #FFFFFF</code></li>
+    <li class="tone-selected"><strong>Tím nhạt · Đang chọn</strong><code>#EEE8FF / #403296</code></li>
+    <li class="tone-sky"><strong>Xanh trời · Giới thiệu</strong><code>#D8F4FF / #174D76</code></li>
+    <li class="tone-correct"><strong>Xanh lá · Trả lời đúng</strong><code>#D2F7A8 / #245B12</code></li>
+    <li class="tone-review"><strong>San hô · Cần xem lại</strong><code>#FFDACE / #A12F25</code></li>
+    <li class="tone-gold"><strong>Vàng nắng · Phần thưởng</strong><code>#FFC94A / #614000</code></li>
+    <li class="tone-paper"><strong>Kem · Nền trang</strong><code>#FFFCF5 / #263248</code></li>
+    <li class="tone-pending"><strong>Trắng · Chưa trả lời</strong><code>#FFFFFF / #52617A</code></li>
+  </ul>
+  <h2>Danh sách câu hỏi</h2>
+  <ul class="palette-tiles">
+    <li class="tone-correct"><span class="palette-icon" aria-hidden="true">✓</span><strong>Câu 1</strong><span>Trả lời đúng</span></li>
+    <li class="tone-review"><span class="palette-icon" aria-hidden="true">×</span><strong>Câu 2</strong><span>Cần xem lại</span></li>
+    <li class="tone-review"><span class="palette-icon" aria-hidden="true">×</span><strong>Câu 4</strong><span>Cần xem lại</span></li>
+    <li class="tone-correct"><span class="palette-icon" aria-hidden="true">✓</span><strong>Câu 5</strong><span>Trả lời đúng</span></li>
+  </ul>
+</section>

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Give the web app a paper-inspired theme with brighter quiz states and Vietnamese-friendly typography.
+- Use a consistent scale effect when hovering over web controls.
+- Place the answer and skip actions on the same row.
+- Use a fixed-label privacy switch on the quiz result page, apart from review and ranking links.
+- Add a top-three podium and restyle the leaderboard standings.
+- Add an account sidebar with results, editable profile, and sign-out, plus the account name in the header.
+- Anchor the footer to the bottom of short pages.
+- Keep sign-in to email and password and remove the leaderboard link from guest account forms.
+
 - Add the `@gdhd-trunghai/ui` workspace package for shared UI components and styles.
 
 ## 0.1.0

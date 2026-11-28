@@ -165,7 +165,32 @@ coverage:
   rolesUnassigned: 5
 ---
 
-# Design System Inspired by Duolingo
+# Ngôi Sao Giáo Lý design system
+
+## Current web app
+
+The app uses a bright notebook style. Reuse the tokens in `apps/web/app/app.css` for color, typography, and spacing.
+
+| Role | Surface | Ink or detail |
+| --- | --- | --- |
+| Page and sheets | `#FBF8EC`, `#FFFFFF` | `#263248`, muted `#52617A`, decorative border `#D6DFEA` |
+| Primary action and selection | `#6A4FF5`, `#F1EBFF` | White on violet, `#403296` on lavender, focus `#5139C6` |
+| Account and quiz introductions | `#CCF3FF` | `#263248` or `#174D76` |
+| Correct answer | `#D9FF9C` | `#245B12`, edge `#568D25` |
+| Needs review | `#FFDDCB` | `#A12F25`, edge `#BB503C` |
+| Score, reward, and brand mark | `#FFD65C` | `#614000` |
+
+- Use Lora 700 for page and section headings. Use Be Vietnam Pro 400 for reading and 600 for controls and labels.
+- Use faint ruling on introduction sheets. Give introduction and result sheets a folded corner and a small offset shadow.
+- Give question cards a thicker top edge. Use one semantic palette for cards, graded answers, and feedback. Pair status colors with labels and use symbols on cards.
+- Use two question columns below 768px and three from 768px. Keep a single main content column.
+- Keep visible keyboard focus, 50px minimum button height, and labeled controls. Use Lucide outline icons for new interface actions.
+- Scale enabled controls to 102% over 140ms when the pointer supports hover and reduced motion is off.
+- Use violet for primary actions and progress, deep violet for links, and lavender for selected answers, results, and the footer.
+
+## Duolingo reference
+
+The front matter and numbered sections below document the historical design reference. The current app follows the guidance above.
 
 ## 1. Visual Theme & Atmosphere
 

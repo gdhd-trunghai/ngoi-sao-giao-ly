@@ -1,0 +1,31 @@
+import type { JSX } from 'react';
+import { Link } from 'react-router';
+
+import { useDemo } from './DemoLayout';
+import { demoScenes } from './scenes';
+
+function renderScene(scene: (typeof demoScenes)[number]) {
+  return (
+    <section className="demo-group flow" key={scene.label}>
+      <h2>{scene.label}</h2>
+      <ul>
+        {scene.pages.map((page) => <li key={page.path}><Link to={page.path}>{page.label}</Link></li>)}
+      </ul>
+    </section>
+  );
+}
+
+export default function DemoIndex(): JSX.Element {
+  const { reset } = useDemo();
+
+  return (
+    <main className="page page-narrow">
+      <div className="section-heading flow">
+        <h1>Danh mục demo</h1>
+        <p>Mở từng màn hình với dữ liệu mẫu hoặc làm thử từ danh sách câu hỏi.</p>
+        <Link className="button button-primary" to="/cau-hoi" onClick={reset}>Mở bài làm mẫu</Link>
+      </div>
+      {demoScenes.map(renderScene)}
+    </main>
+  );
+}

@@ -1,0 +1,185 @@
+<section id="ngoi-sao-paper" lang="vi" aria-label="Ngôi Sao Giáo Lý với phong cách giấy">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=Lora:wght@700&amp;display=swap">
+  <style>
+    #ngoi-sao-paper {
+      --paper: #fffef8;
+      --white: #ffffff;
+      --ink: #263248;
+      --secondary: #52617a;
+      --line: #d6dfea;
+      --violet: #6a4ff5;
+      --lavender: #f1ebff;
+      --violet-ink: #403296;
+      --focus: #5139c6;
+      --sky: #ccf3ff;
+      --sky-ink: #174d76;
+      --lime: #d9ff9c;
+      --lime-ink: #245b12;
+      --lime-edge: #568d25;
+      --coral: #ffddcb;
+      --coral-ink: #a12f25;
+      --coral-edge: #bb503c;
+      --gold: #ffd65c;
+      --gold-ink: #614000;
+      --font-heading: Lora, Georgia, serif;
+      --font-content: "Be Vietnam Pro", system-ui, sans-serif;
+      --radius: .75rem;
+      --rule: color-mix(in srgb, var(--sky-ink) 10%, transparent);
+      --shadow: color-mix(in srgb, var(--ink) 11%, transparent);
+      color-scheme: light;
+      color: var(--ink);
+      background: var(--paper);
+      padding: clamp(1rem, 4vw, 2.25rem);
+      border-radius: var(--radius);
+      font: 1rem/1.5 var(--font-content);
+    }
+    #ngoi-sao-paper :where(h1, h2, p, ol) { margin: 0; }
+    #ngoi-sao-paper :is(h1, h2) { font-family: var(--font-heading); font-weight: 700; }
+    #ngoi-sao-paper strong { font-weight: 600; }
+    #ngoi-sao-paper .sheet {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      justify-items: start;
+      gap: .625rem;
+      padding: clamp(1rem, 4vw, 1.75rem);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius) var(--radius) 0 var(--radius);
+      background-color: var(--sky);
+      background-image: repeating-linear-gradient(transparent 0 1.45rem, var(--rule) 1.45rem 1.5rem);
+      box-shadow: .25rem .3rem 0 var(--lavender);
+    }
+    #ngoi-sao-paper .sheet::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 auto;
+      inline-size: 1.25rem;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--rule) 50%, var(--paper) 50%);
+    }
+    #ngoi-sao-paper .sheet h1 {
+      max-inline-size: 16ch;
+      font-size: clamp(1.85rem, 5.5vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -.02em;
+    }
+    #ngoi-sao-paper .sheet p { max-inline-size: 34ch; }
+    #ngoi-sao-paper .sheet .group { color: var(--sky-ink); font-size: .875rem; font-weight: 600; }
+    #ngoi-sao-paper .paper-action {
+      display: inline-flex;
+      align-items: center;
+      gap: .625rem;
+      padding: .625rem 1rem;
+      min-block-size: 2.75rem;
+      border-radius: .625rem;
+      color: var(--white);
+      background: var(--violet);
+      box-shadow: 0 .2rem 0 var(--violet-ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #ngoi-sao-paper .paper-action:hover { text-decoration: underline; }
+    #ngoi-sao-paper .paper-action:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    #ngoi-sao-paper .progress-note {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: .5rem 1rem;
+      margin-block: 1.5rem;
+    }
+    #ngoi-sao-paper .progress-note p { color: var(--secondary); }
+    #ngoi-sao-paper .progress-note strong { color: var(--ink); }
+    #ngoi-sao-paper .progress-note .score-note {
+      padding: .25rem .625rem;
+      border-radius: .375rem .375rem .15rem .375rem;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-weight: 600;
+    }
+    #ngoi-sao-paper progress {
+      grid-column: 1 / -1;
+      inline-size: 100%;
+      block-size: .625rem;
+      accent-color: var(--violet);
+    }
+    #ngoi-sao-paper .question-list h2 { margin-block-end: .75rem; font-size: 1.25rem; }
+    #ngoi-sao-paper .question-list ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      padding: 0;
+      list-style: none;
+    }
+    #ngoi-sao-paper .question-list li {
+      display: grid;
+      align-content: start;
+      gap: .375rem;
+      padding: .75rem;
+      border: 1px solid var(--edge, var(--line));
+      border-block-start-width: .25rem;
+      border-radius: .3rem .3rem .625rem .625rem;
+      background: var(--fill, var(--white));
+      box-shadow: .15rem .2rem 0 var(--shadow);
+      color: var(--status, var(--secondary));
+      font-size: .875rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    #ngoi-sao-paper [data-status="correct"] { --fill: var(--lime); --edge: var(--lime-edge); --status: var(--lime-ink); }
+    #ngoi-sao-paper [data-status="review"] { --fill: var(--coral); --edge: var(--coral-edge); --status: var(--coral-ink); }
+    #ngoi-sao-paper .question-list strong { color: var(--ink); font-size: 1.05rem; }
+    #ngoi-sao-paper .question-list .stamp {
+      display: grid;
+      place-items: center;
+      inline-size: 1.65rem;
+      block-size: 1.65rem;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      background: var(--white);
+      font-size: 1rem;
+    }
+    #ngoi-sao-paper .question-preview {
+      display: none;
+      gap: .5rem;
+      margin-block-start: 1.5rem;
+      padding: 1rem;
+      background: var(--lavender);
+      color: var(--violet-ink);
+      border-inline-start: .25rem solid var(--violet);
+      border-radius: .25rem var(--radius) var(--radius) .25rem;
+    }
+    #ngoi-sao-paper .question-preview:target { display: grid; }
+    #ngoi-sao-paper .question-preview h2 { font-size: 1.15rem; }
+    #ngoi-sao-paper .question-preview a { color: var(--violet-ink); text-decoration: underline; }
+    @media (max-width: 480px) {
+      #ngoi-sao-paper .question-list ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <header class="sheet">
+    <p class="group">Gia Đình Hưng Đạo – Trung Hải</p>
+    <h1>Ngôi Sao Giáo Lý</h1>
+    <p>Chọn một câu để trả lời hoặc xem lại đáp án của em.</p>
+    <a class="paper-action" id="paper-continue" href="#paper-question-three">Tiếp tục làm bài <span aria-hidden="true">→</span></a>
+  </header>
+  <section class="progress-note" aria-label="Tiến độ làm bài">
+    <p><strong>4 / 6</strong> câu đã trả lời</p>
+    <p class="score-note"><span aria-hidden="true">★</span> 10 / 30 điểm</p>
+    <progress value="4" max="6" aria-label="Số câu đã trả lời">4 / 6</progress>
+  </section>
+  <section class="question-list" aria-labelledby="paper-questions-label">
+    <h2 id="paper-questions-label">Danh sách câu hỏi</h2>
+    <ol>
+      <li data-status="correct"><span class="stamp" aria-hidden="true">✓</span><strong>Câu 1</strong>Trả lời đúng</li>
+      <li data-status="review"><span class="stamp" aria-hidden="true">×</span><strong>Câu 2</strong>Cần xem lại</li>
+      <li><span class="stamp" aria-hidden="true">○</span><strong>Câu 3</strong>Chưa trả lời</li>
+      <li data-status="review"><span class="stamp" aria-hidden="true">×</span><strong>Câu 4</strong>Cần xem lại</li>
+      <li data-status="correct"><span class="stamp" aria-hidden="true">✓</span><strong>Câu 5</strong>Trả lời đúng</li>
+      <li><span class="stamp" aria-hidden="true">○</span><strong>Câu 6</strong>Chưa trả lời</li>
+    </ol>
+  </section>
+  <section class="question-preview" id="paper-question-three" aria-labelledby="paper-question-label">
+    <h2 id="paper-question-label">Câu 3</h2>
+    <p>Chúa Giêsu dạy các môn đệ đọc kinh nào?</p>
+    <a href="#paper-continue">Quay lại danh sách</a>
+  </section>
+</section>

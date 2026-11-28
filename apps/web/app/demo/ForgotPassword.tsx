@@ -2,10 +2,9 @@ import type { FormEvent, JSX } from 'react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 
-const forgotPasswordFeedback = {
-  'email-khong-hop-le': 'Hãy nhập email hợp lệ, ví dụ ten@example.com.',
-  'email-khong-ton-tai': 'Chưa có tài khoản nào dùng email này. Hãy kiểm tra lại hoặc đăng ký mới.',
-} as const;
+import { messages } from './messages';
+
+const forgotPasswordFeedback = messages.forgotPassword.feedback;
 
 type ForgotPasswordPreview = keyof typeof forgotPasswordFeedback;
 
@@ -27,36 +26,35 @@ export default function ForgotPassword(): JSX.Element {
     <main className="page page-account">
       <section className="account-intro">
         <div className="star-art" aria-hidden="true"><span>★</span></div>
-        <h1>Ngôi Sao Giáo Lý</h1>
-        <p>Quên mật khẩu cũng không sao. Em nhập email để nhận liên kết đặt lại mật khẩu.</p>
+        <h1>{messages.appName}</h1>
+        <p>{messages.forgotPassword.intro}</p>
       </section>
       <section className="account-panel" aria-labelledby="account-heading">
-        <h2 id="account-heading">Quên mật khẩu</h2>
+        <h2 id="account-heading">{messages.forgotPassword.title}</h2>
         {isSent ? (
           <>
             <p className="feedback" role="status">
-              Nếu email này đã đăng ký, em sẽ nhận được liên kết đặt lại mật khẩu trong ít phút.
-              Hãy kiểm tra cả thư mục thư rác.
+              {messages.forgotPassword.sent}
             </p>
             <Link className="button button-primary" to="/tai-khoan/dat-lai-mat-khau">
-              Mở trang đặt lại mật khẩu mẫu
+              {messages.forgotPassword.openSampleReset}
             </Link>
           </>
         ) : (
           <>
-            <p>Đây là bản demo, chưa có email nào được gửi đi.</p>
+            <p>{messages.forgotPassword.demoNote}</p>
             {error && <p className="feedback" role="alert">{error}</p>}
             <form className="flow" onSubmit={sendResetLink}>
               <label className="field">
-                Email
-                <input type="email" autoComplete="email" placeholder="ten@example.com" required />
+                {messages.common.email}
+                <input type="email" autoComplete="email" placeholder={messages.common.emailPlaceholder} required />
               </label>
-              <button className="button button-primary" type="submit">Gửi liên kết</button>
+              <button className="button button-primary" type="submit">{messages.forgotPassword.sendLink}</button>
             </form>
           </>
         )}
         <p className="account-switch">
-          Nhớ mật khẩu rồi? <Link to="/">Đăng nhập</Link>
+          {messages.forgotPassword.rememberedPassword} <Link to="/">{messages.common.signIn}</Link>
         </p>
       </section>
     </main>

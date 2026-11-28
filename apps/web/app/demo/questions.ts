@@ -1,3 +1,5 @@
+import { messages } from './messages';
+
 type Question = Readonly<{
   number: number;
   prompt: string;
@@ -54,11 +56,7 @@ export const sampleAnswers: Readonly<Record<number, string>> = {
   2: 'Nadarét',
 };
 
-export const statusLabels = {
-  pending: 'Chưa trả lời',
-  correct: 'Trả lời đúng',
-  incorrect: 'Cần xem lại',
-} as const;
+export const statusLabels = messages.status;
 
 export function answerStatus(answer: string | undefined, question: Question): keyof typeof statusLabels {
   if (answer === undefined) return 'pending';

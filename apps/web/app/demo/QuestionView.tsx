@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { useDemo } from './DemoLayout';
+import { messages } from './messages';
 import { answerStatus, maximumScore, questions, statusLabels } from './questions';
 
 type Question = (typeof questions)[number];
@@ -29,7 +30,7 @@ function QuestionChoices({ question, isUncertain }: Readonly<{ question: Questio
   return (
     <form className="flow" onSubmit={handleSubmit}>
       <fieldset className="choices" disabled={isAnswered || isUncertain}>
-        <legend className="visually-hidden">Đáp án cho câu {question.number}</legend>
+        <legend className="visually-hidden">{messages.question.answersLegend(question.number)}</legend>
         {question.options.map((option, index) => (
           <label
             className="choice"
@@ -46,36 +47,36 @@ function QuestionChoices({ question, isUncertain }: Readonly<{ question: Questio
             />
             <span className="choice-letter" aria-hidden="true">{optionLabels[index]}</span>
             <span>{option}</span>
-            {isAnswered && option === question.correct && <strong className="choice-note">Đáp án đúng</strong>}
-            {status === 'incorrect' && option === answer && <strong className="choice-note">Em đã chọn</strong>}
+            {isAnswered && option === question.correct && <strong className="choice-note">{messages.question.correctAnswer}</strong>}
+            {status === 'incorrect' && option === answer && <strong className="choice-note">{messages.question.yourChoice}</strong>}
           </label>
         ))}
       </fieldset>
       {isAnswered && (
         <div className="feedback" data-status={status} role="status">
-          <strong>{statusLabels[status]} · +{status === 'correct' ? question.points : 0} điểm</strong>
-          <p>Đáp án đã được ghi nhận.</p>
+          <strong>{messages.question.feedbackTitle(statusLabels[status], status === 'correct' ? question.points : 0)}</strong>
+          <p>{messages.question.answerRecorded}</p>
         </div>
       )}
       {showsUncertain && (
         <div className="feedback" role="alert">
-          <strong>Chưa xác nhận được câu trả lời</strong>
-          <p>Hãy kiểm tra kết nối rồi mở lại câu hỏi để xem trạng thái đã lưu.</p>
+          <strong>{messages.question.uncertainTitle}</strong>
+          <p>{messages.question.uncertainDescription}</p>
         </div>
       )}
       <div className="actions">
         {showsUncertain && (
-          <Link className="button button-primary" to={`/cau-hoi/${question.number}`}>Mở lại câu hỏi</Link>
+          <Link className="button button-primary" to={`/cau-hoi/${question.number}`}>{messages.question.reopen}</Link>
         )}
         {isAnswered && (
           <Link className="button button-primary" to={isComplete ? '/ket-qua' : nextPath}>
-            {isComplete ? 'Xem kết quả' : 'Tiếp tục'}
+            {isComplete ? messages.question.viewResult : messages.question.next}
           </Link>
         )}
         {!isAnswered && !showsUncertain && (
           <>
-            <button className="button button-primary" type="submit" disabled={!selection}>Trả lời</button>
-            <Link className="button button-secondary" to={nextPath}>Bỏ qua</Link>
+            <button className="button button-primary" type="submit" disabled={!selection}>{messages.question.answer}</button>
+            <Link className="button button-secondary" to={nextPath}>{messages.question.skip}</Link>
           </>
         )}
       </div>
@@ -91,8 +92,8 @@ export default function QuestionView(): JSX.Element {
   if (!question) {
     return (
       <main className="page page-narrow">
-        <h1>Không tìm thấy câu hỏi</h1>
-        <Link to="/cau-hoi">Về danh sách câu hỏi</Link>
+        <h1>{messages.question.notFoundTitle}</h1>
+        <Link to="/cau-hoi">{messages.common.backToQuestionList}</Link>
       </main>
     );
   }
@@ -100,11 +101,11 @@ export default function QuestionView(): JSX.Element {
   return (
     <main className="page page-narrow">
       <div className="page-toolbar">
-        <Link to="/cau-hoi">Danh sách câu hỏi</Link>
-        <span><strong>{score}</strong> / {maximumScore} điểm</span>
+        <Link to="/cau-hoi">{messages.common.questionList}</Link>
+        <span><strong>{score}</strong> / {messages.common.points(maximumScore)}</span>
       </div>
       <div className="question-heading">
-        <p className="eyebrow">Câu {question.number} / {questions.length} · {question.points} điểm</p>
+        <p className="eyebrow">{messages.question.heading(question.number, questions.length, question.points)}</p>
         <h1>{question.prompt}</h1>
       </div>
       <QuestionChoices key={`${question.number}/${preview ?? ''}`} question={question} isUncertain={preview === 'mat-ket-noi'} />

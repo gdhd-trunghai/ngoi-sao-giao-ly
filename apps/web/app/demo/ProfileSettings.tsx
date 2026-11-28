@@ -2,6 +2,7 @@ import type { FormEvent, JSX } from 'react';
 import { useRef, useState } from 'react';
 
 import { profileNameMaxLength, useDemo } from './DemoLayout';
+import { messages } from './messages';
 
 export default function ProfileSettings(): JSX.Element {
   const { fullName, setFullName } = useDemo();
@@ -17,10 +18,10 @@ export default function ProfileSettings(): JSX.Element {
 
   return (
     <section className="profile-settings flow" aria-labelledby="profile-heading">
-      <h1 id="profile-heading">Cài đặt hồ sơ</h1>
+      <h1 id="profile-heading">{messages.profile.title}</h1>
       <form className="flow" onSubmit={saveProfile}>
         <label className="field">
-          Họ và tên
+          {messages.common.fullName}
           <input
             key={fullName}
             ref={nameInput}
@@ -32,8 +33,8 @@ export default function ProfileSettings(): JSX.Element {
             onChange={() => setSaved(false)}
           />
         </label>
-        <button className="button button-primary" type="submit">Lưu thay đổi</button>
-        {saved && <p role="status">Đã lưu hồ sơ.</p>}
+        <button className="button button-primary" type="submit">{messages.profile.save}</button>
+        {saved && <p role="status">{messages.profile.saved}</p>}
       </form>
     </section>
   );

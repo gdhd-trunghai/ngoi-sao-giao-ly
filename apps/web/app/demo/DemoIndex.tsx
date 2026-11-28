@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { Link } from 'react-router';
 
 import { useDemo } from './DemoLayout';
+import { messages } from './messages';
 import { demoScenes } from './scenes';
 
 function renderScene(scene: (typeof demoScenes)[number]) {
@@ -21,9 +22,9 @@ export default function DemoIndex(): JSX.Element {
   return (
     <main className="page page-narrow">
       <div className="section-heading flow">
-        <h1>Danh mục demo</h1>
-        <p>Mở từng màn hình với dữ liệu mẫu hoặc làm thử từ danh sách câu hỏi.</p>
-        <Link className="button button-primary" to="/cau-hoi" onClick={reset}>Mở bài làm mẫu</Link>
+        <h1>{messages.demoIndex.title}</h1>
+        <p>{messages.demoIndex.description}</p>
+        <Link className="button button-primary" to="/cau-hoi" onClick={reset}>{messages.demoIndex.openSampleAttempt}</Link>
       </div>
       {demoScenes.map(renderScene)}
     </main>

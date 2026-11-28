@@ -4,13 +4,9 @@ import { useRef } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { profileNameMaxLength, useDemo } from './DemoLayout';
+import { messages } from './messages';
 
-const accountFeedback = {
-  'thieu-thong-tin': 'Hãy điền đầy đủ thông tin để đăng ký.',
-  'email-khong-hop-le': 'Hãy nhập email hợp lệ, ví dụ ten@example.com.',
-  'email-da-dung': 'Email này đã được đăng ký. Hãy đăng nhập hoặc dùng email khác.',
-  'sai-thong-tin': 'Email hoặc mật khẩu chưa đúng. Hãy kiểm tra và thử lại.',
-} as const;
+const accountFeedback = messages.account.feedback;
 
 type AccountPreview = keyof typeof accountFeedback;
 
@@ -24,7 +20,7 @@ export default function Account(): JSX.Element {
   const { setFullName } = useDemo();
   const nameInput = useRef<HTMLInputElement>(null);
   const isRegistration = mode === 'dang-ky';
-  const title = isRegistration ? 'Tạo tài khoản' : 'Đăng nhập';
+  const title = isRegistration ? messages.account.createAccount : messages.account.signIn;
   const error = isAccountPreview(preview) ? accountFeedback[preview] : undefined;
 
   function enterDemo(event: FormEvent<HTMLFormElement>) {
@@ -40,23 +36,21 @@ export default function Account(): JSX.Element {
     <main className="page page-account">
       <section className="account-intro">
         <div className="star-art" aria-hidden="true"><span>★</span></div>
-        <h1>Ngôi Sao Giáo Lý</h1>
-        <p>Cùng ôn lại những điều em đã học trong lớp Giáo lý Gia Đình Hưng Đạo – Trung Hải.</p>
+        <h1>{messages.appName}</h1>
+        <p>{messages.account.intro}</p>
       </section>
       <section className="account-panel" aria-labelledby="account-heading">
         <h2 id="account-heading">{title}</h2>
-        <p>
-          Dùng email và mật khẩu mẫu. {isRegistration ? 'Họ tên và bài làm' : 'Bài làm'} được lưu trong tab này.
-        </p>
+        <p>{messages.account.sampleCredentialsNote(isRegistration)}</p>
         {error && <p className="feedback" role="alert">{error}</p>}
         <form className="flow" onSubmit={enterDemo}>
           {isRegistration && (
             <label className="field">
-              Họ và tên
+              {messages.common.fullName}
               <input
                 ref={nameInput}
                 autoComplete="name"
-                placeholder="Ví dụ Nguyễn An"
+                placeholder={messages.account.fullNamePlaceholder}
                 maxLength={profileNameMaxLength}
                 pattern=".*\S.*"
                 required
@@ -64,27 +58,27 @@ export default function Account(): JSX.Element {
             </label>
           )}
           <label className="field">
-            Email
-            <input type="email" autoComplete="off" placeholder="ten@example.com" required />
+            {messages.common.email}
+            <input type="email" autoComplete="off" placeholder={messages.common.emailPlaceholder} required />
           </label>
           <label className="field">
-            Mật khẩu
+            {messages.account.password}
             <input
               type="password"
               autoComplete={isRegistration ? 'new-password' : 'off'}
-              placeholder="Nhập mật khẩu mẫu"
+              placeholder={messages.account.passwordPlaceholder}
               required
             />
           </label>
           <button className="button button-primary" type="submit">{title}</button>
         </form>
         {!isRegistration && (
-          <p className="account-switch"><Link to="/tai-khoan/quen-mat-khau">Quên mật khẩu?</Link></p>
+          <p className="account-switch"><Link to="/tai-khoan/quen-mat-khau">{messages.account.forgotPasswordLink}</Link></p>
         )}
         <p className="account-switch">
-          {isRegistration ? 'Đã có tài khoản?' : 'Chưa có tài khoản?'}{' '}
+          {isRegistration ? messages.account.haveAccount : messages.account.noAccount}{' '}
           <Link to={isRegistration ? '/' : '/tai-khoan/dang-ky'}>
-            {isRegistration ? 'Đăng nhập' : 'Đăng ký'}
+            {isRegistration ? messages.account.signIn : messages.account.signUp}
           </Link>
         </p>
       </section>

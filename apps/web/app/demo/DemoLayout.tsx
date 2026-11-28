@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useOutletContext } from 'react-router';
 
+import { messages } from './messages';
 import { answerStatus, questions, sampleAnswers } from './questions';
 import { publishedExample } from './scenes';
 
@@ -69,21 +70,21 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
       <div className="site-header-inner">
         <Link className="brand" to={isGuest ? '/' : '/cau-hoi'}>
           <span className="brand-mark" aria-hidden="true">★</span>
-          <span>Ngôi Sao Giáo Lý</span>
+          <span>{messages.appName}</span>
         </Link>
         <div className="site-header-actions">
-          <nav className="site-nav" aria-label="Điều hướng chính">
+          <nav className="site-nav" aria-label={messages.layout.mainNavigation}>
             {isGuest ? (
-              <NavLink to="/tai-khoan/dang-ky">Đăng ký</NavLink>
+              <NavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</NavLink>
             ) : (
               <>
                 <NavLink to="/cau-hoi">
                   <ClipboardList aria-hidden="true" />
-                  <span>Câu hỏi</span>
+                  <span>{messages.layout.questions}</span>
                 </NavLink>
                 <NavLink to="/xep-hang">
                   <Trophy aria-hidden="true" />
-                  <span>Xếp hạng</span>
+                  <span>{messages.layout.leaderboard}</span>
                 </NavLink>
               </>
             )}
@@ -156,8 +157,8 @@ export default function DemoLayout(): JSX.Element {
       <Outlet context={demo} />
       <footer className="site-footer" data-signed-in={!isGuest}>
         <div className="site-footer-inner">
-          <span>Gia Đình Hưng Đạo – Trung Hải</span>
-          <Link to="/demo">Danh mục demo</Link>
+          <span>{messages.familyName}</span>
+          <Link to="/demo">{messages.layout.demoIndex}</Link>
         </div>
       </footer>
     </>

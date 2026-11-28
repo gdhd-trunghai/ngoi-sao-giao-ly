@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { useDemo } from './DemoLayout';
+import { messages } from './messages';
 import { maximumScore, questions } from './questions';
 import { publishedExample } from './scenes';
 
@@ -15,9 +16,9 @@ export function ResultContent(): JSX.Element {
   if (!isPreview && answeredCount !== questions.length) {
     return (
       <section className="profile-settings flow" aria-labelledby="profile-heading">
-        <h1>Bài làm chưa hoàn thành</h1>
-        <p>Em đã trả lời {answeredCount} / {questions.length} câu.</p>
-        <Link className="button button-primary" to="/cau-hoi">Về danh sách câu hỏi</Link>
+        <h1>{messages.result.incompleteTitle}</h1>
+        <p>{messages.result.incompleteDescription(answeredCount, questions.length)}</p>
+        <Link className="button button-primary" to="/cau-hoi">{messages.common.backToQuestionList}</Link>
       </section>
     );
   }
@@ -38,12 +39,12 @@ export function ResultContent(): JSX.Element {
     <>
       <section className="result-hero">
         <span className="result-star" aria-hidden="true">★</span>
-        <h1>Em đã hoàn thành!</h1>
-        <p className="result-score"><strong>{isPreview ? publishedExample.score : score}</strong> / {maximumScore} điểm</p>
-        <p>Đã trả lời {questions.length} / {questions.length} câu</p>
+        <h1>{messages.result.completedTitle}</h1>
+        <p className="result-score"><strong>{isPreview ? publishedExample.score : score}</strong> / {messages.common.points(maximumScore)}</p>
+        <p>{messages.result.answeredAll(questions.length)}</p>
       </section>
       <section className="result-privacy flow" aria-labelledby="privacy-heading">
-        <h2 id="privacy-heading">Quyền riêng tư</h2>
+        <h2 id="privacy-heading">{messages.result.privacyTitle}</h2>
         <div className="result-visibility-setting">
           <button
             className="result-visibility"
@@ -53,19 +54,19 @@ export function ResultContent(): JSX.Element {
             aria-describedby="result-visibility-description"
             onClick={toggleResultVisibility}
           >
-            <span>Công khai kết quả</span>
+            <span>{messages.result.publishResult}</span>
             <span className="result-visibility-track" aria-hidden="true" />
           </button>
           <p id="result-visibility-description">
             {showsPublished
-              ? 'Người đã đăng nhập có thể thấy tên hiển thị, điểm và hạng của em.'
-              : 'Chỉ em xem được kết quả này.'}
+              ? messages.result.publishedDescription
+              : messages.result.privateDescription}
           </p>
         </div>
       </section>
-      <nav className="actions result-actions" aria-label="Sau khi xem kết quả">
-        <Link className="button button-primary" to="/cau-hoi">Xem lại câu hỏi</Link>
-        <Link to={leaderboardPath}>Bảng xếp hạng</Link>
+      <nav className="actions result-actions" aria-label={messages.result.afterResultNavigation}>
+        <Link className="button button-primary" to="/cau-hoi">{messages.result.reviewQuestions}</Link>
+        <Link to={leaderboardPath}>{messages.result.leaderboard}</Link>
       </nav>
     </>
   );

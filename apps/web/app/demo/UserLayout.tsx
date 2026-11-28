@@ -3,6 +3,7 @@ import { type JSX, useRef } from 'react';
 import { Link, NavLink, Outlet, useMatch, useNavigate } from 'react-router';
 
 import { useDemo } from './DemoLayout';
+import { messages } from './messages';
 
 export default function UserLayout(): JSX.Element {
   const demo = useDemo();
@@ -18,29 +19,29 @@ export default function UserLayout(): JSX.Element {
 
   return (
     <main className="page user-page">
-      <nav className="user-sidebar" aria-label="Tài khoản">
+      <nav className="user-sidebar" aria-label={messages.user.accountNavigation}>
         <Link className="user-sidebar-item" to="/nguoi-dung" aria-current={showsResults ? 'page' : undefined}>
           <ClipboardCheck aria-hidden="true" />
-          Xem kết quả
+          {messages.user.viewResults}
         </Link>
         <NavLink className="user-sidebar-item" to="/nguoi-dung/ho-so">
           <UserCog aria-hidden="true" />
-          Cài đặt hồ sơ
+          {messages.user.profileSettings}
         </NavLink>
         <button className="user-sidebar-item" type="button" onClick={() => confirmRef.current?.showModal()}>
           <LogOut aria-hidden="true" />
-          Đăng xuất
+          {messages.user.signOut}
         </button>
       </nav>
       <div className="user-content">
         <Outlet context={demo} />
       </div>
       <dialog className="confirm-dialog" ref={confirmRef} aria-labelledby="signout-title">
-        <h2 id="signout-title">Đăng xuất?</h2>
-        <p>Bạn có chắc muốn đăng xuất khỏi tài khoản không?</p>
+        <h2 id="signout-title">{messages.user.signOutTitle}</h2>
+        <p>{messages.user.signOutConfirm}</p>
         <div className="actions">
-          <button className="button button-secondary" type="button" onClick={() => confirmRef.current?.close()}>Hủy</button>
-          <button className="button button-primary" type="button" onClick={signOut}>Đăng xuất</button>
+          <button className="button button-secondary" type="button" onClick={() => confirmRef.current?.close()}>{messages.user.cancel}</button>
+          <button className="button button-primary" type="button" onClick={signOut}>{messages.user.signOut}</button>
         </div>
       </dialog>
     </main>

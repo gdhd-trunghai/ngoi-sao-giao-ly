@@ -1,4 +1,4 @@
-import { messages } from './messages';
+import { messages } from '../i18n/messages';
 import { questions } from './questions';
 
 export const publishedExample = { name: messages.publishedExampleName, score: 25 } as const;

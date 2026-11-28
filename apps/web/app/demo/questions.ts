@@ -1,4 +1,4 @@
-import { messages } from './messages';
+import { messages } from '../i18n/messages';
 
 type Question = Readonly<{
   number: number;

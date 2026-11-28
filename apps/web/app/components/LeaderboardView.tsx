@@ -1,8 +1,8 @@
 import type { JSX } from 'react';
 import { Link, useParams } from 'react-router';
 
+import { messages } from '../i18n/messages';
 import { useDemo } from './DemoLayout';
-import { messages } from './messages';
 import { publishedExample } from './scenes';
 
 const exampleLeaders: readonly Readonly<{ name: string; score: number }>[] = [

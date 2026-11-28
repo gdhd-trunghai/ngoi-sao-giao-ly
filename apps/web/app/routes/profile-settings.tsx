@@ -1,8 +1,8 @@
 import type { FormEvent, JSX } from 'react';
 import { useRef, useState } from 'react';
 
+import { messages } from '../i18n/messages';
 import { profileNameMaxLength, useDemo } from './DemoLayout';
-import { messages } from './messages';
 
 export default function ProfileSettings(): JSX.Element {
   const { fullName, setFullName } = useDemo();

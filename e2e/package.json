@@ -1,5 +1,5 @@
 {
-  "name": "@scope/e2e",
+  "name": "@gdhd-trunghai/e2e",
   "private": true,
   "type": "module",
   "description": "End-to-end tests that use built packages as a consumer would.",
@@ -7,7 +7,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@scope/example": "workspace:*"
+    "@gdhd-trunghai/example": "workspace:*"
   },
   "devDependencies": {
     "vitest": "catalog:"

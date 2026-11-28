@@ -1,11 +1,11 @@
 {
-  "name": "@scope/example",
+  "name": "@gdhd-trunghai/example",
   "version": "0.1.0",
   "description": "Example package; rename or replace it.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/<owner>/<repo>.git",
+    "url": "git+https://github.com/gdhd-trunghai/ngoi-sao-giao-ly.git",
     "directory": "packages/example"
   },
   "type": "module",

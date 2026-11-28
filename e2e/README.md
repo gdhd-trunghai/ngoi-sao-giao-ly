@@ -1,4 +1,4 @@
-# @scope/e2e
+# @gdhd-trunghai/e2e
 
 Private package of end-to-end tests. It is never published and has no version.
 

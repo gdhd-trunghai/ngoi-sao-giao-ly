@@ -1,10 +1,5 @@
 # Contributing
 
-Repository: `gdhd-trunghai/ngoi-sao-giao-ly`. Run `node scripts/init.mjs` once after creating a repo from it;
-it renames the template, runs `pnpm install` and `pnpm setup:git`, and lists the remaining manual steps. Agents and CI run
-`node scripts/init.mjs <repo-name> [--scope <scope>] --yes`; add `--skip-install` to rewrite only
-(see [README](README.md#set-up)).
-
 ## Setup
 
 Node.js ≥22 (CI: 24), pnpm 12.6.0; macOS, Linux, Windows. Run from repo root:

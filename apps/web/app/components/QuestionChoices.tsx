@@ -1,16 +1,18 @@
-import type { JSX } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, JSX } from 'react';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link } from 'react-router';
 
-import { messages } from '../i18n/messages';
-import { useDemo } from './DemoLayout';
-import { answerStatus, maximumScore, questions, statusLabels } from './questions';
+import { useDemo } from '~/demo/DemoContext';
+import { answerStatus, questions, statusLabels } from '~/demo/questions';
+import { messages } from '~/i18n/messages';
 
 type Question = (typeof questions)[number];
 const optionLabels = ['A', 'B', 'C', 'D'];
 
-function QuestionChoices({ question, isUncertain }: Readonly<{ question: Question; isUncertain: boolean }>) {
+export function QuestionChoices({ question, isUncertain }: Readonly<{
+  question: Question;
+  isUncertain: boolean;
+}>): JSX.Element {
   const { answers, answeredCount, submitAnswer } = useDemo();
   const [selection, setSelection] = useState('');
   const answer = answers[question.number];
@@ -81,34 +83,5 @@ function QuestionChoices({ question, isUncertain }: Readonly<{ question: Questio
         )}
       </div>
     </form>
-  );
-}
-
-export default function QuestionView(): JSX.Element {
-  const { number, preview } = useParams();
-  const { score } = useDemo();
-  const question = questions.find((item) => String(item.number) === number);
-
-  if (!question) {
-    return (
-      <main className="page page-narrow">
-        <h1>{messages.question.notFoundTitle}</h1>
-        <Link to="/cau-hoi">{messages.common.backToQuestionList}</Link>
-      </main>
-    );
-  }
-
-  return (
-    <main className="page page-narrow">
-      <div className="page-toolbar">
-        <Link to="/cau-hoi">{messages.common.questionList}</Link>
-        <span><strong>{score}</strong> / {messages.common.points(maximumScore)}</span>
-      </div>
-      <div className="question-heading">
-        <p className="eyebrow">{messages.question.heading(question.number, questions.length, question.points)}</p>
-        <h1>{question.prompt}</h1>
-      </div>
-      <QuestionChoices key={`${question.number}/${preview ?? ''}`} question={question} isUncertain={preview === 'mat-ket-noi'} />
-    </main>
   );
 }

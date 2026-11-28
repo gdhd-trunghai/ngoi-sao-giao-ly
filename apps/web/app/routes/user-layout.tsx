@@ -2,8 +2,8 @@ import { ClipboardCheck, LogOut, UserCog } from 'lucide-react';
 import { type JSX, useRef } from 'react';
 import { Link, NavLink, Outlet, useMatch, useNavigate } from 'react-router';
 
-import { messages } from '../i18n/messages';
-import { useDemo } from './DemoLayout';
+import { useDemo } from '~/demo/DemoContext';
+import { messages } from '~/i18n/messages';
 
 export default function UserLayout(): JSX.Element {
   const demo = useDemo();

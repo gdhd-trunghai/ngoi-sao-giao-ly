@@ -1,9 +1,9 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 
-import { messages } from '../i18n/messages';
-import { useDemo } from './DemoLayout';
-import { answerStatus, maximumScore, questions, statusLabels } from './questions';
+import { useDemo } from '~/demo/DemoContext';
+import { answerStatus, maximumScore, questions, statusLabels } from '~/demo/questions';
+import { messages } from '~/i18n/messages';
 
 const statusIcons = { pending: '', correct: '✓', incorrect: '×' };
 

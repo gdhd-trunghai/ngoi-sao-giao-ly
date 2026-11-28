@@ -1,9 +1,9 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 
-import { messages } from '../i18n/messages';
-import { useDemo } from './DemoLayout';
-import { demoScenes } from './scenes';
+import { useDemo } from '~/demo/DemoContext';
+import { demoScenes } from '~/demo/scenes';
+import { messages } from '~/i18n/messages';
 
 function renderScene(scene: (typeof demoScenes)[number]) {
   return (

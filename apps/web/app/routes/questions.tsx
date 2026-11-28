@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
-import { Link } from 'react-router';
 
+import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import { answerStatus, maximumScore, questions, statusLabels } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
@@ -18,9 +18,9 @@ export default function QuestionGrid(): JSX.Element {
           <p className="eyebrow">{messages.familyName}</p>
           <h1 id="quiz-heading">{messages.quizGrid.heroTitle}</h1>
           <p>{messages.quizGrid.heroDescription}</p>
-          <Link className="button button-primary" to={nextQuestion ? `/cau-hoi/${nextQuestion.number}` : '/ket-qua'}>
+          <TransitionLink className="button button-primary" to={nextQuestion ? `/cau-hoi/${nextQuestion.number}` : '/ket-qua'}>
             {nextQuestion ? messages.quizGrid.continue : messages.quizGrid.viewResult}
-          </Link>
+          </TransitionLink>
         </div>
         <div className="star-art" aria-hidden="true"><span>★</span></div>
       </section>
@@ -39,11 +39,11 @@ export default function QuestionGrid(): JSX.Element {
             const status = answerStatus(answers[question.number], question);
             return (
               <li key={question.number}>
-                <Link className="question-tile" to={`/cau-hoi/${question.number}`} data-status={status}>
+                <TransitionLink className="question-tile" to={`/cau-hoi/${question.number}`} data-status={status}>
                   <span className="tile-status-icon" aria-hidden="true">{statusIcons[status]}</span>
                   <strong>{messages.quizGrid.questionTile(question.number)}</strong>
                   <span>{statusLabels[status]}</span>
-                </Link>
+                </TransitionLink>
               </li>
             );
           })}

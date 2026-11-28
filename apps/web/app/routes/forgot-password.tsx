@@ -1,14 +1,15 @@
 import type { FormEvent, JSX } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
 import { AccountShell } from '~/components/AccountShell';
 import { RememberedPassword } from '~/components/RememberedPassword';
+import { useTransitionNavigate } from '~/components/TransitionLink';
 import { findPreviewFeedback } from '~/demo/findPreviewFeedback';
 import { messages } from '~/i18n/messages';
 
 export default function ForgotPassword(): JSX.Element {
   const { preview } = useParams();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const error = findPreviewFeedback(messages.forgotPassword.feedback, preview);
 
   function sendResetLink(event: FormEvent<HTMLFormElement>) {

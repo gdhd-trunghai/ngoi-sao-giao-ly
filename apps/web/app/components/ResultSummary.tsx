@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
-import { Link } from 'react-router';
 
+import { TransitionLink } from '~/components/TransitionLink';
 import { maximumScore, questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
 
@@ -38,8 +38,8 @@ export function ResultSummary({ score, isPublished, leaderboardPath, onToggleVis
         </div>
       </section>
       <nav className="actions result-actions" aria-label={messages.result.afterResultNavigation}>
-        <Link className="button button-primary" to="/cau-hoi">{messages.result.reviewQuestions}</Link>
-        <Link to={leaderboardPath}>{messages.result.leaderboard}</Link>
+        <TransitionLink className="button button-primary" to="/cau-hoi">{messages.result.reviewQuestions}</TransitionLink>
+        <TransitionLink to={leaderboardPath}>{messages.result.leaderboard}</TransitionLink>
       </nav>
     </>
   );

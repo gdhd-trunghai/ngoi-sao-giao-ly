@@ -1,13 +1,14 @@
 import { ClipboardCheck, LogOut, UserCog } from 'lucide-react';
 import { type JSX, useRef } from 'react';
-import { Link, NavLink, Outlet, useMatch, useNavigate } from 'react-router';
+import { Outlet, useMatch } from 'react-router';
 
+import { TransitionLink, TransitionNavLink, useTransitionNavigate } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import { messages } from '~/i18n/messages';
 
 export default function UserLayout(): JSX.Element {
   const demo = useDemo();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const showsResults = useMatch('/nguoi-dung') !== null;
   const confirmRef = useRef<HTMLDialogElement>(null);
 
@@ -20,14 +21,14 @@ export default function UserLayout(): JSX.Element {
   return (
     <main className="page user-page">
       <nav className="user-sidebar" aria-label={messages.user.accountNavigation}>
-        <Link className="user-sidebar-item" to="/nguoi-dung" aria-current={showsResults ? 'page' : undefined}>
+        <TransitionLink className="user-sidebar-item" to="/nguoi-dung" aria-current={showsResults ? 'page' : undefined}>
           <ClipboardCheck aria-hidden="true" />
           {messages.user.viewResults}
-        </Link>
-        <NavLink className="user-sidebar-item" to="/nguoi-dung/ho-so">
+        </TransitionLink>
+        <TransitionNavLink className="user-sidebar-item" to="/nguoi-dung/ho-so">
           <UserCog aria-hidden="true" />
           {messages.user.profileSettings}
-        </NavLink>
+        </TransitionNavLink>
         <button className="user-sidebar-item" type="button" onClick={() => confirmRef.current?.showModal()}>
           <LogOut aria-hidden="true" />
           {messages.user.signOut}

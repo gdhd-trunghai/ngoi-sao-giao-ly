@@ -1,7 +1,7 @@
 import type { FormEvent, JSX, ReactNode } from 'react';
 import { useRef } from 'react';
-import { useNavigate } from 'react-router';
 
+import { useTransitionNavigate } from '~/components/TransitionLink';
 import { profileNameMaxLength, useDemo } from '~/demo/DemoContext';
 import { findPreviewFeedback } from '~/demo/findPreviewFeedback';
 import { messages } from '~/i18n/messages';
@@ -13,7 +13,7 @@ export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
   preview: string | undefined;
   footer: ReactNode;
 }>): JSX.Element {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const { setFullName } = useDemo();
   const nameInput = useRef<HTMLInputElement>(null);
   const title = isRegistration ? messages.account.createAccount : messages.account.signIn;

@@ -1,8 +1,9 @@
 import { ClipboardList, Trophy, UserRound } from 'lucide-react';
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 
+import { TransitionLink, TransitionNavLink } from '~/components/TransitionLink';
 import { type DemoContext, profileNameMaxLength } from '~/demo/DemoContext';
 import { answerStatus, questions, sampleAnswers } from '~/demo/questions';
 import { publishedExample } from '~/demo/scenes';
@@ -50,32 +51,32 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link className="brand" to={isGuest ? '/' : '/cau-hoi'}>
+        <TransitionLink className="brand" to={isGuest ? '/' : '/cau-hoi'}>
           <span className="brand-mark" aria-hidden="true">★</span>
           <span>{messages.appName}</span>
-        </Link>
+        </TransitionLink>
         <div className="site-header-actions">
           <nav className="site-nav" aria-label={messages.layout.mainNavigation}>
             {isGuest ? (
-              <NavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</NavLink>
+              <TransitionNavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</TransitionNavLink>
             ) : (
               <>
-                <NavLink to="/cau-hoi">
+                <TransitionNavLink to="/cau-hoi">
                   <ClipboardList aria-hidden="true" />
                   <span>{messages.layout.questions}</span>
-                </NavLink>
-                <NavLink to="/xep-hang">
+                </TransitionNavLink>
+                <TransitionNavLink to="/xep-hang">
                   <Trophy aria-hidden="true" />
                   <span>{messages.layout.leaderboard}</span>
-                </NavLink>
+                </TransitionNavLink>
               </>
             )}
           </nav>
           {!isGuest && (
-            <NavLink className="site-account" to="/nguoi-dung" title={fullName}>
+            <TransitionNavLink className="site-account" to="/nguoi-dung" title={fullName}>
               <UserRound aria-hidden="true" />
               <span>{fullName}</span>
-            </NavLink>
+            </TransitionNavLink>
           )}
         </div>
       </div>
@@ -140,7 +141,7 @@ export default function DemoLayout(): JSX.Element {
       <footer className="site-footer" data-signed-in={!isGuest}>
         <div className="site-footer-inner">
           <span>{messages.familyName}</span>
-          <Link to="/demo">{messages.layout.demoIndex}</Link>
+          <TransitionLink to="/demo">{messages.layout.demoIndex}</TransitionLink>
         </div>
       </footer>
     </>

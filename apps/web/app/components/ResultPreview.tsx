@@ -1,12 +1,12 @@
 import type { JSX } from 'react';
-import { useNavigate } from 'react-router';
 
+import { useTransitionNavigate } from '~/components/TransitionLink';
 import { publishedExample } from '~/demo/scenes';
 
 import { ResultSummary } from './ResultSummary';
 
 export function ResultPreview({ isPublished }: Readonly<{ isPublished: boolean }>): JSX.Element {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
 
   return (
     <main className="page page-narrow">

@@ -1,12 +1,12 @@
 import type { JSX } from 'react';
-import { Link } from 'react-router';
 
+import { TransitionLink } from '~/components/TransitionLink';
 import { messages } from '~/i18n/messages';
 
 export function RememberedPassword(): JSX.Element {
   return (
     <p className="account-switch">
-      {messages.forgotPassword.rememberedPassword} <Link to="/">{messages.common.signIn}</Link>
+      {messages.forgotPassword.rememberedPassword} <TransitionLink to="/">{messages.common.signIn}</TransitionLink>
     </p>
   );
 }

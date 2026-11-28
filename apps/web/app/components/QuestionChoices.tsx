@@ -1,9 +1,9 @@
 import type { FormEvent, JSX } from 'react';
 import { useState } from 'react';
-import { Link } from 'react-router';
 
+import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
-import { answerStatus, questions, statusLabels } from '~/demo/questions';
+import { answerStatus, questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
 
 type Question = (typeof questions)[number];
@@ -54,12 +54,6 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
           </label>
         ))}
       </fieldset>
-      {isAnswered && (
-        <div className="feedback" data-status={status} role="status">
-          <strong>{messages.question.feedbackTitle(statusLabels[status], status === 'correct' ? question.points : 0)}</strong>
-          <p>{messages.question.answerRecorded}</p>
-        </div>
-      )}
       {showsUncertain && (
         <div className="feedback" role="alert">
           <strong>{messages.question.uncertainTitle}</strong>
@@ -68,17 +62,17 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
       )}
       <div className="actions">
         {showsUncertain && (
-          <Link className="button button-primary" to={`/cau-hoi/${question.number}`}>{messages.question.reopen}</Link>
+          <TransitionLink className="button button-primary" to={`/cau-hoi/${question.number}`}>{messages.question.reopen}</TransitionLink>
         )}
         {isAnswered && (
-          <Link className="button button-primary" to={isComplete ? '/ket-qua' : nextPath}>
+          <TransitionLink className="button button-primary" to={isComplete ? '/ket-qua' : nextPath}>
             {isComplete ? messages.question.viewResult : messages.question.next}
-          </Link>
+          </TransitionLink>
         )}
         {!isAnswered && !showsUncertain && (
           <>
+            <TransitionLink className="button button-secondary" to={nextPath}>{messages.question.skip}</TransitionLink>
             <button className="button button-primary" type="submit" disabled={!selection}>{messages.question.answer}</button>
-            <Link className="button button-secondary" to={nextPath}>{messages.question.skip}</Link>
           </>
         )}
       </div>

@@ -1,8 +1,9 @@
 import type { FormEvent, JSX } from 'react';
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
 import { AccountShell } from '~/components/AccountShell';
+import { useTransitionNavigate } from '~/components/TransitionLink';
 import { findPreviewFeedback } from '~/demo/findPreviewFeedback';
 import { messages } from '~/i18n/messages';
 
@@ -15,7 +16,7 @@ const resetPasswordFeedback = {
 
 export default function ResetPassword(): JSX.Element {
   const { preview } = useParams();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const [submitError, setSubmitError] = useState<string>();
   const error = submitError ?? findPreviewFeedback(resetPasswordFeedback, preview);
 

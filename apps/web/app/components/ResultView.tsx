@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
-import { Link } from 'react-router';
 
+import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import { questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
@@ -15,7 +15,7 @@ export function ResultView(): JSX.Element {
       <section className="profile-settings flow" aria-labelledby="profile-heading">
         <h1>{messages.result.incompleteTitle}</h1>
         <p>{messages.result.incompleteDescription(answeredCount, questions.length)}</p>
-        <Link className="button button-primary" to="/cau-hoi">{messages.common.backToQuestionList}</Link>
+        <TransitionLink className="button button-primary" to="/cau-hoi">{messages.common.backToQuestionList}</TransitionLink>
       </section>
     );
   }

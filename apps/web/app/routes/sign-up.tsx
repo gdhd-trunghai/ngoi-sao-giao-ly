@@ -1,7 +1,8 @@
 import type { JSX } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
 import { CredentialsForm } from '~/components/CredentialsForm';
+import { TransitionLink } from '~/components/TransitionLink';
 import { messages } from '~/i18n/messages';
 
 export default function SignUp(): JSX.Element {
@@ -13,7 +14,7 @@ export default function SignUp(): JSX.Element {
       preview={preview}
       footer={(
         <p className="account-switch">
-          {messages.account.haveAccount} <Link to="/">{messages.account.signIn}</Link>
+          {messages.account.haveAccount} <TransitionLink to="/">{messages.account.signIn}</TransitionLink>
         </p>
       )}
     />

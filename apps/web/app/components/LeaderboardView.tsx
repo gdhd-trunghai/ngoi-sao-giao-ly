@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
-import { Link } from 'react-router';
 
+import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import { formatScore, type LeaderboardEntry } from '~/demo/leaderboard';
 import { messages } from '~/i18n/messages';
@@ -67,7 +67,7 @@ export function LeaderboardView({ leaders }: Readonly<{ leaders: readonly Leader
         <section className="empty-state flow">
           <h2>{messages.leaderboard.emptyTitle}</h2>
           <p>{messages.leaderboard.emptyDescription}</p>
-          <Link to="/cau-hoi">{messages.common.backToQuestionList}</Link>
+          <TransitionLink to="/cau-hoi">{messages.common.backToQuestionList}</TransitionLink>
         </section>
       )}
     </main>

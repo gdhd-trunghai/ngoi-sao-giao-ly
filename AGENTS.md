@@ -67,3 +67,19 @@ Read these before acting, in this order:
 3. The `README.md` of each package you will change: its rules and key symbols.
 
 Read only what the task needs. A narrower rule in a package README or skill takes precedence over a general one.
+
+## UI Development
+
+Before designing, implementing, or reviewing any UI:
+
+1. Read `/DESIGN.md`.
+2. Inspect existing components in `/packages/ui`.
+3. Reuse existing design tokens and components.
+
+Rules:
+
+- Follow the visual principles in DESIGN.md.
+- Never hardcode design token values.
+- Never introduce new tokens without approval.
+- Never duplicate an existing UI component.
+- Report any conflict between DESIGN.md and implementation.

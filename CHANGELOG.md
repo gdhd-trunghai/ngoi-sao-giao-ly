@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the `@gdhd-trunghai/ui` workspace package for shared UI components and styles.
+
 ## 0.1.0
 
 ### Breaking

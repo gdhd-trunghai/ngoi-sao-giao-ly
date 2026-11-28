@@ -17,6 +17,7 @@ Paths are `packages/<name>`; names are `@gdhd-trunghai/<name>`.
 | Name | Owns |
 | --- | --- |
 | example | Placeholder package; replace it |
+| ui | Shared UI components and styles |
 | e2e | Private end-to-end tests at `e2e/`; never released, has no version |
 
 - Read each affected package's `README.md`; import cross-package code by package name.

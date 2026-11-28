@@ -1,0 +1,37 @@
+{
+  "name": "@gdhd-trunghai/ui",
+  "version": "0.1.0",
+  "description": "Shared UI components and styles for Ngoi Sao Giao Ly.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gdhd-trunghai/ngoi-sao-giao-ly.git",
+    "directory": "packages/ui"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc && tsdown"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "lucide-react": "^1.82.0"
+  }
+}

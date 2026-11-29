@@ -262,7 +262,7 @@ a {
   justify-content: center;
   min-height: 3.125rem;
   padding: var(--space-xxs) var(--space-xs);
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius-xs);
   font-size: var(--size-ui);
   font-weight: 600;
@@ -288,8 +288,13 @@ a {
 
 .button-secondary {
   border-color: var(--color-primary);
+  box-shadow: 0 3px 0 var(--color-primary);
   color: var(--color-primary-ink);
   background: var(--color-paper);
+}
+
+.button-secondary:disabled {
+  box-shadow: none;
 }
 
 .actions {
@@ -306,6 +311,10 @@ a {
 
 .actions:has(> .button + .button) > .button {
   width: 100%;
+}
+
+.actions .button {
+  flex: 1;
 }
 
 .page-account {
@@ -365,6 +374,10 @@ button.user-sidebar-item {
 .user-content {
   min-width: 0;
   max-width: var(--width-narrow);
+}
+
+.user-content h1 {
+  padding-inline: var(--space-sm);
 }
 
 .account-intro,
@@ -607,8 +620,15 @@ button.user-sidebar-item {
 
 .question-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xs);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xxs);
+}
+
+@media (min-width: 48rem) {
+  .question-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
 }
 
 .question-tile {
@@ -650,6 +670,30 @@ button.user-sidebar-item {
 .choice-note {
   font-size: var(--size-ui);
   font-weight: 600;
+}
+
+@media (max-width: 47.99rem) {
+  .question-tile {
+    padding: var(--space-xxs);
+  }
+
+  .question-tile .tile-status-icon {
+    width: var(--space-sm);
+    min-height: var(--space-sm);
+  }
+
+  .question-tile strong {
+    font-size: var(--size-body);
+  }
+
+  .question-tile > span:last-child {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .tile-status-icon,
@@ -1205,10 +1249,6 @@ button.user-sidebar-item {
 
   .quiz-hero .star-art span {
     font-size: var(--size-display-xl);
-  }
-
-  .question-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

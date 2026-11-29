@@ -182,14 +182,14 @@ The app uses a bright notebook style. Reuse the tokens in `apps/web/app/app.css`
 
 - Use Lora 700 for page and section headings. Use Be Vietnam Pro 400 for reading and 600 for controls and labels.
 - Use faint ruling on introduction sheets. Give introduction and result sheets a folded corner and a small offset shadow.
-- Give question cards a thicker top edge. Use one semantic palette for cards, graded answers, and feedback. Pair status colors with labels and use symbols on cards.
+- Give question cards a paper background, a 1px status-colored edge, and four equal rounded corners, with no shadow. Use one semantic palette for cards, graded answers, and feedback. Pair status colors with labels and use symbols on cards.
 - Use two question columns below 768px and three from 768px. Keep a single main content column.
 - Keep visible keyboard focus, 50px minimum button height, and labeled controls. Use Lucide outline icons for new interface actions.
 - Scale enabled controls to 102% over 140ms when the pointer supports hover and reduced motion is off.
 - Use blue for primary actions and progress, deep blue for links, and light blue for selected answers, results, and the footer.
 - Start in the system color scheme; a footer button switches between light and dark, stored in `localStorage` and applied as `data-theme` on `<html>`.
 - Dark mode redefines only color tokens in `apps/web/app/app.css`: navy page `#121A2A`, sheets `#1B2538`, selection `#22335A`, ink `#E8EDF7`, links `#A9C4FF`.
-- Use `--color-on-primary`, not `--color-paper`, for text on `--color-primary`.
+- Use `--color-on-primary`, not `--color-paper`, for text on `--color-primary`. Use the non-color tokens in `apps/web/app/app.css` instead of literal values: [Design tokens](docs/reference/design-tokens.md).
 
 ## Duolingo reference
 

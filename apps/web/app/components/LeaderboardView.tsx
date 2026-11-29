@@ -21,6 +21,7 @@ const podiumSize = 3;
 const clockIntervalMs = 60_000;
 const trophySize = 20;
 const crownSize = 36;
+const emptyIconSize = 80;
 const firstQuarter = 1;
 const monthsPerQuarter = 3;
 const quarterCount = 4;
@@ -80,34 +81,28 @@ export function LeaderboardView({ results, joinedOverride }: Readonly<{
   return (
     <main>
       <LeaderboardHero
-        entries={overallEntries.slice(0, podiumSize)}
+        entries={quarterPacks.length === 0 ? undefined : overallEntries.slice(0, podiumSize)}
         quarter={quarter}
         onSelectQuarter={setSelected}
         panelId={panelId}
       />
-      <div
-        className="page page-narrow leaderboard-page"
-        id={panelId}
-        role="tabpanel"
-        aria-labelledby={`leaderboard-tab-${quarter}`}
-      >
-        {quarterPacks.length === 0 ? (
-          <section className="empty-state flow">
-            <h2>{messages.leaderboard.emptyQuarter}</h2>
+      {quarterPacks.length === 0 ? null : (
+        <div
+          className="page page-narrow leaderboard-page"
+          id={panelId}
+          role="tabpanel"
+          aria-labelledby={`leaderboard-tab-${quarter}`}
+        >
+          <section className="flow" aria-label={messages.leaderboard.overallLabel}>
+            <Standing
+              board={overall}
+              onToggleJoin={joinedOverride === undefined ? () => setPublished(!isPublished) : undefined}
+              isJoined={isJoined}
+            />
+            <LeaderboardTable entries={overallEntries} />
           </section>
-        ) : (
-          <>
-            <section className="flow" aria-label={messages.leaderboard.overallLabel}>
-              <Standing
-                board={overall}
-                onToggleJoin={joinedOverride === undefined ? () => setPublished(!isPublished) : undefined}
-                isJoined={isJoined}
-              />
-              <LeaderboardTable entries={overallEntries} />
-            </section>
-          </>
-        )}
-      </div>
+        </div>
+      )}
     </main>
   );
 }
@@ -142,7 +137,7 @@ function Standing({ board, isJoined, onToggleJoin }: Readonly<{
 }
 
 function LeaderboardHero({ entries, quarter, onSelectQuarter, panelId }: Readonly<{
-  entries: readonly RankedEntry[];
+  entries: readonly RankedEntry[] | undefined;
   quarter: Quarter;
   onSelectQuarter: (quarter: Quarter) => void;
   panelId: string;
@@ -181,6 +176,18 @@ function LeaderboardHero({ entries, quarter, onSelectQuarter, panelId }: Readonl
           </div>
         </div>
       </div>
+      {entries === undefined ? (
+        <div
+          key={quarter}
+          className="podium-empty hero-inner"
+          id={panelId}
+          role="tabpanel"
+          aria-labelledby={`leaderboard-tab-${quarter}`}
+        >
+          <Trophy className="podium-empty-icon" aria-hidden="true" size={emptyIconSize} />
+          <p role="status">{messages.leaderboard.emptyData}</p>
+        </div>
+      ) : (
       <ol key={quarter} className="podium-entries hero-inner" aria-label={messages.leaderboard.podiumTitle}>
         {entries.map((entry, index) => {
           const rank = index + 1;
@@ -196,6 +203,7 @@ function LeaderboardHero({ entries, quarter, onSelectQuarter, panelId }: Readonl
           );
         })}
       </ol>
+      )}
     </section>
   );
 }

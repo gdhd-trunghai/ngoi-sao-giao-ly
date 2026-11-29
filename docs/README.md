@@ -30,6 +30,7 @@ Facts to look up.
 
 | Document | Owns | Read when |
 | --- | --- | --- |
+| [Design tokens](reference/design-tokens.md) | Non-color design tokens defined in `apps/web/app/app.css` and their naming scheme | Writing or reviewing CSS that needs a spacing, size, width, border, radius, or shadow value |
 | [Migent workflows](reference/migent-workflows.md) | Workflows, lifecycle, and paths from issue to pull request | Choosing a workflow |
 | [Quality gates](reference/quality-gates.md) | Checks enforced locally and in CI | Choosing which checks to run |
 | [Skills](reference/skills.md) | Skill groups and how skills load | Changing how skills are organized or loaded |

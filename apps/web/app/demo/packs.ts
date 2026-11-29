@@ -13,6 +13,7 @@ export type QuestionPack = Readonly<{
 export type PackPhase = 'upcoming' | 'open' | 'ended';
 
 const SECOND = 1000;
+const DAY = 86_400_000;
 const SECONDS_PER_MINUTE = 60;
 const SECONDS_PER_HOUR = 3600;
 const SECONDS_PER_DAY = 86_400;
@@ -20,6 +21,10 @@ const SECONDS_PER_DAY = 86_400;
 /** Fixed instant the demo treats as "now" when it renders, so prerendered and hydrated output match. */
 export const demoReferenceTime = Date.parse('2026-11-29T09:00:00+07:00');
 
+const introEndedDaysAgo = 12;
+const introStartedDaysAgo = 21;
+const warmUpEndedDaysAgo = 7;
+const warmUpStartedDaysAgo = 14;
 
 type QuizPackFile = Readonly<{
   title: string;
@@ -39,6 +44,20 @@ function packFromQuiz(id: string, quiz: QuizPackFile): QuestionPack {
 }
 
 export const questionPacks: readonly QuestionPack[] = [
+  {
+    id: 'pack-intro',
+    title: messages.packs.intro,
+    startsAt: demoReferenceTime - introStartedDaysAgo * DAY,
+    endsAt: demoReferenceTime - introEndedDaysAgo * DAY,
+    questionNumbers: [],
+  },
+  {
+    id: 'pack-0',
+    title: messages.packs.warmUp,
+    startsAt: demoReferenceTime - warmUpStartedDaysAgo * DAY,
+    endsAt: demoReferenceTime - warmUpEndedDaysAgo * DAY,
+    questionNumbers: [],
+  },
   packFromQuiz('pack-1', quizOne),
   packFromQuiz('pack-2', quizTwo),
 ];

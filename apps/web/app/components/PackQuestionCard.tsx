@@ -21,6 +21,7 @@ export function PackQuestionCard({ question, answer, isUpcoming, isEnded }: Read
 }>): JSX.Element {
   const status = answerStatus(answer, question);
   const label = isUpcoming ? messages.quizGrid.lockedTile : statusLabels[status];
+  const hiddenStatus = status === 'incorrect' || (status === 'pending' && !isUpcoming);
   const points = status === 'correct' ? messages.packDetail.earned(question.points) : label;
 
   return (
@@ -33,7 +34,7 @@ export function PackQuestionCard({ question, answer, isUpcoming, isEnded }: Read
           {messages.quizGrid.questionTile(question.number)}
           <span className="visually-hidden">: {label}</span>
         </span>
-        <span className="pack-question-points">{points}</span>
+        {hiddenStatus ? null : <span className="pack-question-points">{points}</span>}
       </div>
       {isUpcoming ? null : (
         <QuestionBody question={question} answer={answer} status={status} isEnded={isEnded} />

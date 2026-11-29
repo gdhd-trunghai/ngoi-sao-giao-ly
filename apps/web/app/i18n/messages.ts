@@ -193,7 +193,7 @@ export const messages = {
     description: '2026',
     podiumTitle: 'Top 3',
     quarter: (quarter: number) => `Quý ${quarter}`,
-    emptyQuarter: 'Chưa có bài nào kết thúc trong quý này',
+    emptyData: 'Không có dữ liệu trong thời gian này',
     rank: (rank: number) => `Hạng ${rank}: `,
     tableCaption: 'Thứ hạng và điểm',
     rankColumn: 'Hạng',

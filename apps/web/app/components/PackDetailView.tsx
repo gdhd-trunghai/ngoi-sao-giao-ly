@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarCheck, CalendarDays, Check, Clock, Lock, type LucideIcon } from 'lucide-react';
+import { CalendarCheck, CalendarDays, Check, Clock, Lock, type LucideIcon } from 'lucide-react';
 import type { JSX } from 'react';
 import { useParams } from 'react-router';
 
@@ -54,7 +54,6 @@ export function PackDetailView(): JSX.Element {
     <main>
       <div className="page page-narrow pack-detail">
         <section className="pack-hero" aria-labelledby="pack-detail-heading">
-          <p className="eyebrow">{messages.familyName}</p>
           <h1 id="pack-detail-heading">{pack.title}</h1>
           <span className="pack-badge" data-phase={phase}>
             <BadgeIcon aria-hidden="true" size={iconSize} />
@@ -66,7 +65,7 @@ export function PackDetailView(): JSX.Element {
           </p>
         </section>
         {isUpcoming ? <UpcomingNotice startsAt={pack.startsAt} now={now} /> : (
-          <PackSummaryCards pack={pack} summary={summary} standing={standing} />
+          <PackSummaryCards pack={pack} summary={summary} standing={standing} isEnded={isEnded} />
         )}
         <section className="flow" aria-labelledby="pack-questions-heading">
           {isUpcoming ? null : <h2 id="pack-questions-heading">{messages.packDetail.questionsTitle}</h2>}
@@ -85,7 +84,9 @@ export function PackDetailView(): JSX.Element {
         {!isUpcoming && !isEnded && nextQuestion ? (
           <div className="actions">
             <button className="button button-primary" type="button" onClick={() => openQuestion(nextQuestion.number)}>
-              {messages.quizGrid.continuePack(nextQuestion.number)}
+              {summary.answeredCount === 0
+                ? messages.quizGrid.start
+                : messages.quizGrid.continuePack(nextQuestion.number)}
             </button>
           </div>
         ) : null}
@@ -106,7 +107,6 @@ function UpcomingNotice({ startsAt, now }: Readonly<{ startsAt: number; now: num
   return (
     <section className="pack-lock" aria-labelledby="pack-lock-heading">
       <h2 id="pack-lock-heading">{messages.quizGrid.lockedTitle}</h2>
-      <p>{messages.packDetail.opensAt(formatPackTime(startsAt))}</p>
       <div className="countdown" role="timer" aria-label={messages.quizGrid.countdownLabel}>
         {units.map(([value, label]) => (
           <div key={label}>
@@ -131,10 +131,11 @@ export function phaseBadge(pack: QuestionPack, phase: PackPhase, now: number): P
   return { Icon: Clock, label: messages.quizGrid.phaseOpen(formatRemaining(pack.endsAt - now)) };
 }
 
-function PackSummaryCards({ pack, summary, standing }: Readonly<{
+function PackSummaryCards({ pack, summary, standing, isEnded }: Readonly<{
   pack: QuestionPack;
   summary: PackSummary;
   standing: Standing | undefined;
+  isEnded: boolean;
 }>): JSX.Element {
   return (
     <section className="pack-summary" aria-label={messages.packDetail.summaryLabel}>
@@ -152,7 +153,7 @@ function PackSummaryCards({ pack, summary, standing }: Readonly<{
         ) : (
           <>
             <b>{messages.packDetail.noRank}</b>
-            <small>{messages.packDetail.rankPending}</small>
+            <small>{isEnded ? messages.packDetail.rankUnavailable : messages.packDetail.rankPending}</small>
           </>
         )}
       </div>

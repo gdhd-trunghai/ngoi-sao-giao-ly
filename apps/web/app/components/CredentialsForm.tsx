@@ -29,8 +29,8 @@ export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
   }
 
   return (
-    <AccountShell intro={messages.account.intro} title={title}>
-      <p>{messages.account.sampleCredentialsNote(isRegistration)}</p>
+    <AccountShell title={title}>
+      <p>{messages.account.storageNote}</p>
       {error && <p className="feedback" role="alert">{error}</p>}
       <form className="flow" onSubmit={enterDemo}>
         {isRegistration && (
@@ -39,7 +39,6 @@ export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
             <input
               ref={nameInput}
               autoComplete="name"
-              placeholder={messages.account.fullNamePlaceholder}
               maxLength={profileNameMaxLength}
               pattern=".*\S.*"
               required
@@ -55,7 +54,6 @@ export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
           <input
             type="password"
             autoComplete={isRegistration ? 'new-password' : 'off'}
-            placeholder={messages.account.passwordPlaceholder}
             required
           />
         </label>

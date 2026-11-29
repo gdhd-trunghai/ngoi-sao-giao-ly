@@ -11,6 +11,7 @@ import {
 } from 'react-router';
 
 import type { Route } from './+types/root';
+import { themeInitScript } from './theme/theme';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -32,6 +33,7 @@ export function Layout({ children }: { children: React.ReactNode }): JSX.Element
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Ngôi Sao Giáo Lý</title>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Meta />
         <Links />
       </head>

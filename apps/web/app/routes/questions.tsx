@@ -17,6 +17,7 @@ export default function QuestionGrid(): JSX.Element {
   const openPacks = packs.filter((pack) => now >= pack.startsAt);
   const openNumbers = new Set(openPacks.flatMap((pack) => pack.questionNumbers));
   const nextQuestion = questions.find(({ number }) => openNumbers.has(number) && answers[number] === undefined);
+  const hasStarted = [...openNumbers].some((number) => answers[number] !== undefined);
   const heroResultPath = openPacks[0] && `/ket-qua/${openPacks[0].id}`;
 
   return (
@@ -24,12 +25,14 @@ export default function QuestionGrid(): JSX.Element {
       <div className="page">
         <section className="quiz-hero" aria-labelledby="quiz-heading">
           <div>
-            <p className="eyebrow">{messages.familyName}</p>
-            <h1 id="quiz-heading">{messages.quizGrid.heroTitle}</h1>
-            <p>{messages.quizGrid.heroDescription}</p>
+            <hgroup>
+              <p>{messages.quizGrid.heroIntro}</p>
+              <h1 id="quiz-heading">{messages.quizGrid.heroTitle}</h1>
+              <p>{messages.quizGrid.heroAttribution}</p>
+            </hgroup>
             {nextQuestion ? (
               <button className="button button-primary" type="button" onClick={() => openQuestion(nextQuestion.number)}>
-                {messages.quizGrid.continue}
+                {hasStarted ? messages.quizGrid.continue : messages.quizGrid.start}
               </button>
             ) : heroResultPath && (
               <TransitionLink className="button button-primary" to={heroResultPath}>{messages.quizGrid.viewResult}</TransitionLink>

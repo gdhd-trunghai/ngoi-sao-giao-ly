@@ -48,7 +48,6 @@ export function LeaderboardView({ results, joinedOverride }: Readonly<{
           </div>
           <section className="empty-state flow">
             <h2>{messages.leaderboard.emptyTitle}</h2>
-            <p>{messages.leaderboard.emptyDescription}</p>
             <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
           </section>
         </div>
@@ -93,13 +92,16 @@ function Standing({ board, isJoined, onToggleJoin }: Readonly<{
   onToggleJoin?: (() => void) | undefined;
 }>): JSX.Element {
   const { rank, total } = estimateStanding(board.leaders, board.playerScore);
+  const rankLabel = isJoined
+    ? messages.leaderboard.standingRank(rank, total)
+    : messages.leaderboard.estimatedRank(rank, total);
 
   return (
     <div className="standing">
       <div className="standing-main">
         <p className="standing-rank">
           <span className="standing-trophy" aria-hidden="true"><Trophy size={trophySize} /></span>
-          {messages.leaderboard.standingRank(rank, total)}
+          {rankLabel}
         </p>
         <p className="score"><strong>{formatScore(board.playerScore)}</strong> {messages.common.points('').trim()}</p>
       </div>

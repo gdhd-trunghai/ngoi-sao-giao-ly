@@ -12,21 +12,20 @@ export default function ForgotPassword(): JSX.Element {
   const navigate = useTransitionNavigate();
   const error = findPreviewFeedback(messages.forgotPassword.feedback, preview);
 
-  function sendResetLink(event: FormEvent<HTMLFormElement>) {
+  function continuePasswordReset(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void navigate('/tai-khoan/quen-mat-khau/da-gui');
   }
 
   return (
-    <AccountShell intro={messages.forgotPassword.intro} title={messages.forgotPassword.title}>
-      <p>{messages.forgotPassword.demoNote}</p>
+    <AccountShell title={messages.forgotPassword.title}>
       {error && <p className="feedback" role="alert">{error}</p>}
-      <form className="flow" onSubmit={sendResetLink}>
+      <form className="flow" onSubmit={continuePasswordReset}>
         <label className="field">
           {messages.common.email}
           <input type="email" autoComplete="email" placeholder={messages.common.emailPlaceholder} required />
         </label>
-        <button className="button button-primary" type="submit">{messages.forgotPassword.sendLink}</button>
+        <button className="button button-primary" type="submit">{messages.forgotPassword.continue}</button>
       </form>
       <RememberedPassword />
     </AccountShell>

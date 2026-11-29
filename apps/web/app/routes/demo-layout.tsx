@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
 import { QuestionModal } from '~/components/QuestionModal';
+import { ThemeToggle } from '~/components/ThemeToggle';
 import { TransitionLink, TransitionNavLink } from '~/components/TransitionLink';
 import { type DemoContext, profileNameMaxLength } from '~/demo/DemoContext';
 import { answerStatus, questions, sampleAnswers } from '~/demo/questions';
@@ -178,8 +179,8 @@ export default function DemoLayout(): JSX.Element {
       )}
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <span>{messages.familyName}</span>
-          <TransitionLink to="/demo">{messages.layout.demoIndex}</TransitionLink>
+          <span>{messages.footer}</span>
+          <ThemeToggle />
         </div>
       </footer>
     </>

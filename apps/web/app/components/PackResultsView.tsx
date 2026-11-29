@@ -67,11 +67,7 @@ function PackResultCard({ pack, summary, now }: Readonly<{
         </span>
       </div>
       <div className="pack-progress">
-        <p>
-          {hasQuestions
-            ? messages.quizGrid.answeredCount(summary.answeredCount, summary.questions.length)
-            : messages.packResults.title}
-        </p>
+        {hasQuestions && <p>{messages.quizGrid.answeredCount(summary.answeredCount, summary.questions.length)}</p>}
         <p className="score">
           <strong>{formatScore(endedResult?.playerScore ?? summary.score)}</strong>
           {hasQuestions ? ` / ${messages.common.points(summary.maximumScore)}` : ` ${messages.common.points('').trim()}`}

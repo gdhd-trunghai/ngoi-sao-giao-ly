@@ -78,12 +78,17 @@ function NextAction({ nextQuestion, resultPath, onOpenQuestion, isSkip = false }
   isSkip?: boolean;
 }>): JSX.Element {
   const className = isSkip ? 'button button-secondary' : 'button button-primary';
-  const doneLabel = nextQuestion ? messages.question.next : messages.question.viewResult;
-  const label = isSkip ? messages.question.skip : doneLabel;
+  if (nextQuestion) {
+    return (
+      <button className={className} type="button" onClick={() => onOpenQuestion(nextQuestion.number)}>
+        {isSkip ? messages.question.skip : messages.question.next}
+      </button>
+    );
+  }
 
-  return nextQuestion ? (
-    <button className={className} type="button" onClick={() => onOpenQuestion(nextQuestion.number)}>{label}</button>
-  ) : (
-    <TransitionLink className={className} to={resultPath}>{label}</TransitionLink>
+  return (
+    <TransitionLink className={className} to={resultPath}>
+      {isSkip ? messages.question.skipToResult : messages.question.viewResult}
+    </TransitionLink>
   );
 }

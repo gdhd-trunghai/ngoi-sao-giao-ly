@@ -26,8 +26,8 @@ export default function DemoIndex(): JSX.Element {
       <div className="page page-narrow">
         <div className="section-heading flow">
           <h1>{messages.demoIndex.title}</h1>
-          <p>{messages.demoIndex.description}</p>
-          <TransitionLink className="button button-primary" to="/ngoi-sao-giao-ly" onClick={reset}>{messages.demoIndex.openSampleAttempt}</TransitionLink>
+          <p>{messages.demoIndex.restoreDescription}</p>
+          <TransitionLink className="button button-primary" to="/ngoi-sao-giao-ly" onClick={reset}>{messages.demoIndex.restoreAttempt}</TransitionLink>
         </div>
         {demoScenes.map(renderScene)}
       </div>

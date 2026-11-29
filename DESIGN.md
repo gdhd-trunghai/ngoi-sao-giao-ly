@@ -187,6 +187,9 @@ The app uses a bright notebook style. Reuse the tokens in `apps/web/app/app.css`
 - Keep visible keyboard focus, 50px minimum button height, and labeled controls. Use Lucide outline icons for new interface actions.
 - Scale enabled controls to 102% over 140ms when the pointer supports hover and reduced motion is off.
 - Use blue for primary actions and progress, deep blue for links, and light blue for selected answers, results, and the footer.
+- Start in the system color scheme; a footer button switches between light and dark, stored in `localStorage` and applied as `data-theme` on `<html>`.
+- Dark mode redefines only color tokens in `apps/web/app/app.css`: navy page `#121A2A`, sheets `#1B2538`, selection `#22335A`, ink `#E8EDF7`, links `#A9C4FF`.
+- Use `--color-on-primary`, not `--color-paper`, for text on `--color-primary`.
 
 ## Duolingo reference
 

@@ -47,7 +47,9 @@ export function QuestionPackSection({ pack, answers, now, onOpenQuestion }: Read
         <div className="actions">
           {nextQuestion ? (
             <button className="button button-primary" type="button" onClick={() => onOpenQuestion(nextQuestion.number)}>
-              {messages.quizGrid.continuePack(nextQuestion.number)}
+              {summary.answeredCount === 0
+                ? messages.quizGrid.start
+                : messages.quizGrid.continuePack(nextQuestion.number)}
             </button>
           ) : (
             <TransitionLink className="button button-primary" to={`/ket-qua/${pack.id}`}>{messages.quizGrid.viewResult}</TransitionLink>
@@ -169,12 +171,11 @@ function LockedPackDialog({ pack, now, dialogRef }: Readonly<{
       title={messages.quizGrid.lockedTitle}
       actions={(
         <button className="button button-primary" type="button" onClick={() => dialogRef.current?.close()}>
-          {messages.quizGrid.understood}
+          {messages.quizGrid.close}
         </button>
       )}
     >
-      <p>{messages.quizGrid.lockedDescription(pack.title)}</p>
-      <p><strong>{formatPackTime(pack.startsAt)}</strong></p>
+      <p>{messages.quizGrid.lockedDescription(pack.title, formatPackTime(pack.startsAt))}</p>
       <div className="countdown" role="timer" aria-label={messages.quizGrid.countdownLabel}>
         {units.map(([value, label]) => (
           <div key={label}>

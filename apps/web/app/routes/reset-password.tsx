@@ -31,7 +31,7 @@ export default function ResetPassword(): JSX.Element {
   }
 
   return (
-    <AccountShell intro={messages.resetPassword.intro} title={messages.resetPassword.title}>
+    <AccountShell title={messages.resetPassword.title}>
       <p>{messages.resetPassword.choosePassword(passwordMinLength)}</p>
       {error && <p className="feedback" role="alert">{error}</p>}
       <form className="flow" onSubmit={resetPassword}>

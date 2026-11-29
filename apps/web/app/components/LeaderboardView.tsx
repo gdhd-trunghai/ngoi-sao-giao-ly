@@ -1,4 +1,4 @@
-import { Check, Crown, Trophy } from 'lucide-react';
+import { Crown, Trophy } from 'lucide-react';
 import { type JSX, useState } from 'react';
 
 import { TransitionLink } from '~/components/TransitionLink';
@@ -13,13 +13,12 @@ import {
   rankEntries,
   sumResults,
 } from '~/demo/leaderboard';
-import { endedPacks, formatPackDate, questionPacks } from '~/demo/packs';
+import { endedPacks, questionPacks } from '~/demo/packs';
 import { useDemoClock } from '~/hooks/useDemoClock';
 import { messages } from '~/i18n/messages';
 
 const podiumSize = 3;
 const clockIntervalMs = 60_000;
-const iconSize = 16;
 const trophySize = 20;
 const crownSize = 36;
 const firstQuarter = 1;
@@ -42,8 +41,6 @@ function currentQuarter(now: number): Quarter {
 }
 
 type Board = Readonly<{ leaders: readonly LeaderboardEntry[]; playerScore: number }>;
-
-const emptyBoard: Board = { leaders: [], playerScore: 0 };
 
 export function LeaderboardView({ results, joinedOverride }: Readonly<{
   results: readonly PackResult[];
@@ -108,18 +105,6 @@ export function LeaderboardView({ results, joinedOverride }: Readonly<{
               />
               <LeaderboardTable entries={overallEntries} />
             </section>
-            <section className="flow" aria-label={messages.leaderboard.packsTitle}>
-              {quarterPacks.map((pack) => (
-                <PackBoard
-                  key={pack.id}
-                  id={pack.id}
-                  title={pack.title}
-                  endedOn={formatPackDate(pack.endsAt)}
-                  board={resultByPack.get(pack.id) ?? emptyBoard}
-                  isJoined={isJoined}
-                />
-              ))}
-            </section>
           </>
         )}
       </div>
@@ -153,29 +138,6 @@ function Standing({ board, isJoined, onToggleJoin }: Readonly<{
         </button>
       ) : null}
     </div>
-  );
-}
-
-function PackBoard({ id, title, endedOn, board, isJoined }: Readonly<{
-  id: string;
-  title: string;
-  endedOn: string;
-  board: Board;
-  isJoined: boolean;
-}>): JSX.Element {
-  const headingId = `${id}-leaderboard-heading`;
-
-  return (
-    <article className="pack" aria-labelledby={headingId}>
-      <div className="pack-title-row">
-        <h3 id={headingId} className="pack-title">{title}</h3>
-        <span className="pack-badge" data-phase="ended">
-          <Check aria-hidden="true" size={iconSize} />
-          {messages.leaderboard.packEnded(endedOn)}
-        </span>
-      </div>
-      <LeaderboardTable entries={rankEntries(board.leaders, board.playerScore, isJoined)} />
-    </article>
   );
 }
 
@@ -218,10 +180,6 @@ function LeaderboardHero({ entries, quarter, onSelectQuarter, panelId }: Readonl
             ))}
           </div>
         </div>
-        <span className="leaderboard-hero-label">
-          <Trophy aria-hidden="true" size={iconSize} />
-          {messages.leaderboard.podiumTitle}
-        </span>
       </div>
       <ol key={quarter} className="podium-entries hero-inner" aria-label={messages.leaderboard.podiumTitle}>
         {entries.map((entry, index) => {

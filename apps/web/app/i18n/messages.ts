@@ -202,7 +202,6 @@ export const messages = {
     joinLabel: 'Hiện điểm của em trên bảng xếp hạng',
     standingRank: (rank: number, total: number) => `Hạng ${rank}/${total}`,
     estimatedRank: (rank: number, total: number) => `Hạng dự kiến ${rank}/${total}`,
-    packsTitle: 'Xếp hạng từng bài',
     overallLabel: 'Xếp hạng chung',
     packEnded: (date: string) => `Hết hạn làm bài ngày ${date}`,
     emptyTitle: 'Chưa có ai trên bảng xếp hạng',

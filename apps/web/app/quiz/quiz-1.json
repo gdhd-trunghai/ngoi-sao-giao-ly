@@ -1,0 +1,699 @@
+{
+    "title": "Ôn tập Ngân Vang Thánh Đường 2026 - Phần 1",
+    "startTime": "2026-11-29T00:00:00+07:00",
+    "endTime": "2026-12-05T23:59:59+07:00",
+    "questions": [
+        {
+            "id": 1,
+            "type": "single_choice",
+            "question": "Câu kinh sau đây thuộc bài kinh nào?\n\n> Hỗn độn tôn sư  \n> Càn khôn chủ tể  \n> Quy thế giới ư nhứt khí chi trung  \n> Ốc trần hoàn ư song thủ chi nội.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "b",
+                    "text": "Kinh Phật Giáo Bửu Cáo."
+                },
+                {
+                    "id": "c",
+                    "text": "Kinh Tiên Giáo Bửu Cáo."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 2,
+            "type": "single_choice",
+            "question": "Bài Phật Giáo Bửu Cáo nhắc đến vị nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Đức Nhiên Đăng Cổ Phật."
+                },
+                {
+                    "id": "b",
+                    "text": "Đức Khổng Tử."
+                },
+                {
+                    "id": "c",
+                    "text": "Đức Phật Thích Ca."
+                },
+                {
+                    "id": "d",
+                    "text": "Đức Thái Thượng Đạo Tổ."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 3,
+            "type": "single_choice",
+            "question": "Đọc xong bài Phật Giáo Bửu Cáo khi cúng tứ thời, em lạy mấy lạy?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "3 lạy, mỗi lạy 3 gật."
+                },
+                {
+                    "id": "b",
+                    "text": "3 lạy, mỗi lạy 4 gật."
+                },
+                {
+                    "id": "c",
+                    "text": "4 lạy, không gật."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 4,
+            "type": "single_choice",
+            "question": "Trong thánh thất, bàn thờ Thầy đặt ở đâu?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Cửu Trùng Đài."
+                },
+                {
+                    "id": "b",
+                    "text": "Bát Quái Đài."
+                },
+                {
+                    "id": "c",
+                    "text": "Hiệp Thiên Đài."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 5,
+            "type": "single_choice",
+            "question": "Ngay trước bàn thờ Thầy đặt 1 cái bàn nhỏ thấp hơn gọi là bàn gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Bàn thờ Tiên Thiên."
+                },
+                {
+                    "id": "b",
+                    "text": "Bàn Hậu Thiên."
+                },
+                {
+                    "id": "c",
+                    "text": "Bàn thờ Đức Quan Âm."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 6,
+            "type": "single_choice",
+            "question": "Người tu hành muốn giữ giới cấm tửu nhục cần phải làm gì?\n\n- **a.** Không được uống bia, chỉ được uống rượu.\n- **b.** Không dùng các chất kích thích gây nghiện.\n- **c.** Không say mê rượu thịt.\n- **d.** Không ăn uống điều độ để cơ thể quen với việc khổ cực.\n- **e.** Ăn chay nhưng có thể ham muốn rượu thịt hoặc của ngon vật lạ.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Ý a, b."
+                },
+                {
+                    "id": "b",
+                    "text": "Ý a, c, e."
+                },
+                {
+                    "id": "c",
+                    "text": "Ý b, c."
+                },
+                {
+                    "id": "d",
+                    "text": "Ý b, c, d."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 7,
+            "type": "single_choice",
+            "question": "Điền vào chỗ trống:\n\n> chỉ cấm chúng nó … làm cho … tâm hồn trở ra cuồng ngây mất tính tốt con người, sanh điều vô lễ, nên Thầy cấm …",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "say mê, rối loạn, tửu nhục."
+                },
+                {
+                    "id": "b",
+                    "text": "ham mê, tửu nhục, bấn loạn."
+                },
+                {
+                    "id": "c",
+                    "text": "tửu nhục, rối loạn, ham mê."
+                },
+                {
+                    "id": "d",
+                    "text": "tửu nhục, bấn loạn, ham mê."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 8,
+            "type": "single_choice",
+            "question": "Người khai sáng ra Tiên Giáo là ai?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Đức Phật Thích Ca."
+                },
+                {
+                    "id": "b",
+                    "text": "Đức Chúa Jesus."
+                },
+                {
+                    "id": "c",
+                    "text": "Đức Lão Tử."
+                },
+                {
+                    "id": "d",
+                    "text": "Đức Khổng Tử."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 9,
+            "type": "single_choice",
+            "question": "Chọn đáp án đúng điền vào chỗ trống:\n\n> Nam mô … Tam Thanh Ứng Hoá Thiên Tôn.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Cao Đài Tiên Ông."
+                },
+                {
+                    "id": "b",
+                    "text": "Thái Thượng Đạo Tổ."
+                },
+                {
+                    "id": "c",
+                    "text": "Nhiên Đăng Cổ Phật."
+                },
+                {
+                    "id": "d",
+                    "text": "Khổng Thánh Tiên Sư."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 10,
+            "type": "single_choice",
+            "question": "Trong bài Tiên Giáo Bửu Cáo có câu nói về Đức Lão Tử:\n\n> Nhị ngoạt thập ngũ phân tánh giáng sanh\n\nVậy Đức Lão Tử sinh vào ngày tháng âm lịch nào sau đây?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "12/05"
+                },
+                {
+                    "id": "b",
+                    "text": "15/02"
+                },
+                {
+                    "id": "c",
+                    "text": "25/02."
+                },
+                {
+                    "id": "d",
+                    "text": "15/05."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 11,
+            "type": "single_choice",
+            "question": "Chọn đáp án đúng:",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Đạo phục của tín đồ Cao Đài đều giống nhau kể cả nam và nữ."
+                },
+                {
+                    "id": "b",
+                    "text": "Đạo phục dành cho tín đồ và chức sắc khi cúng kiếng đều giống nhau."
+                },
+                {
+                    "id": "c",
+                    "text": "Tín đồ Cao Đài mặc đạo phục màu trắng để dễ nhận biết khi nó bị dơ bẩn."
+                },
+                {
+                    "id": "d",
+                    "text": "Đạo phục của tín đồ là áo dài trắng, quần dài trắng theo kiểu truyền thống người Việt, nam đội thêm khăn đen."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 12,
+            "type": "single_choice",
+            "question": "Em hoà thuận với anh em là em đã làm được một phần của điều luật thứ mấy trong Mười điều luật?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thứ 1."
+                },
+                {
+                    "id": "b",
+                    "text": "Thứ 8."
+                },
+                {
+                    "id": "c",
+                    "text": "Thứ 3."
+                },
+                {
+                    "id": "d",
+                    "text": "Thứ 5."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 13,
+            "type": "single_choice",
+            "question": "Bài Thánh Giáo Bửu Cáo được đọc theo giọng nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Giọng nam ai."
+                },
+                {
+                    "id": "b",
+                    "text": "Giọng nam xuân."
+                },
+                {
+                    "id": "c",
+                    "text": "Tuỳ theo mỗi thời cúng, bài Thánh Giáo Bửu Cáo được đọc theo giọng nam ai hoặc nam xuân."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 14,
+            "type": "single_choice",
+            "question": "Câu kinh sau nằm trong bài kinh nào?\n\n> Quế Hương nội điện,  \n> Văn thỉ thượng cung  \n> Cửu thập ngũ hồi  \n> Chưởng thiện quả ư thi thơ chi phố.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Phật Giáo Bửu Cáo."
+                },
+                {
+                    "id": "b",
+                    "text": "Tiên Giáo Bửu Cáo."
+                },
+                {
+                    "id": "c",
+                    "text": "Thánh Giáo Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Khai kinh."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 15,
+            "type": "single_choice",
+            "question": "Chọn đáp án đúng:\n\n> Tại thánh thất ở Gò Kén, Tây Ninh vào ngày Rằm tháng Mười năm Bính Dần (1926) đã diễn ra …, đây cũng là dịp … cho toàn thể mọi người biết. Hằng năm, người Cao Đài lấy ngày Rằm tháng Mười âm lịch làm ngày …",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "kỷ niệm Khai Minh Đại Đạo, lễ khánh thành thánh thất, công khai Đại Đạo Tam Kỳ Phổ Độ."
+                },
+                {
+                    "id": "b",
+                    "text": "lễ khánh thành thánh thất, công khai Đại Đạo Tam Kỳ Phổ Độ, kỷ niệm Khai Minh Đại Đạo."
+                },
+                {
+                    "id": "c",
+                    "text": "công khai Đại Đạo Tam Kỳ Phổ Độ, lễ khánh thành thánh thất, kỷ niệm Khai Minh Đại Đạo."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 16,
+            "type": "single_choice",
+            "question": "Khi dâng Tam bửu, 3 bài kinh được đọc theo thứ tự nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Dâng trà, Dâng hoa, Dâng tửu."
+                },
+                {
+                    "id": "b",
+                    "text": "Dâng hoa, Dâng trà, Dâng tửu."
+                },
+                {
+                    "id": "c",
+                    "text": "Dâng hoa, Dâng tửu, Dâng trà."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng tửu, Dâng hoa, Dâng trà."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 17,
+            "type": "single_choice",
+            "question": "Câu kinh sau thuộc bài kinh nào?\n\n> Khấu đầu cung hiến chước hồ tương",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Dâng hoa."
+                },
+                {
+                    "id": "b",
+                    "text": "Dâng tửu."
+                },
+                {
+                    "id": "c",
+                    "text": "Dâng trà."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 18,
+            "type": "single_choice",
+            "question": "Khi đọc 3 bài kinh dâng Tam bửu sau mỗi bài kinh thì lạy:",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "3 lạy, 4 gật."
+                },
+                {
+                    "id": "b",
+                    "text": "3 lạy, 3 gật."
+                },
+                {
+                    "id": "c",
+                    "text": "1 lạy, 4 gật."
+                },
+                {
+                    "id": "d",
+                    "text": "1 lạy."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 19,
+            "type": "single_choice",
+            "question": "> Một lòng hồi hướng quy y,  \n> Chí tâm thanh tịnh kịp kỳ hồng ân.\n\nCâu thánh giáo trên khuyên chúng ta tịnh tâm hồi hướng để nhận được điều gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Được cuộc sống thêm giàu có."
+                },
+                {
+                    "id": "b",
+                    "text": "Đón nhận hồng ân của Thầy."
+                },
+                {
+                    "id": "c",
+                    "text": "Được nổi tiếng khắp nơi."
+                },
+                {
+                    "id": "d",
+                    "text": "Không được gì vì trẻ em không hồi hướng được."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 20,
+            "type": "single_choice",
+            "question": "Khi mặc đạo phục thì phải như thế nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Phải đi đứng đàng hoàng, không đùa giỡn."
+                },
+                {
+                    "id": "b",
+                    "text": "Khi mặc áo dài trắng có thể mặc quần jean."
+                },
+                {
+                    "id": "c",
+                    "text": "Khi mặc đạo phục em chỉnh sửa và cài nút đạo phục cẩn thận trước khi ra khỏi phòng."
+                },
+                {
+                    "id": "d",
+                    "text": "A và C đúng."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 21,
+            "type": "single_choice",
+            "question": "Khi đọc xong bài Tiên Giáo Bửu Cáo, em lạy mấy lạy?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "3 lạy, mỗi lạy 4 gật."
+                },
+                {
+                    "id": "b",
+                    "text": "3 lạy, mỗi lạy 3 gật."
+                },
+                {
+                    "id": "c",
+                    "text": "4 lạy, không gật."
+                },
+                {
+                    "id": "d",
+                    "text": "4 lạy, mỗi lạy 3 gật."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 22,
+            "type": "single_choice",
+            "question": "Từ bàn thờ Thầy nhìn ra phía trước, bên trái là bàn thờ gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Bàn thờ Hộ Pháp."
+                },
+                {
+                    "id": "b",
+                    "text": "Bàn thờ Đức Quan Âm."
+                },
+                {
+                    "id": "c",
+                    "text": "Bàn thờ Đức Quan Thánh."
+                },
+                {
+                    "id": "d",
+                    "text": "Bàn Hậu Thiên."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 23,
+            "type": "single_choice",
+            "question": "Đạo phục thường ngày của chức sắc như thế nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Mặc theo quy định đạo phục ở Pháp chánh truyền dùng trong các nghi lễ."
+                },
+                {
+                    "id": "b",
+                    "text": "Mặc đạo phục như tín đồ."
+                },
+                {
+                    "id": "c",
+                    "text": "A và B sai."
+                },
+                {
+                    "id": "d",
+                    "text": "A và B đúng."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 24,
+            "type": "single_choice",
+            "question": "Trong quá trình mở đạo, chùa nào đã được chuyển thành Thánh thất?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Chùa Gò Kén."
+                },
+                {
+                    "id": "b",
+                    "text": "Chùa Từ Lâm."
+                },
+                {
+                    "id": "c",
+                    "text": "Chùa Quan Âm."
+                },
+                {
+                    "id": "d",
+                    "text": "Tất cả đều sai."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 25,
+            "type": "single_choice",
+            "question": "Ở bàn thờ Hộ Pháp, trên bàn thờ chữ gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Chữ Tinh."
+                },
+                {
+                    "id": "b",
+                    "text": "Chữ Khí."
+                },
+                {
+                    "id": "c",
+                    "text": "Chữ Thần."
+                },
+                {
+                    "id": "d",
+                    "text": "Chữ Pháp."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 26,
+            "type": "single_choice",
+            "question": "Em hiếu thảo với cha mẹ là em đã làm được một phần của điều luật thứ mấy trong Mười điều luật?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thứ 1."
+                },
+                {
+                    "id": "b",
+                    "text": "Thứ 8."
+                },
+                {
+                    "id": "c",
+                    "text": "Thứ 3."
+                },
+                {
+                    "id": "d",
+                    "text": "Thứ 5."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 27,
+            "type": "single_choice",
+            "question": "Đức Lão Tử được xưng tụng là gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thái Thượng Đạo Tổ."
+                },
+                {
+                    "id": "b",
+                    "text": "Lý Đại Tiên Trưởng."
+                },
+                {
+                    "id": "c",
+                    "text": "Thái Bạch Kim Tinh."
+                },
+                {
+                    "id": "d",
+                    "text": "Khổng Thánh Tiên Sư."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 28,
+            "type": "single_choice",
+            "question": "Bàn thờ Tiền khai Đại Đạo và các Thánh tông đồ nằm ở đâu?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Bát Quái Đài."
+                },
+                {
+                    "id": "b",
+                    "text": "Cửu Trùng Đài."
+                },
+                {
+                    "id": "c",
+                    "text": "Hiệp Thiên Đài."
+                },
+                {
+                    "id": "d",
+                    "text": "Báo ân từ."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 29,
+            "type": "single_choice",
+            "question": "Tại Báo ân từ, từ trong nhìn ra phía trước, bên trái và bên phải lần lượt là bàn thờ nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Bàn thờ bổn đạo nam quá vãng, bàn thờ bổn đạo nữ quá vãng."
+                },
+                {
+                    "id": "b",
+                    "text": "Bàn thờ Đức Quan Thánh, bàn thờ Đức Quan Âm."
+                },
+                {
+                    "id": "c",
+                    "text": "Bàn thờ bổn đạo nữ quá vãng, bàn thờ bổn đạo nam quá vãng."
+                },
+                {
+                    "id": "d",
+                    "text": "Bàn thờ Đức Quan Âm, bàn thờ Đức Quan Thánh."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 30,
+            "type": "single_choice",
+            "question": "Trên tất cả các bàn thờ tại Thánh thất đều có đặt những gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Lư hương, bình hoa, dĩa quả."
+                },
+                {
+                    "id": "b",
+                    "text": "Lư hương, đèn Thái Cực, lễ phẩm."
+                },
+                {
+                    "id": "c",
+                    "text": "Lư hương, lư trầm, đèn Thái Cực."
+                },
+                {
+                    "id": "d",
+                    "text": "Lư hương, cặp đèn, lễ phẩm."
+                }
+            ],
+            "correctAnswer": "a"
+        }
+    ]
+}

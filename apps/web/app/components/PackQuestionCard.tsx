@@ -5,6 +5,8 @@ import { TransitionLink } from '~/components/TransitionLink';
 import { answerStatus, questions, statusLabels } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
 
+import { QuestionMarkdown } from './QuestionMarkdown';
+
 type Question = (typeof questions)[number];
 
 const statusIcons = { pending: null, correct: Check, incorrect: X };
@@ -60,7 +62,7 @@ function QuestionBody({ question, answer, status, isEnded }: Readonly<{
 
   return (
     <>
-      <p className="pack-question-prompt">{question.prompt}</p>
+      <div className="pack-question-prompt"><QuestionMarkdown>{question.prompt}</QuestionMarkdown></div>
       <dl className="pack-question-answers">
         {answer === undefined ? null : (
           <div><dt>{messages.question.yourChoice}:</dt><dd>{answer}</dd></div>

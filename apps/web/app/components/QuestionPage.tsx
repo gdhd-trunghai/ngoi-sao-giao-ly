@@ -7,6 +7,7 @@ import { questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
 
 import { QuestionChoices } from './QuestionChoices';
+import { QuestionMarkdown } from './QuestionMarkdown';
 
 export function QuestionPage({ isUncertain }: Readonly<{ isUncertain: boolean }>): JSX.Element {
   const { number } = useParams();
@@ -29,7 +30,9 @@ export function QuestionPage({ isUncertain }: Readonly<{ isUncertain: boolean }>
         <div className="question-toolbar">
           <p className="question-position">{messages.question.position(question.number, questions.length)}</p>
         </div>
-        <h1 className="question-prompt">{question.prompt}</h1>
+        <div className="question-prompt" role="heading" aria-level={1}>
+          <QuestionMarkdown>{question.prompt}</QuestionMarkdown>
+        </div>
         <QuestionChoices key={question.number} question={question} isUncertain={isUncertain} />
       </div>
     </main>

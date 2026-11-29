@@ -1,4 +1,6 @@
 import { messages } from '../i18n/messages';
+import quizOne from '../quiz/quiz-1.json';
+import quizTwo from '../quiz/quiz-2.json';
 
 type Question = Readonly<{
   number: number;
@@ -10,44 +12,27 @@ type Question = Readonly<{
 
 const QUESTION_POINTS = 5;
 
-export const questions: readonly Question[] = [
-  {
-    number: 1,
-    prompt: 'Ai đã tạo dựng trời đất?',
-    options: ['Thiên Chúa', 'Ông Môsê', 'Thánh Phêrô', 'Vua Đavít'],
-    correct: 'Thiên Chúa',
-  },
-  {
-    number: 2,
-    prompt: 'Chúa Giêsu sinh ra tại đâu?',
-    options: ['Nadarét', 'Bêlem', 'Giêrusalem', 'Caphácnaum'],
-    correct: 'Bêlem',
-  },
-  {
-    number: 3,
-    prompt: 'Chúa Giêsu dạy các môn đệ đọc kinh nào?',
-    options: ['Kinh Kính Mừng', 'Kinh Lạy Cha', 'Kinh Tin Kính', 'Kinh Sáng Danh'],
-    correct: 'Kinh Lạy Cha',
-  },
-  {
-    number: 4,
-    prompt: 'Ai đã làm phép rửa cho Chúa Giêsu tại sông Giođan?',
-    options: ['Thánh Phêrô', 'Thánh Giuse', 'Thánh Gioan Tẩy Giả', 'Thánh Phaolô'],
-    correct: 'Thánh Gioan Tẩy Giả',
-  },
-  {
-    number: 5,
-    prompt: 'Hội Thánh mừng Chúa Giêsu sống lại vào lễ nào?',
-    options: ['Lễ Giáng Sinh', 'Lễ Hiện Xuống', 'Lễ Phục Sinh', 'Lễ Truyền Tin'],
-    correct: 'Lễ Phục Sinh',
-  },
-  {
-    number: 6,
-    prompt: 'Có bao nhiêu bí tích trong Hội Thánh Công giáo?',
-    options: ['Ba', 'Năm', 'Bảy', 'Mười'],
-    correct: 'Bảy',
-  },
-].map((question) => ({ ...question, points: QUESTION_POINTS }));
+type QuizFile = Readonly<{
+  questions: readonly Readonly<{
+    id: number;
+    question: string;
+    options: readonly Readonly<{ id: string; text: string }>[];
+    correctAnswer: string;
+  }>[];
+}>;
+
+function toQuestion({ id, question, options, correctAnswer }: QuizFile['questions'][number]): Question {
+  const correctOption = options.find((option) => option.id === correctAnswer);
+  return {
+    number: id,
+    prompt: question,
+    options: options.map(({ text }) => text),
+    correct: correctOption?.text ?? '',
+    points: QUESTION_POINTS,
+  };
+}
+
+export const questions: readonly Question[] = [...quizOne.questions, ...quizTwo.questions].map(toQuestion);
 
 export const maximumScore = questions.reduce((total, question) => total + question.points, 0);
 

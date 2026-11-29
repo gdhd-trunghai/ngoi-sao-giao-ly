@@ -1,0 +1,727 @@
+{
+    "title": "Ôn tập Ngân Vang Thánh Đường 2026 - Phần 2",
+    "startTime": "2026-12-06T00:00:00+07:00",
+    "endTime": "2026-12-19T23:59:59+07:00",
+    "questions": [
+        {
+            "id": 31,
+            "type": "single_choice",
+            "question": "Chọn câu trả lời đúng:",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Đạo phục của tín đồ Cao Đài đều giống nhau, kể cả nam và nữ."
+                },
+                {
+                    "id": "b",
+                    "text": "Đạo phục giành cho tín đồ và chức sắc khi cúng kiếng đều giống nhau."
+                },
+                {
+                    "id": "c",
+                    "text": "Tín đồ Cao Đài mặc đạo phục màu trắng để dễ nhận biết, khi nó bị dơ bẩn."
+                },
+                {
+                    "id": "d",
+                    "text": "Đạo phục của tín đồ là áo dài trắng, quần dài trắng theo kiểu truyền thống người Việt, nam đội thêm khăn đen."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 32,
+            "type": "single_choice",
+            "question": "Với các bài kinh sau:\n\n- Phật Giáo Bửu Cáo (1)\n- Thánh Giáo Bửu Cáo (2)\n- Dâng Tam Bửu (3)\n- Tiên Giáo Bửu Cáo (4)\n\nThứ tự được đọc khi cúng tứ thời là gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "3, 2, 1, 4."
+                },
+                {
+                    "id": "b",
+                    "text": "4, 2, 3, 1."
+                },
+                {
+                    "id": "c",
+                    "text": "2, 1, 3, 4."
+                },
+                {
+                    "id": "d",
+                    "text": "1, 4, 2, 3."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 33,
+            "type": "single_choice",
+            "question": "Câu niệm sau bài kinh Tiên Giáo Bửu Cáo là gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Nam mô Thái Thượng Đạo Tổ Tam Thanh Ứng Hoá Thiên Tôn."
+                },
+                {
+                    "id": "b",
+                    "text": "Nam mô Khổng Thánh Tiên Sư Hưng Nho Thạnh Thế Thiên Tôn."
+                },
+                {
+                    "id": "c",
+                    "text": "Nam mô Nhiên Đăng Cổ Phật Vô Vi Xiển Giáo Thiên Tôn."
+                },
+                {
+                    "id": "d",
+                    "text": "Nam mô Cao Đài Tiên Ông Đại Bồ Tát Ma Ha Tát."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 34,
+            "type": "single_choice",
+            "question": "Câu niệm sau bài kinh Thánh Giáo Bửu Cáo là gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Nam mô Thái Thượng Đạo Tổ Tam Thanh Ứng Hoá Thiên Tôn."
+                },
+                {
+                    "id": "b",
+                    "text": "Nam mô Khổng Thánh Tiên Sư Hưng Nho Thạnh Thế Thiên Tôn."
+                },
+                {
+                    "id": "c",
+                    "text": "Nam mô Nhiên Đăng Cổ Phật Vô Vi Xiển Giáo Thiên Tôn."
+                },
+                {
+                    "id": "d",
+                    "text": "Nam mô Cao Đài Tiên Ông Đại Bồ Tát Ma Ha Tát."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 35,
+            "type": "single_choice",
+            "question": "Câu niệm sau bài kinh Phật Giáo Bửu Cáo là gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Nam mô Thái Thượng Đạo Tổ Tam Thanh Ứng Hoá Thiên Tôn."
+                },
+                {
+                    "id": "b",
+                    "text": "Nam mô Khổng Thánh Tiên Sư Hưng Nho Thạnh Thế Thiên Tôn."
+                },
+                {
+                    "id": "c",
+                    "text": "Nam mô Nhiên Đăng Cổ Phật Vô Vi Xiển Giáo Thiên Tôn."
+                },
+                {
+                    "id": "d",
+                    "text": "Nam mô Cao Đài Tiên Ông Đại Bồ Tát Ma Ha Tát."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 36,
+            "type": "single_choice",
+            "question": "Ai là người truyền bá đạo Nho?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Đức Phật Thích Ca."
+                },
+                {
+                    "id": "b",
+                    "text": "Đức Nhiên Đăng Cổ Phật."
+                },
+                {
+                    "id": "c",
+                    "text": "Đức Lão Tử."
+                },
+                {
+                    "id": "d",
+                    "text": "Đức Khổng Tử."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 37,
+            "type": "single_choice",
+            "question": "“Văn Tuyên” trong câu kinh sau là hiệu của ai?\n\n> Văn Tuyên tư lộc,  \n> Hoằng nhơn Đế Quân,",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Đức Ngô Đại Tiên."
+                },
+                {
+                    "id": "b",
+                    "text": "Đức Lão Tử."
+                },
+                {
+                    "id": "c",
+                    "text": "Đức Quan Thánh."
+                },
+                {
+                    "id": "d",
+                    "text": "Đức Khổng Tử."
+                }
+            ],
+            "correctAnswer": "d"
+        },
+        {
+            "id": 38,
+            "type": "single_choice",
+            "question": "Ngày Rằm tháng Mười năm Bính Dần (1926), tại Gò Kén, Tây Ninh, đã diễn ra sự việc quan trọng nào trong đạo Cao Đài?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thầy bắt đầu truyền đạo cho 12 vị môn đệ."
+                },
+                {
+                    "id": "b",
+                    "text": "Các môn đệ Cao Đài đầu tiên hợp nhất."
+                },
+                {
+                    "id": "c",
+                    "text": "Đại Đạo Tam Kỳ Phổ Độ chính thức công khai."
+                },
+                {
+                    "id": "d",
+                    "text": "Ngài Lê Văn Trung nộp Tờ Khai Đại Đạo cho thống đốc Nam kỳ."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 39,
+            "type": "single_choice",
+            "question": "Lễ phẩm dâng cúng tượng trưng cho Tam Bửu gồm: hoa, rượu, trà. Vậy hoa tượng trưng cho gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thần."
+                },
+                {
+                    "id": "b",
+                    "text": "Khí."
+                },
+                {
+                    "id": "c",
+                    "text": "Tinh."
+                },
+                {
+                    "id": "d",
+                    "text": "Nhật."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 40,
+            "type": "single_choice",
+            "question": "Lễ phẩm dâng cúng tượng trưng cho Tam Bửu gồm: hoa, rượu, trà. Vậy rượu tượng trưng cho gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thần."
+                },
+                {
+                    "id": "b",
+                    "text": "Khí."
+                },
+                {
+                    "id": "c",
+                    "text": "Tinh."
+                },
+                {
+                    "id": "d",
+                    "text": "Nguyệt."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 41,
+            "type": "single_choice",
+            "question": "Lễ phẩm dâng cúng tượng trưng cho Tam Bửu gồm: hoa, rượu, trà. Vậy trà tượng trưng cho gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thần."
+                },
+                {
+                    "id": "b",
+                    "text": "Khí."
+                },
+                {
+                    "id": "c",
+                    "text": "Tinh."
+                },
+                {
+                    "id": "d",
+                    "text": "Thuỷ."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 42,
+            "type": "single_choice",
+            "question": "Hai câu kinh sau thuộc bài kinh nào?\n\n> Đạo gốc bởi lòng thành, tín, hiệp  \n> Lòng nương nhang khói tiếp truyền ra",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 43,
+            "type": "single_choice",
+            "question": "Hai câu kinh sau thuộc bài kinh nào?\n\n> Lòng sở vọng gắng ghi đảo cáo,  \n> Nhờ Ơn Trên bổ báo phước lành.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 44,
+            "type": "single_choice",
+            "question": "Hai câu kinh sau thuộc bài kinh nào?\n\n> Xin Thần, Thánh ruổi dong cỡi hạc,  \n> Xuống phàm trần vội gác xe Tiên",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 45,
+            "type": "single_choice",
+            "question": "Hai câu kinh sau thuộc bài kinh nào?\n\n> Biển trần khổ vơi vơi trời nước,  \n> Ánh thái dương giọi trước phương Đông",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 46,
+            "type": "single_choice",
+            "question": "Hai câu kinh sau thuộc bài kinh nào?\n\n> Trong tam giáo có lời khuyến dạy,  \n> Gốc bởi lòng làm phải làm lành",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 47,
+            "type": "single_choice",
+            "question": "Hai câu kinh sau thuộc bài kinh nào?\n\n> Làm người rõ thấu lý sâu,  \n> Sửa lòng trong sạch tụng cầu thánh kinh.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 48,
+            "type": "single_choice",
+            "question": "Đoạn kinh sau thuộc bài kinh nào?\n\n> Đại La Thiên Đế,  \n> Thái Cực Thánh Hoàng.  \n> Hoá dục quần sanh  \n> Thống ngự vạn vật",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 49,
+            "type": "single_choice",
+            "question": "Đoạn kinh sau thuộc bài kinh nào?\n\n> Huyền Khung Cao Thượng Đế,  \n> Ngọc Hoàng tích phước hựu tội,  \n> Đại Thiên Tôn.",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Kinh Niệm Hương."
+                },
+                {
+                    "id": "b",
+                    "text": "Khai Kinh."
+                },
+                {
+                    "id": "c",
+                    "text": "Ngọc Hoàng Thượng Đế Bửu Cáo."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Hoa."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 50,
+            "type": "single_choice",
+            "question": "Cúng tứ thời là dâng lễ cúng Thầy vào các giờ nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Tý, ngọ, mẹo, dậu."
+                },
+                {
+                    "id": "b",
+                    "text": "Tý, mùi, ngọ, dậu."
+                },
+                {
+                    "id": "c",
+                    "text": "Tý, sửu, mẹo, dậu."
+                },
+                {
+                    "id": "d",
+                    "text": "Tý, dần, mẹo, dậu."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 51,
+            "type": "single_choice",
+            "question": "Ngày thường, khi cúng tứ thời thì chuẩn bị lễ phẩm gồm những gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Thời tý, ngọ: rót ba ly rượu, mỗi ly 3 phần rượu; thời mẹo, dậu: rót một chén nước trong (bên trái), một chén nước trà (bên phải), mỗi chén rót 8 phần nước."
+                },
+                {
+                    "id": "b",
+                    "text": "Thời tý, ngọ: rót một chén nước trong (bên trái), một chén nước trà (bên phải), mỗi chén rót 8 phần nước; thời mẹo, dậu: rót ba ly rượu, mỗi ly 3 phần rượu."
+                },
+                {
+                    "id": "c",
+                    "text": "Thời tý, ngọ: rót một ly rượu, rượu rót 3 phần; thời mẹo, dậu: rót một chén nước trong (bên trái), một chén nước trà (bên phải), mỗi chén rót 8 phần nước."
+                },
+                {
+                    "id": "d",
+                    "text": "Thời tý, ngọ: rót ba ly rượu, mỗi ly 3 phần rượu; thời mẹo, dậu: rót ba chén nước trong (bên trái), ba chén nước trà (bên phải), mỗi chén rót 8 phần nước."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 52,
+            "type": "single_choice",
+            "question": "Ngày sóc, vọng, lễ vía khi cúng tứ thời thì chuẩn bị lễ phẩm gồm những gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Dâng Tam bửu: chuẩn bị rượu, trà, dĩa quả."
+                },
+                {
+                    "id": "b",
+                    "text": "Dâng Tam bửu: chuẩn bị bình hoa, rượu, trà."
+                },
+                {
+                    "id": "c",
+                    "text": "Dâng Tam bửu: chuẩn bị rượu, trà, bình hoa, dĩa quả."
+                },
+                {
+                    "id": "d",
+                    "text": "Dâng Tam bửu: chuẩn bị bình hoa, dĩa quả, trà."
+                }
+            ],
+            "correctAnswer": "c"
+        },
+        {
+            "id": 53,
+            "type": "single_choice",
+            "question": "Ngày sóc, vọng là ngày nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Mồng 8, 23 âm lịch."
+                },
+                {
+                    "id": "b",
+                    "text": "Mồng một, rằm."
+                },
+                {
+                    "id": "c",
+                    "text": "14, 30 âm lịch."
+                },
+                {
+                    "id": "d",
+                    "text": "Rằm."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 54,
+            "type": "single_choice",
+            "question": "Nghi thức cúng tứ thời tại tư gia gồm mấy giai đoạn, theo thứ tự lần lượt là?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "2 giai đoạn: báo đàn, nhập đàn."
+                },
+                {
+                    "id": "b",
+                    "text": "3 giai đoạn: báo đàn, nhập đàn, bãi đàn."
+                },
+                {
+                    "id": "c",
+                    "text": "2 giai đoạn: nhập đàn, bãi đàn."
+                },
+                {
+                    "id": "d",
+                    "text": "3 giai đoạn: nhập đàn, báo đàn, bãi đàn."
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 55,
+            "type": "single_choice",
+            "question": "Bát quái đài là toà nhà như thế nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Toà tháp cao ba tầng, nằm ở trong cùng, tháp có 8 mặt."
+                },
+                {
+                    "id": "b",
+                    "text": "Toà tháp cao hai tầng, nằm ở trong cùng, tháp có 8 mặt."
+                },
+                {
+                    "id": "c",
+                    "text": "Toà nhà dọc, thấp, nằm giữa nối hai đài còn lại."
+                },
+                {
+                    "id": "d",
+                    "text": "Toà nhà ngang nằm phía trước, hai bên có hai tháp cao."
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 56,
+            "type": "single_choice",
+            "question": "Trên đỉnh của Bát Quái Đài có đặt biểu tượng gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Vòng tròn vô vi"
+                },
+                {
+                    "id": "b",
+                    "text": "Cây phất chủ"
+                },
+                {
+                    "id": "c",
+                    "text": "Quyển kinh Xuân Thu"
+                },
+                {
+                    "id": "d",
+                    "text": "Bình bát vu"
+                }
+            ],
+            "correctAnswer": "a"
+        },
+        {
+            "id": 57,
+            "type": "single_choice",
+            "question": "Ba cổ pháp là: cây phất chủ, bình bát vu, quyển kinh Xuân Thu nằm ở nơi nào?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Bát Quái Đài"
+                },
+                {
+                    "id": "b",
+                    "text": "Cửu Trùng Đài"
+                },
+                {
+                    "id": "c",
+                    "text": "Hiệp Thiên Đài"
+                },
+                {
+                    "id": "d",
+                    "text": "Báo Ân Từ"
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 58,
+            "type": "single_choice",
+            "question": "Trên đỉnh của Hiệp Thiên Đài có đặt chữ gì?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Chữ thập"
+                },
+                {
+                    "id": "b",
+                    "text": "Chữ vạn"
+                },
+                {
+                    "id": "c",
+                    "text": "Chữ khí"
+                },
+                {
+                    "id": "d",
+                    "text": "Chữ thần"
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 59,
+            "type": "single_choice",
+            "question": "Bát Quái Đài là nơi?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Hành lễ của chư chức sắc và tín đồ"
+                },
+                {
+                    "id": "b",
+                    "text": "Thầy và các Đấng Thiêng liêng hằng ngự"
+                },
+                {
+                    "id": "c",
+                    "text": "Đặt thánh vị các Đấng Thiêng liêng"
+                },
+                {
+                    "id": "d",
+                    "text": "Hành lễ của chư chức sắc"
+                }
+            ],
+            "correctAnswer": "b"
+        },
+        {
+            "id": 60,
+            "type": "single_choice",
+            "question": "Cửu Trùng Đài là toà nhà?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Toà nhà dọc, thấp hơn, nằm giữa, nối Bát Quái Đài với Hiệp Thiên Đài"
+                },
+                {
+                    "id": "b",
+                    "text": "Toà nhà có tám mặt"
+                },
+                {
+                    "id": "c",
+                    "text": "Toà nhà ngang nằm phía trước"
+                },
+                {
+                    "id": "d",
+                    "text": "Toà nhà có 2 tháp cao"
+                }
+            ],
+            "correctAnswer": "a"
+        }
+    ]
+}

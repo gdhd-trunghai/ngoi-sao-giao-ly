@@ -1,4 +1,6 @@
 import { messages } from '../i18n/messages';
+import quizOne from '../quiz/quiz-1.json';
+import quizTwo from '../quiz/quiz-2.json';
 
 export type QuestionPack = Readonly<{
   id: string;
@@ -11,8 +13,6 @@ export type QuestionPack = Readonly<{
 export type PackPhase = 'upcoming' | 'open' | 'ended';
 
 const SECOND = 1000;
-const MINUTE = 60_000;
-const HOUR = 3_600_000;
 const DAY = 86_400_000;
 const SECONDS_PER_MINUTE = 60;
 const SECONDS_PER_HOUR = 3600;
@@ -21,22 +21,26 @@ const SECONDS_PER_DAY = 86_400;
 /** Fixed instant the demo treats as "now" when it renders, so prerendered and hydrated output match. */
 export const demoReferenceTime = Date.parse('2026-11-29T09:00:00+07:00');
 
-const lastGospelQuestion = 4;
-const firstSacramentQuestion = 5;
-const lastSacramentQuestion = 6;
 const introEndedDaysAgo = 12;
 const introStartedDaysAgo = 21;
 const warmUpEndedDaysAgo = 7;
 const warmUpStartedDaysAgo = 14;
-const gospelStartedDaysAgo = 5;
-const gospelEndsInDays = 3;
-const sacramentsOpensInDays = 5;
-const sacramentsOpensExtraHours = 3;
-const sacramentsOpensExtraMinutes = 20;
-const sacramentsEndsInDays = 13;
 
-function questionRange(first: number, last: number): readonly number[] {
-  return Array.from({ length: last - first + 1 }, (_, index) => first + index);
+type QuizPackFile = Readonly<{
+  title: string;
+  startTime: string;
+  endTime: string;
+  questions: readonly Readonly<{ id: number }>[];
+}>;
+
+function packFromQuiz(id: string, quiz: QuizPackFile): QuestionPack {
+  return {
+    id,
+    title: quiz.title,
+    startsAt: Date.parse(quiz.startTime),
+    endsAt: Date.parse(quiz.endTime),
+    questionNumbers: quiz.questions.map((question) => question.id),
+  };
 }
 
 export const questionPacks: readonly QuestionPack[] = [
@@ -54,23 +58,8 @@ export const questionPacks: readonly QuestionPack[] = [
     endsAt: demoReferenceTime - warmUpEndedDaysAgo * DAY,
     questionNumbers: [],
   },
-  {
-    id: 'pack-1',
-    title: messages.packs.gospel,
-    startsAt: demoReferenceTime - gospelStartedDaysAgo * DAY,
-    endsAt: demoReferenceTime + gospelEndsInDays * DAY,
-    questionNumbers: questionRange(1, lastGospelQuestion),
-  },
-  {
-    id: 'pack-2',
-    title: messages.packs.sacraments,
-    startsAt: demoReferenceTime
-      + sacramentsOpensInDays * DAY
-      + sacramentsOpensExtraHours * HOUR
-      + sacramentsOpensExtraMinutes * MINUTE,
-    endsAt: demoReferenceTime + sacramentsEndsInDays * DAY,
-    questionNumbers: questionRange(firstSacramentQuestion, lastSacramentQuestion),
-  },
+  packFromQuiz('pack-1', quizOne),
+  packFromQuiz('pack-2', quizTwo),
 ];
 
 export function packPhase(pack: QuestionPack, now: number): PackPhase {

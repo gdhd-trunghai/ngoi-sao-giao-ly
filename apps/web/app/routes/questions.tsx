@@ -17,7 +17,7 @@ export default function QuestionGrid(): JSX.Element {
   const openPacks = packs.filter((pack) => now >= pack.startsAt);
   const openNumbers = new Set(openPacks.flatMap((pack) => pack.questionNumbers));
   const nextQuestion = questions.find(({ number }) => openNumbers.has(number) && answers[number] === undefined);
-  const heroPath = nextQuestion ? `/cau-hoi/${nextQuestion.number}` : openPacks[0] && `/ket-qua/${openPacks[0].id}`;
+  const heroPath = nextQuestion ? `/ngoi-sao-giao-ly/${nextQuestion.number}` : openPacks[0] && `/ket-qua/${openPacks[0].id}`;
 
   return (
     <main className="page">

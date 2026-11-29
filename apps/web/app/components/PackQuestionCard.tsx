@@ -70,7 +70,7 @@ function QuestionBody({ question, answer, status, isEnded }: Readonly<{
         ) : null}
       </dl>
       {canAnswer ? (
-        <TransitionLink to={`/cau-hoi/${question.number}`}>
+        <TransitionLink to={`/ngoi-sao-giao-ly/${question.number}`}>
           {messages.packDetail.answerQuestion(question.number)}
         </TransitionLink>
       ) : null}

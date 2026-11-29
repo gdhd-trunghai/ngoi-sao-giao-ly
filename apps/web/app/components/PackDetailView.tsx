@@ -34,7 +34,7 @@ export function PackDetailView(): JSX.Element {
     return (
       <main className="page page-narrow">
         <h1>{messages.packDetail.notFoundTitle}</h1>
-        <TransitionLink to="/cau-hoi">{messages.common.backToQuestionList}</TransitionLink>
+        <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
       </main>
     );
   }
@@ -49,7 +49,7 @@ export function PackDetailView(): JSX.Element {
 
   return (
     <main className="page page-narrow pack-detail">
-      <TransitionLink className="question-back" to="/cau-hoi">
+      <TransitionLink className="question-back" to="/ngoi-sao-giao-ly">
         <ArrowLeft aria-hidden="true" size={20} />
         {messages.packDetail.back}
       </TransitionLink>
@@ -84,7 +84,7 @@ export function PackDetailView(): JSX.Element {
       </section>
       {!isUpcoming && !isEnded && summary.nextQuestion ? (
         <div className="actions">
-          <TransitionLink className="button button-primary" to={`/cau-hoi/${summary.nextQuestion.number}`}>
+          <TransitionLink className="button button-primary" to={`/ngoi-sao-giao-ly/${summary.nextQuestion.number}`}>
             {messages.quizGrid.continuePack(summary.nextQuestion.number)}
           </TransitionLink>
         </div>

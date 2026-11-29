@@ -26,7 +26,7 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
     && pack?.questionNumbers.includes(next.number)
     && answers[next.number] === undefined
   ));
-  const nextPath = nextQuestion ? `/cau-hoi/${nextQuestion.number}` : `/ket-qua/${pack?.id ?? ''}`;
+  const nextPath = nextQuestion ? `/ngoi-sao-giao-ly/${nextQuestion.number}` : `/ket-qua/${pack?.id ?? ''}`;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +67,7 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
       )}
       <div className="actions">
         {showsUncertain && (
-          <TransitionLink className="button button-primary" to={`/cau-hoi/${question.number}`}>{messages.question.reopen}</TransitionLink>
+          <TransitionLink className="button button-primary" to={`/ngoi-sao-giao-ly/${question.number}`}>{messages.question.reopen}</TransitionLink>
         )}
         {isAnswered && (
           <TransitionLink className="button button-primary" to={nextPath}>

@@ -11,9 +11,9 @@ export default [
     route('tai-khoan/dat-lai-mat-khau/het-han', 'routes/reset-password-expired.tsx'),
     route('tai-khoan/dat-lai-mat-khau/thanh-cong', 'routes/reset-password-done.tsx'),
     route('tai-khoan/dat-lai-mat-khau/:preview?', 'routes/reset-password.tsx'),
-    route('cau-hoi', 'routes/questions.tsx'),
-    route('cau-hoi/:number', 'routes/question.tsx'),
-    route('cau-hoi/:number/mat-ket-noi', 'routes/question-connection-lost.tsx'),
+    route('ngoi-sao-giao-ly', 'routes/questions.tsx'),
+    route('ngoi-sao-giao-ly/:number', 'routes/question.tsx'),
+    route('ngoi-sao-giao-ly/:number/mat-ket-noi', 'routes/question-connection-lost.tsx'),
     route('ket-qua', 'routes/result.tsx'),
     route('ket-qua/:packId', 'routes/pack-detail.tsx'),
     route('nguoi-dung', 'routes/user-layout.tsx', [

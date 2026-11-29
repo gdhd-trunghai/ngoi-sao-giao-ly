@@ -25,7 +25,7 @@ export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
       const fullName = nameInput.current?.value;
       if (fullName === undefined || !setFullName(fullName)) return;
     }
-    void navigate('/cau-hoi');
+    void navigate('/ngoi-sao-giao-ly');
   }
 
   return (

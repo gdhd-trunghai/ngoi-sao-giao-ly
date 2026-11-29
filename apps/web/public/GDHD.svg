@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>Three-point star logo</title>
+  <circle cx="500" cy="500" r="444.5" fill="#FFFFFF" stroke="#00ADF1" stroke-width="11"/>
+  <circle cx="500" cy="500" r="400" fill="#56C9F5"/>
+  <path d="M500 100 L586.603 450 L846.410 700 L500 600 L153.590 700 L413.397 450 Z" fill="#FFFFFF"/>
+  <path d="M500 100 L413.397 450 L500 500 Z" fill="#FDF001"/>
+  <path d="M500 500 L586.603 450 L846.410 700 Z" fill="#00ADF1"/>
+  <path d="M500 500 L500 600 L153.590 700 Z" fill="#ED1B24"/>
+</svg>

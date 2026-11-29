@@ -4,7 +4,8 @@
  */
 export const messages = {
   locale: 'vi-VN',
-  appName: 'Ngôi Sao Giáo Lý',
+  appName: 'GĐHĐ Trung Hải',
+  productName: 'Ngôi Sao Giáo Lý',
   familyName: 'Gia Đình Hưng Đạo – Trung Hải',
   examplePlayerName: 'Em',
   exampleLeaders: {
@@ -31,7 +32,7 @@ export const messages = {
   },
   layout: {
     mainNavigation: 'Điều hướng chính',
-    questions: 'Câu hỏi',
+    questions: 'Ngôi sao giáo lý',
     leaderboard: 'Xếp hạng',
     demoIndex: 'Danh mục demo',
   },

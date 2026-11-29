@@ -50,8 +50,8 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <TransitionLink className="brand" to={isGuest ? '/' : '/cau-hoi'}>
-          <span className="brand-mark" aria-hidden="true">★</span>
+        <TransitionLink className="brand" to={isGuest ? '/' : '/ngoi-sao-giao-ly'}>
+          <img className="brand-mark" src="/GDHD.svg" alt="" aria-hidden="true" />
           <span>{messages.appName}</span>
         </TransitionLink>
         <div className="site-header-actions">
@@ -60,7 +60,7 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
               <TransitionNavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</TransitionNavLink>
             ) : (
               <>
-                <TransitionNavLink to="/cau-hoi">
+                <TransitionNavLink to="/ngoi-sao-giao-ly">
                   <ClipboardList aria-hidden="true" />
                   <span>{messages.layout.questions}</span>
                 </TransitionNavLink>

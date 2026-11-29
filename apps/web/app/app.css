@@ -141,13 +141,9 @@ a {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  flex: none;
   inline-size: var(--space-md);
   aspect-ratio: 1;
-  border-radius: var(--radius-xs);
-  color: var(--color-celebration-ink);
-  background: var(--color-celebration);
 }
 
 .site-header-actions,
@@ -377,10 +373,6 @@ button.user-sidebar-item {
   gap: var(--space-xxs);
   padding: var(--space-xs) var(--space-sm);
   text-align: center;
-}
-
-.account-intro .star-art {
-  display: none;
 }
 
 .account-panel {

@@ -29,11 +29,11 @@ export const demoScenes = [
   {
     label: messages.scenes.quiz.title,
     pages: [
-      { label: messages.scenes.quiz.pages.questionList, path: '/cau-hoi' },
-      { label: messages.scenes.quiz.pages.answeredCorrectly, path: '/cau-hoi/1' },
-      { label: messages.scenes.quiz.pages.answeredIncorrectly, path: '/cau-hoi/2' },
-      { label: messages.scenes.quiz.pages.unanswered, path: '/cau-hoi/3' },
-      { label: messages.scenes.quiz.pages.connectionLost, path: '/cau-hoi/3/mat-ket-noi' },
+      { label: messages.scenes.quiz.pages.questionList, path: '/ngoi-sao-giao-ly' },
+      { label: messages.scenes.quiz.pages.answeredCorrectly, path: '/ngoi-sao-giao-ly/1' },
+      { label: messages.scenes.quiz.pages.answeredIncorrectly, path: '/ngoi-sao-giao-ly/2' },
+      { label: messages.scenes.quiz.pages.unanswered, path: '/ngoi-sao-giao-ly/3' },
+      { label: messages.scenes.quiz.pages.connectionLost, path: '/ngoi-sao-giao-ly/3/mat-ket-noi' },
     ],
   },
   {
@@ -59,6 +59,6 @@ export const staticPaths = [
     '/demo',
     '/xep-hang/cong-khai',
     ...demoScenes.flatMap(scenePaths),
-    ...questions.map(({ number }) => `/cau-hoi/${number}`),
+    ...questions.map(({ number }) => `/ngoi-sao-giao-ly/${number}`),
   ]),
 ];

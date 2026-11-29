@@ -70,7 +70,7 @@ export function LeaderboardView({ results, joinedOverride }: Readonly<{
         <section className="empty-state flow">
           <h2>{messages.leaderboard.emptyTitle}</h2>
           <p>{messages.leaderboard.emptyDescription}</p>
-          <TransitionLink to="/cau-hoi">{messages.common.backToQuestionList}</TransitionLink>
+          <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
         </section>
       )}
     </main>

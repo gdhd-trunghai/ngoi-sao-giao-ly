@@ -16,7 +16,7 @@ export function QuestionPage({ isUncertain }: Readonly<{ isUncertain: boolean }>
     return (
       <main className="page page-narrow">
         <h1>{messages.question.notFoundTitle}</h1>
-        <TransitionLink to="/cau-hoi">{messages.common.backToQuestionList}</TransitionLink>
+        <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
       </main>
     );
   }
@@ -24,7 +24,7 @@ export function QuestionPage({ isUncertain }: Readonly<{ isUncertain: boolean }>
   return (
     <main className="page page-narrow">
       <div className="question-toolbar">
-        <TransitionLink className="question-back" to="/cau-hoi">
+        <TransitionLink className="question-back" to="/ngoi-sao-giao-ly">
           <ArrowLeft aria-hidden="true" size={20} />
           {messages.question.backToList}
         </TransitionLink>

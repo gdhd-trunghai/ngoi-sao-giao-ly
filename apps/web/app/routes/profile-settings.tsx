@@ -17,9 +17,9 @@ export default function ProfileSettings(): JSX.Element {
   }
 
   return (
-    <section className="profile-settings flow" aria-labelledby="profile-heading">
+    <section className="flow" aria-labelledby="profile-heading">
       <h1 id="profile-heading">{messages.profile.title}</h1>
-      <form className="flow" onSubmit={saveProfile}>
+      <form className="profile-form flow" onSubmit={saveProfile}>
         <label className="field">
           {messages.common.fullName}
           <input

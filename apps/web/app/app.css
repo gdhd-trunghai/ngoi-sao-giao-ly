@@ -295,7 +295,7 @@ a {
 }
 
 .user-sidebar,
-.profile-settings {
+.profile-form {
   padding: var(--space-xs);
   border: 1px solid var(--color-neutral);
   border-radius: var(--radius-xs);

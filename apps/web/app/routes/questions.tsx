@@ -20,25 +20,27 @@ export default function QuestionGrid(): JSX.Element {
   const heroPath = nextQuestion ? `/ngoi-sao-giao-ly/${nextQuestion.number}` : openPacks[0] && `/ket-qua/${openPacks[0].id}`;
 
   return (
-    <main className="page">
-      <section className="quiz-hero" aria-labelledby="quiz-heading">
-        <div>
-          <p className="eyebrow">{messages.familyName}</p>
-          <h1 id="quiz-heading">{messages.quizGrid.heroTitle}</h1>
-          <p>{messages.quizGrid.heroDescription}</p>
-          {heroPath ? (
-            <TransitionLink className="button button-primary" to={heroPath}>
-              {nextQuestion ? messages.quizGrid.continue : messages.quizGrid.viewResult}
-            </TransitionLink>
-          ) : null}
-        </div>
-        <div className="star-art" aria-hidden="true"><span>★</span></div>
-      </section>
-      {packs.length === 0 ? (
-        <p className="pack-empty">{messages.quizGrid.emptyTitle}</p>
-      ) : (
-        packs.map((pack) => <QuestionPackSection key={pack.id} pack={pack} answers={answers} now={now} />)
-      )}
+    <main>
+      <div className="page">
+        <section className="quiz-hero" aria-labelledby="quiz-heading">
+          <div>
+            <p className="eyebrow">{messages.familyName}</p>
+            <h1 id="quiz-heading">{messages.quizGrid.heroTitle}</h1>
+            <p>{messages.quizGrid.heroDescription}</p>
+            {heroPath ? (
+              <TransitionLink className="button button-primary" to={heroPath}>
+                {nextQuestion ? messages.quizGrid.continue : messages.quizGrid.viewResult}
+              </TransitionLink>
+            ) : null}
+          </div>
+          <div className="star-art" aria-hidden="true"><span>★</span></div>
+        </section>
+        {packs.length === 0 ? (
+          <p className="pack-empty">{messages.quizGrid.emptyTitle}</p>
+        ) : (
+          packs.map((pack) => <QuestionPackSection key={pack.id} pack={pack} answers={answers} now={now} />)
+        )}
+      </div>
     </main>
   );
 }

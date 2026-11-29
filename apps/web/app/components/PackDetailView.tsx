@@ -32,9 +32,11 @@ export function PackDetailView(): JSX.Element {
 
   if (!pack) {
     return (
-      <main className="page page-narrow">
-        <h1>{messages.packDetail.notFoundTitle}</h1>
-        <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
+      <main>
+        <div className="page page-narrow">
+          <h1>{messages.packDetail.notFoundTitle}</h1>
+          <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
+        </div>
       </main>
     );
   }
@@ -48,43 +50,45 @@ export function PackDetailView(): JSX.Element {
   const { Icon: BadgeIcon, label: badgeLabel } = phaseBadge(pack, phase, now);
 
   return (
-    <main className="page page-narrow pack-detail">
-      <section className="pack-hero" aria-labelledby="pack-detail-heading">
-        <p className="eyebrow">{messages.familyName}</p>
-        <h1 id="pack-detail-heading">{pack.title}</h1>
-        <span className="pack-badge" data-phase={phase}>
-          <BadgeIcon aria-hidden="true" size={iconSize} />
-          {badgeLabel}
-        </span>
-        <p className="pack-hero-times">
-          <span><CalendarDays aria-hidden="true" size={iconSize} />{messages.quizGrid.startsAt}: <strong>{formatPackTime(pack.startsAt)}</strong></span>
-          <span><CalendarCheck aria-hidden="true" size={iconSize} />{messages.quizGrid.endsAt}: <strong>{formatPackTime(pack.endsAt)}</strong></span>
-        </p>
-      </section>
-      {isUpcoming ? <UpcomingNotice startsAt={pack.startsAt} now={now} /> : (
-        <PackSummaryCards pack={pack} summary={summary} standing={standing} />
-      )}
-      <section className="flow" aria-labelledby="pack-questions-heading">
-        {isUpcoming ? null : <h2 id="pack-questions-heading">{messages.packDetail.questionsTitle}</h2>}
-        <ol className="pack-questions">
-          {summary.questions.map((question) => (
-            <PackQuestionCard
-              key={question.number}
-              question={question}
-              answer={answers[question.number]}
-              isUpcoming={isUpcoming}
-              isEnded={isEnded}
-            />
-          ))}
-        </ol>
-      </section>
-      {!isUpcoming && !isEnded && summary.nextQuestion ? (
-        <div className="actions">
-          <TransitionLink className="button button-primary" to={`/ngoi-sao-giao-ly/${summary.nextQuestion.number}`}>
-            {messages.quizGrid.continuePack(summary.nextQuestion.number)}
-          </TransitionLink>
-        </div>
-      ) : null}
+    <main>
+      <div className="page page-narrow pack-detail">
+        <section className="pack-hero" aria-labelledby="pack-detail-heading">
+          <p className="eyebrow">{messages.familyName}</p>
+          <h1 id="pack-detail-heading">{pack.title}</h1>
+          <span className="pack-badge" data-phase={phase}>
+            <BadgeIcon aria-hidden="true" size={iconSize} />
+            {badgeLabel}
+          </span>
+          <p className="pack-hero-times">
+            <span><CalendarDays aria-hidden="true" size={iconSize} />{messages.quizGrid.startsAt}: <strong>{formatPackTime(pack.startsAt)}</strong></span>
+            <span><CalendarCheck aria-hidden="true" size={iconSize} />{messages.quizGrid.endsAt}: <strong>{formatPackTime(pack.endsAt)}</strong></span>
+          </p>
+        </section>
+        {isUpcoming ? <UpcomingNotice startsAt={pack.startsAt} now={now} /> : (
+          <PackSummaryCards pack={pack} summary={summary} standing={standing} />
+        )}
+        <section className="flow" aria-labelledby="pack-questions-heading">
+          {isUpcoming ? null : <h2 id="pack-questions-heading">{messages.packDetail.questionsTitle}</h2>}
+          <ol className="pack-questions">
+            {summary.questions.map((question) => (
+              <PackQuestionCard
+                key={question.number}
+                question={question}
+                answer={answers[question.number]}
+                isUpcoming={isUpcoming}
+                isEnded={isEnded}
+              />
+            ))}
+          </ol>
+        </section>
+        {!isUpcoming && !isEnded && summary.nextQuestion ? (
+          <div className="actions">
+            <TransitionLink className="button button-primary" to={`/ngoi-sao-giao-ly/${summary.nextQuestion.number}`}>
+              {messages.quizGrid.continuePack(summary.nextQuestion.number)}
+            </TransitionLink>
+          </div>
+        ) : null}
+      </div>
     </main>
   );
 }

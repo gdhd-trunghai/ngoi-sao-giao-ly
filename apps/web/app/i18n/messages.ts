@@ -83,7 +83,6 @@ export const messages = {
         packUpcoming: 'Chi tiết gói chưa mở',
         leaderboard: 'Bảng xếp hạng có kết quả',
         leaderboardEmpty: 'Bảng xếp hạng trống',
-        leaderboardGuest: 'Bảng xếp hạng khi chưa đăng nhập',
       },
     },
   },

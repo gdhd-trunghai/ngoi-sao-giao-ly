@@ -4,8 +4,10 @@ import { PackResultsView } from '~/components/PackResultsView';
 
 export default function Result(): JSX.Element {
   return (
-    <main className="page page-narrow">
-      <PackResultsView />
+    <main>
+      <div className="page page-narrow">
+        <PackResultsView />
+      </div>
     </main>
   );
 }

@@ -23,7 +23,6 @@ export default [
     route('xep-hang', 'routes/leaderboard.tsx'),
     route('xep-hang/trong', 'routes/leaderboard-empty.tsx'),
     route('xep-hang/cong-khai', 'routes/leaderboard-public.tsx'),
-    route('xep-hang/khach', 'routes/leaderboard-guest.tsx'),
     route('demo', 'routes/demo-index.tsx'),
   ]),
 ] satisfies RouteConfig;

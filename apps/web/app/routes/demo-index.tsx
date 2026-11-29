@@ -22,13 +22,15 @@ export default function DemoIndex(): JSX.Element {
   const { reset } = useDemo();
 
   return (
-    <main className="page page-narrow">
-      <div className="section-heading flow">
-        <h1>{messages.demoIndex.title}</h1>
-        <p>{messages.demoIndex.description}</p>
-        <TransitionLink className="button button-primary" to="/ngoi-sao-giao-ly" onClick={reset}>{messages.demoIndex.openSampleAttempt}</TransitionLink>
+    <main>
+      <div className="page page-narrow">
+        <div className="section-heading flow">
+          <h1>{messages.demoIndex.title}</h1>
+          <p>{messages.demoIndex.description}</p>
+          <TransitionLink className="button button-primary" to="/ngoi-sao-giao-ly" onClick={reset}>{messages.demoIndex.openSampleAttempt}</TransitionLink>
+        </div>
+        {demoScenes.map(renderScene)}
       </div>
-      {demoScenes.map(renderScene)}
     </main>
   );
 }

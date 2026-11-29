@@ -44,7 +44,6 @@
 
   color-scheme: light;
   color: var(--color-ink);
-  background: var(--color-canvas);
   font-family: var(--font-content);
   font-size: 100%;
   line-height: 1.5;
@@ -64,6 +63,11 @@ body > .site-header {
   z-index: 10;
   background: var(--color-paper);
   border-block-end: 1px solid color-mix(in srgb, var(--color-neutral) 55%, transparent);
+}
+
+main {
+  background-color: var(--color-canvas);
+  flex: 1;
 }
 
 h1,
@@ -240,8 +244,8 @@ a {
 }
 
 .page {
-  margin-block-start: var(--space-md);
-  margin-block-end: var(--space-section);
+  padding-block-start: var(--space-md);
+  padding-block-end: var(--space-section);
 }
 
 .flow,
@@ -1157,7 +1161,7 @@ button.user-sidebar-item {
   }
 
   .page {
-    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-xl);
   }
 
   .account-panel {
@@ -1270,13 +1274,14 @@ button.user-sidebar-item {
     border: 0;
     border-block-end: 1px solid var(--color-neutral);
     background: var(--color-paper);
+    box-shadow: 0 4px 0 var(--color-paper-shadow);
     color: var(--color-ink);
     overflow: visible;
   }
 
   .site-menu:popover-open {
     display: grid;
-    gap: var(--space-xxs);
+    gap: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -1312,7 +1317,6 @@ button.user-sidebar-item {
     min-height: 3rem;
     max-width: none;
     border-color: transparent;
-    background: transparent;
   }
 }
 

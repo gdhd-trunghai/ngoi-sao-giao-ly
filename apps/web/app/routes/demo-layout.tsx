@@ -154,7 +154,7 @@ export default function DemoLayout(): JSX.Element {
   };
 
   const pagePath = pathname.replace(/\/$/, '') || '/';
-  const isGuest = pagePath === '/' || pagePath.startsWith('/tai-khoan/') || pagePath === '/xep-hang/khach';
+  const isGuest = pagePath === '/' || pagePath.startsWith('/tai-khoan/');
 
   return (
     <>

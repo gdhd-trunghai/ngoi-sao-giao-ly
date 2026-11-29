@@ -20,36 +20,38 @@ export default function UserLayout(): JSX.Element {
   }
 
   return (
-    <main className="page user-page">
-      <nav className="user-sidebar" aria-label={messages.user.accountNavigation}>
-        <TransitionLink className="user-sidebar-item" to="/nguoi-dung" aria-current={showsResults ? 'page' : undefined}>
-          <ClipboardCheck aria-hidden="true" />
-          {messages.user.viewResults}
-        </TransitionLink>
-        <TransitionNavLink className="user-sidebar-item" to="/nguoi-dung/ho-so">
-          <UserCog aria-hidden="true" />
-          {messages.user.profileSettings}
-        </TransitionNavLink>
-        <button className="user-sidebar-item" type="button" onClick={() => confirmRef.current?.showModal()}>
-          <LogOut aria-hidden="true" />
-          {messages.user.signOut}
-        </button>
-      </nav>
-      <div className="user-content">
-        <Outlet context={demo} />
+    <main>
+      <div className="page user-page">
+        <nav className="user-sidebar" aria-label={messages.user.accountNavigation}>
+          <TransitionLink className="user-sidebar-item" to="/nguoi-dung" aria-current={showsResults ? 'page' : undefined}>
+            <ClipboardCheck aria-hidden="true" />
+            {messages.user.viewResults}
+          </TransitionLink>
+          <TransitionNavLink className="user-sidebar-item" to="/nguoi-dung/ho-so">
+            <UserCog aria-hidden="true" />
+            {messages.user.profileSettings}
+          </TransitionNavLink>
+          <button className="user-sidebar-item" type="button" onClick={() => confirmRef.current?.showModal()}>
+            <LogOut aria-hidden="true" />
+            {messages.user.signOut}
+          </button>
+        </nav>
+        <div className="user-content">
+          <Outlet context={demo} />
+        </div>
+        <ConfirmDialog
+          ref={confirmRef}
+          title={messages.user.signOutTitle}
+          actions={(
+            <>
+              <button className="button button-secondary" type="button" onClick={() => confirmRef.current?.close()}>{messages.user.cancel}</button>
+              <button className="button button-primary" type="button" onClick={signOut}>{messages.user.signOut}</button>
+            </>
+          )}
+        >
+          <p>{messages.user.signOutConfirm}</p>
+        </ConfirmDialog>
       </div>
-      <ConfirmDialog
-        ref={confirmRef}
-        title={messages.user.signOutTitle}
-        actions={(
-          <>
-            <button className="button button-secondary" type="button" onClick={() => confirmRef.current?.close()}>{messages.user.cancel}</button>
-            <button className="button button-primary" type="button" onClick={signOut}>{messages.user.signOut}</button>
-          </>
-        )}
-      >
-        <p>{messages.user.signOutConfirm}</p>
-      </ConfirmDialog>
     </main>
   );
 }

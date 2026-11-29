@@ -14,20 +14,24 @@ export function QuestionPage({ isUncertain }: Readonly<{ isUncertain: boolean }>
 
   if (!question) {
     return (
-      <main className="page page-narrow">
-        <h1>{messages.question.notFoundTitle}</h1>
-        <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
+      <main>
+        <div className="page page-narrow">
+          <h1>{messages.question.notFoundTitle}</h1>
+          <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="page page-narrow">
-      <div className="question-toolbar">
-        <p className="question-position">{messages.question.position(question.number, questions.length)}</p>
+    <main>
+      <div className="page page-narrow">
+        <div className="question-toolbar">
+          <p className="question-position">{messages.question.position(question.number, questions.length)}</p>
+        </div>
+        <h1 className="question-prompt">{question.prompt}</h1>
+        <QuestionChoices key={question.number} question={question} isUncertain={isUncertain} />
       </div>
-      <h1 className="question-prompt">{question.prompt}</h1>
-      <QuestionChoices key={question.number} question={question} isUncertain={isUncertain} />
     </main>
   );
 }

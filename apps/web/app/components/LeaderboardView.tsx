@@ -40,16 +40,18 @@ export function LeaderboardView({ results, joinedOverride }: Readonly<{
 
   if (results.length === 0) {
     return (
-      <main className="page page-narrow leaderboard-page">
-        <div className="section-heading">
-          <h1>{messages.leaderboard.title}</h1>
-          <p>{messages.leaderboard.description}</p>
+      <main>
+        <div className="page page-narrow leaderboard-page">
+          <div className="section-heading">
+            <h1>{messages.leaderboard.title}</h1>
+            <p>{messages.leaderboard.description}</p>
+          </div>
+          <section className="empty-state flow">
+            <h2>{messages.leaderboard.emptyTitle}</h2>
+            <p>{messages.leaderboard.emptyDescription}</p>
+            <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
+          </section>
         </div>
-        <section className="empty-state flow">
-          <h2>{messages.leaderboard.emptyTitle}</h2>
-          <p>{messages.leaderboard.emptyDescription}</p>
-          <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
-        </section>
       </main>
     );
   }

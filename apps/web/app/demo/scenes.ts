@@ -45,7 +45,6 @@ export const demoScenes = [
       { label: messages.scenes.results.pages.packUpcoming, path: '/ket-qua/pack-2' },
       { label: messages.scenes.results.pages.leaderboard, path: '/xep-hang' },
       { label: messages.scenes.results.pages.leaderboardEmpty, path: '/xep-hang/trong' },
-      { label: messages.scenes.results.pages.leaderboardGuest, path: '/xep-hang/khach' },
     ],
   },
 ] as const;

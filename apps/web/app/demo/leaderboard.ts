@@ -65,6 +65,12 @@ export function sumResults(results: readonly PackResult[]): Readonly<{
   };
 }
 
+/** First letter of a display name, shown as the avatar until profile photos exist. */
+export function initialOf(name: string): string {
+  const [letter = ''] = Array.from(name.trim());
+  return letter.toLocaleUpperCase(messages.locale);
+}
+
 const scoreFormat = new Intl.NumberFormat(messages.locale);
 
 export function formatScore(score: number): string {

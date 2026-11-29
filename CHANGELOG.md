@@ -7,6 +7,7 @@
 - Place the answer and skip actions on the same row.
 - Use a fixed-label privacy switch on the quiz result page, apart from review and ranking links.
 - Add a top-three podium and restyle the leaderboard standings.
+- Replace the mobile bottom navigation with a sticky header and hamburger menu.
 - Add an account sidebar with results, editable profile, and sign-out, plus the account name in the header.
 - Anchor the footer to the bottom of short pages.
 - Keep sign-in to email and password and remove the leaderboard link from guest account forms.

@@ -1,6 +1,6 @@
-import { ClipboardList, Trophy, UserRound } from 'lucide-react';
+import { ClipboardList, Menu, Trophy, UserRound, X } from 'lucide-react';
 import type { JSX } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
 import { TransitionLink, TransitionNavLink } from '~/components/TransitionLink';
@@ -47,6 +47,13 @@ function readAttempt(): DemoAttempt {
 }
 
 function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest: boolean }>): JSX.Element {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    menuRef.current?.hidePopover();
+  }, [pathname]);
+
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -54,12 +61,30 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
           <img className="brand-mark" src="/GDHD.svg" alt="" aria-hidden="true" />
           <span>{messages.appName}</span>
         </TransitionLink>
-        <div className="site-header-actions">
+        {isGuest ? (
           <nav className="site-nav" aria-label={messages.layout.mainNavigation}>
-            {isGuest ? (
-              <TransitionNavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</TransitionNavLink>
-            ) : (
-              <>
+            <TransitionNavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</TransitionNavLink>
+          </nav>
+        ) : (
+          <>
+            <button
+              className="site-menu-button"
+              type="button"
+              popoverTarget="site-menu"
+              aria-label={messages.layout.mainNavigation}
+              aria-controls="site-menu"
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+            <div
+              id="site-menu"
+              className="site-menu"
+              popover="auto"
+              ref={menuRef}
+              onToggle={(event) => setIsMenuOpen(event.currentTarget.matches(':popover-open'))}
+            >
+              <nav className="site-nav" aria-label={messages.layout.mainNavigation}>
                 <TransitionNavLink to="/ngoi-sao-giao-ly">
                   <ClipboardList aria-hidden="true" />
                   <span>{messages.layout.questions}</span>
@@ -68,16 +93,14 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
                   <Trophy aria-hidden="true" />
                   <span>{messages.layout.leaderboard}</span>
                 </TransitionNavLink>
-              </>
-            )}
-          </nav>
-          {!isGuest && (
-            <TransitionNavLink className="site-account" to="/nguoi-dung" title={fullName}>
-              <UserRound aria-hidden="true" />
-              <span>{fullName}</span>
-            </TransitionNavLink>
-          )}
-        </div>
+              </nav>
+              <TransitionNavLink className="site-account" to="/nguoi-dung" title={fullName}>
+                <UserRound aria-hidden="true" />
+                <span>{fullName}</span>
+              </TransitionNavLink>
+            </div>
+          </>
+        )}
       </div>
     </header>
   );
@@ -137,7 +160,7 @@ export default function DemoLayout(): JSX.Element {
     <>
       <SiteHeader fullName={fullName} isGuest={isGuest} />
       <Outlet context={demo} />
-      <footer className="site-footer" data-signed-in={!isGuest}>
+      <footer className="site-footer">
         <div className="site-footer-inner">
           <span>{messages.familyName}</span>
           <TransitionLink to="/demo">{messages.layout.demoIndex}</TransitionLink>

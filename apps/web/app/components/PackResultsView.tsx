@@ -30,16 +30,18 @@ export function PackResultsView(): JSX.Element {
   return (
     <section className="flow" aria-labelledby="pack-results-heading">
       <h1 id="pack-results-heading">{messages.packResults.title}</h1>
-      {packs.length === 0 ? (
-        <div className="empty-state flow">
-          <h2>{messages.packResults.emptyTitle}</h2>
-          <p>{messages.packResults.emptyDescription}</p>
-        </div>
-      ) : (
-        packs.map((pack) => (
-          <PackResultCard key={pack.id} pack={pack} summary={summarizePack(pack, answers)} now={now} />
-        ))
-      )}
+      <div>
+        {packs.length === 0 ? (
+          <div className="empty-state flow">
+            <h2>{messages.packResults.emptyTitle}</h2>
+            <p>{messages.packResults.emptyDescription}</p>
+          </div>
+        ) : (
+          packs.map((pack) => (
+            <PackResultCard key={pack.id} pack={pack} summary={summarizePack(pack, answers)} now={now} />
+          ))
+        )}
+      </div>
     </section>
   );
 }

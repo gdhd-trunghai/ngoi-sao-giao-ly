@@ -24,10 +24,6 @@ export function QuestionPage({ isUncertain }: Readonly<{ isUncertain: boolean }>
   return (
     <main className="page page-narrow">
       <div className="question-toolbar">
-        <TransitionLink className="question-back" to="/ngoi-sao-giao-ly">
-          <ArrowLeft aria-hidden="true" size={20} />
-          {messages.question.backToList}
-        </TransitionLink>
         <p className="question-position">{messages.question.position(question.number, questions.length)}</p>
       </div>
       <h1 className="question-prompt">{question.prompt}</h1>

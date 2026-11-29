@@ -49,10 +49,6 @@ export function PackDetailView(): JSX.Element {
 
   return (
     <main className="page page-narrow pack-detail">
-      <TransitionLink className="question-back" to="/ngoi-sao-giao-ly">
-        <ArrowLeft aria-hidden="true" size={20} />
-        {messages.packDetail.back}
-      </TransitionLink>
       <section className="pack-hero" aria-labelledby="pack-detail-heading">
         <p className="eyebrow">{messages.familyName}</p>
         <h1 id="pack-detail-heading">{pack.title}</h1>

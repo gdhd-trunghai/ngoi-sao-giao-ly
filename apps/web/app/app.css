@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #6a4ff5;
-  --color-primary-ink: #403296;
-  --color-focus: #5139c6;
+  --color-primary: #2f6fed;
+  --color-primary-ink: #1e3f9a;
+  --color-focus: #1f55c7;
   --color-canvas: #fbf8ec;
   --color-paper: #fff;
   --color-ink: #263248;
@@ -11,7 +11,7 @@
   --color-neutral: #d6dfea;
   --color-sky: #ccf3ff;
   --color-sky-ink: #174d76;
-  --color-selection-surface: #f1ebff;
+  --color-selection-surface: #e8f0ff;
   --color-celebration: #ffd65c;
   --color-celebration-ink: #614000;
   --color-correct-surface: #d9ff9c;
@@ -160,20 +160,26 @@ a {
   flex: none;
 }
 
+.site-nav a,
 .site-account {
   display: inline-flex;
   align-items: center;
-  min-width: 0;
-  max-width: calc(2 * var(--space-section));
+  gap: 0.5rem;
   min-height: var(--space-lg);
   padding-inline: var(--space-xxs);
-  border: 1px solid var(--color-neutral);
+  border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  background: var(--color-paper);
-  color: var(--color-primary-ink);
+  color: var(--color-ink);
   font-size: var(--size-ui);
   font-weight: 600;
   text-decoration: none;
+}
+
+.site-account {
+  min-width: 0;
+  max-width: calc(2 * var(--space-section));
+  border-color: var(--color-neutral);
+  background: var(--color-paper);
 }
 
 .site-account span {
@@ -182,24 +188,45 @@ a {
   white-space: nowrap;
 }
 
+.site-nav a svg,
+.site-account svg {
+  display: block;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+@media (hover: hover) {
+  .site-nav a:hover,
+  .site-account:hover {
+    background: var(--color-selection-surface);
+    color: var(--color-primary-ink);
+  }
+
+  .site-account:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.site-nav a[aria-current="page"],
+.site-account[aria-current="page"] {
+  background: var(--color-selection-surface);
+  color: var(--color-primary-ink);
+}
+
 .site-account[aria-current="page"] {
   border-color: var(--color-primary);
-  background: var(--color-selection-surface);
 }
 
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--space-lg);
-  color: var(--color-ink);
-  font-size: var(--size-ui);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--color-primary-ink);
-  text-decoration: underline;
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a,
+  .site-account {
+    transition:
+      background-color 140ms ease-out,
+      border-color 140ms ease-out,
+      color 140ms ease-out,
+      scale 140ms ease-out;
+  }
 }
 
 .site-footer {
@@ -657,14 +684,6 @@ button.user-sidebar-item {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-xs);
-}
-
-.question-back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xxs);
-  min-block-size: 2.75rem;
-  font-weight: 600;
 }
 
 .question-position {
@@ -1292,24 +1311,8 @@ button.user-sidebar-item {
     gap: var(--space-xxs);
     min-height: 3rem;
     max-width: none;
-    padding-inline: var(--space-xxs);
-    border: 0;
-    border-radius: var(--radius-xs);
+    border-color: transparent;
     background: transparent;
-    font-size: var(--size-ui);
-  }
-
-  .site-menu :is(.site-nav a, .site-account)[aria-current="page"] {
-    background: var(--color-selection-surface);
-    color: var(--color-primary-ink);
-    text-decoration: none;
-  }
-
-  .site-menu svg {
-    display: block;
-    flex: none;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
   }
 }
 
@@ -1327,11 +1330,6 @@ button.user-sidebar-item {
     color: inherit;
     overflow: visible;
   }
-}
-
-.site-nav a svg,
-.site-account svg {
-  display: none;
 }
 
 .confirm-dialog {
@@ -1437,10 +1435,6 @@ body:has(dialog[open]) {
 .pack-detail {
   display: grid;
   gap: var(--space-sm);
-}
-
-.pack-detail .question-back {
-  inline-size: fit-content;
 }
 
 .pack-hero {

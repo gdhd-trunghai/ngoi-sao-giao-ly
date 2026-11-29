@@ -6,7 +6,7 @@ export const messages = {
   locale: 'vi-VN',
   appName: 'GĐHĐ Trung Hải',
   productName: 'Ngôi Sao Giáo Lý',
-  familyName: 'Gia Đình Hưng Đạo – Trung Hải',
+  familyName: 'Gia Đình Hưng Đạo – Trung Hải 2026',
   examplePlayerName: 'Em',
   exampleLeaders: {
     first: 'Minh Anh',

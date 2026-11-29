@@ -174,7 +174,7 @@ The app uses a bright notebook style. Reuse the tokens in `apps/web/app/app.css`
 | Role | Surface | Ink or detail |
 | --- | --- | --- |
 | Page and sheets | `#FBF8EC`, `#FFFFFF` | `#263248`, muted `#52617A`, decorative border `#D6DFEA` |
-| Primary action and selection | `#6A4FF5`, `#F1EBFF` | White on violet, `#403296` on lavender, focus `#5139C6` |
+| Primary action and selection | `#2F6FED`, `#E8F0FF` | White on blue, `#1E3F9A` on light blue, focus `#1F55C7` |
 | Account and quiz introductions | `#CCF3FF` | `#263248` or `#174D76` |
 | Correct answer | `#D9FF9C` | `#245B12`, edge `#568D25` |
 | Needs review | `#FFDDCB` | `#A12F25`, edge `#BB503C` |
@@ -186,7 +186,7 @@ The app uses a bright notebook style. Reuse the tokens in `apps/web/app/app.css`
 - Use two question columns below 768px and three from 768px. Keep a single main content column.
 - Keep visible keyboard focus, 50px minimum button height, and labeled controls. Use Lucide outline icons for new interface actions.
 - Scale enabled controls to 102% over 140ms when the pointer supports hover and reduced motion is off.
-- Use violet for primary actions and progress, deep violet for links, and lavender for selected answers, results, and the footer.
+- Use blue for primary actions and progress, deep blue for links, and light blue for selected answers, results, and the footer.
 
 ## Duolingo reference
 

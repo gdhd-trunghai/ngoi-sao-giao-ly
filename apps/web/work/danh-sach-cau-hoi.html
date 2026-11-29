@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh sách câu hỏi theo gói – bản duyệt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Lora:wght@700&display=swap">
+<style>
+  :root {
+    --primary: #6a4ff5; --primary-ink: #403296; --focus: #5139c6;
+    --canvas: #fbf8ec; --paper: #fff; --ink: #263248; --muted: #52617a; --neutral: #d6dfea;
+    --sky: #ccf3ff; --sky-ink: #174d76; --selection: #f1ebff;
+    --gold: #ffd65c; --gold-ink: #614000;
+    --correct: #d9ff9c; --correct-ink: #245b12; --correct-edge: #568d25;
+    --wrong: #ffddcb; --wrong-ink: #a12f25; --wrong-edge: #bb503c;
+    --shadow: color-mix(in srgb, #263248 11%, transparent);
+    --rule: color-mix(in srgb, #174d76 10%, transparent);
+    --radius: .75rem;
+    --font-heading: Lora, Georgia, serif;
+    --font-content: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 1.0625rem/1.5 var(--font-content); }
+  :where(h1, h2, h3, p, ol) { margin: 0; padding: 0; }
+  :where(h1, h2, h3) { font-family: var(--font-heading); font-weight: 700; line-height: 1.18; }
+  strong { font-weight: 600; }
+  a { color: var(--primary-ink); }
+  :where(a, button, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  svg { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .page { width: min(61.75rem, 100% - 1.875rem); margin: 0 auto; padding-block: 1.5rem 3rem; display: grid; gap: 2rem; }
+  .intro { display: grid; gap: .5rem; }
+  .intro p { color: var(--muted); }
+  .eyebrow { font-size: .9375rem; font-weight: 600; color: var(--primary-ink); }
+
+  /* Pack = một tờ giấy */
+  .pack {
+    position: relative; display: grid; gap: 1.5rem; padding: 1.5rem;
+    background: var(--paper); border: 1px solid var(--neutral); border-radius: var(--radius) var(--radius) var(--radius) 0;
+    box-shadow: 2px 3px 0 var(--shadow);
+    background-image: repeating-linear-gradient(transparent 0 1.7rem, var(--rule) 1.7rem calc(1.7rem + 1px));
+    background-origin: border-box;
+  }
+  .pack > * { position: relative; }
+  .pack-head { display: grid; gap: .75rem; }
+  .pack-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; justify-content: space-between; }
+  .pack h2 { font-size: 1.5rem; }
+  .badge { display: inline-flex; align-items: center; gap: .375rem; padding: .25rem .75rem; border-radius: var(--radius) var(--radius) 0 var(--radius); font-size: .9375rem; font-weight: 600; }
+  .badge-open { background: var(--selection); color: var(--primary-ink); }
+  .badge-soon { background: var(--gold); color: var(--gold-ink); }
+
+  .pack-time { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; color: var(--muted); font-size: .9375rem; }
+  .pack-time span { display: inline-flex; align-items: center; gap: .5rem; }
+  .pack-time b { font-weight: 600; color: var(--ink); }
+
+  /* Tiến độ nằm trong pack */
+  .pack-progress { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; padding: 1rem; background: var(--selection); border-radius: var(--radius); }
+  .pack-progress p { font-size: .9375rem; font-weight: 600; color: var(--primary-ink); }
+  .pack-progress progress { grid-column: 1 / -1; width: 100%; height: .75rem; accent-color: var(--primary); }
+  .score { padding: .25rem .75rem; border-radius: var(--radius) var(--radius) 0 var(--radius); background: var(--gold); color: var(--gold-ink); font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+  .pack-progress-locked { background: color-mix(in srgb, var(--neutral) 35%, white); }
+  .pack-progress-locked p { color: var(--muted); }
+
+  .pack-cta { display: flex; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.125rem; padding: 0 1rem; border: 0; border-radius: var(--radius); background: var(--primary); color: #fff; font: 600 .9375rem/1 var(--font-content); text-decoration: none; cursor: pointer; }
+  .button-quiet { background: var(--paper); color: var(--primary-ink); border: 1px solid var(--primary-ink); }
+
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pack { padding: 2rem; } }
+
+  .tile {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: grid; gap: .75rem; align-content: start; width: 100%; height: 100%; padding: 1rem;
+    border: 1px solid var(--edge, var(--neutral)); border-top-width: 4px; border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--surface, var(--paper)); box-shadow: 2px 3px 0 var(--shadow); color: var(--ink-s, var(--muted));
+  }
+  .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .tile strong { color: var(--ink); font-size: 1.5rem; }
+  .tile .label { font-size: .9375rem; font-weight: 600; }
+  .icon { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid currentColor; border-radius: 50%; background: var(--paper); }
+  .icon svg { width: 1rem; height: 1rem; }
+  .tile[data-status="correct"] { --surface: var(--correct); --ink-s: var(--correct-ink); --edge: var(--correct-edge); }
+  .tile[data-status="incorrect"] { --surface: var(--wrong); --ink-s: var(--wrong-ink); --edge: var(--wrong-edge); }
+  /* Chưa mở: nhìn như đã khoá nhưng vẫn bấm được để xem đếm ngược */
+  .tile[data-status="locked"] { --surface: color-mix(in srgb, var(--neutral) 30%, white); --ink-s: var(--muted); border-style: dashed; border-top-style: solid; box-shadow: none; }
+  .tile[data-status="locked"] strong { color: var(--muted); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.tile, .button) { transition: scale 140ms ease-out; }
+    :where(.tile, .button):hover { scale: 1.02; }
+  }
+
+  /* Sao chép nguyên từ .confirm-dialog trong app.css (bản thật dùng chung class, không thêm CSS dialog) */
+  .confirm-dialog { width: min(24rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; gap: 1rem; border: 1px solid var(--neutral); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+  .confirm-dialog[open] { display: grid; }
+  .confirm-dialog::backdrop { background: var(--shadow); }
+  /* Khoá cuộn trang khi có dialog mở; scrollbar-gutter giữ bố cục không bị nhảy */
+  html { scrollbar-gutter: stable; }
+  body:has(dialog[open]) { overflow: hidden; }
+  .confirm-dialog h2 { font-size: 1.5rem; }
+  .confirm-dialog p { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+  /* Phần duy nhất thêm mới: khối đồng hồ đếm ngược */
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; text-align: center; }
+  .countdown div { padding: .75rem .25rem; background: var(--selection); border-radius: var(--radius); color: var(--primary-ink); }
+  .countdown b { display: block; font: 700 1.75rem/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }
+  .countdown span { font-size: .8125rem; font-weight: 600; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .note { padding: 1rem; border: 1px dashed var(--neutral); border-radius: var(--radius); color: var(--muted); font-size: .9375rem; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <p class="eyebrow">Gia đình Ngôi Sao</p>
+    <h1>Danh sách câu hỏi</h1>
+    <p>Chọn một gói để bắt đầu. Mỗi gói có thời gian mở riêng.</p>
+  </header>
+
+  <!-- ============ PACK 1: ĐANG MỞ ============ -->
+  <section class="pack" aria-labelledby="pack-1">
+    <div class="pack-head">
+      <div class="pack-title-row">
+        <h2 id="pack-1">Gói 1 – Các bài Phúc Âm</h2>
+        <span class="badge badge-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang mở · còn 3 ngày</span>
+      </div>
+      <p class="pack-time">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Bắt đầu: <b>08:00, 24/11/2026</b></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Kết thúc: <b>22:00, 02/12/2026</b></span>
+      </p>
+    </div>
+
+    <div class="pack-progress" role="group" aria-label="Tiến độ Gói 1">
+      <p>Đã trả lời 4 / 8 câu</p>
+      <span class="score"><strong>30</strong> / 80 điểm</span>
+      <progress aria-label="Tiến độ Gói 1" value="4" max="8"></progress>
+    </div>
+
+    <ol class="grid">
+      <li><a class="tile" href="#" data-status="correct"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><strong>Câu 1</strong><span class="label">Đúng</span></a></li>
+      <li><a class="tile" href="#" data-status="incorrect"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><strong>Câu 2</strong><span class="label">Cần xem lại</span></a></li>
+      <li><a class="tile" href="#" data-status="correct"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><strong>Câu 3</strong><span class="label">Đúng</span></a></li>
+      <li><a class="tile" href="#" data-status="correct"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><strong>Câu 4</strong><span class="label">Đúng</span></a></li>
+      <li><a class="tile" href="#" data-status="pending"><span class="icon" aria-hidden="true"></span><strong>Câu 5</strong><span class="label">Chưa làm</span></a></li>
+      <li><a class="tile" href="#" data-status="pending"><span class="icon" aria-hidden="true"></span><strong>Câu 6</strong><span class="label">Chưa làm</span></a></li>
+      <li><a class="tile" href="#" data-status="pending"><span class="icon" aria-hidden="true"></span><strong>Câu 7</strong><span class="label">Chưa làm</span></a></li>
+      <li><a class="tile" href="#" data-status="pending"><span class="icon" aria-hidden="true"></span><strong>Câu 8</strong><span class="label">Chưa làm</span></a></li>
+    </ol>
+
+    <div class="pack-cta">
+      <a class="button" href="#">Tiếp tục câu 5
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ PACK 2: SẮP MỞ ============ -->
+  <section class="pack" aria-labelledby="pack-2">
+    <div class="pack-head">
+      <div class="pack-title-row">
+        <h2 id="pack-2">Gói 2 – Các bí tích</h2>
+        <span class="badge badge-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Chưa mở</span>
+      </div>
+      <p class="pack-time">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Bắt đầu: <b id="p2-start-text">08:00, 04/12/2026</b></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Kết thúc: <b>22:00, 12/12/2026</b></span>
+      </p>
+    </div>
+
+    <div class="pack-progress pack-progress-locked">
+      <p>Mở sau <span id="inline-countdown">…</span> · 6 câu hỏi</p>
+      <span class="score"><strong>0</strong> / 60 điểm</span>
+    </div>
+
+    <ol class="grid">
+      <li><button type="button" class="tile" data-status="locked" data-open-locked aria-label="Câu 1, chưa mở"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Câu 1</strong><span class="label">Chưa mở</span></button></li>
+      <li><button type="button" class="tile" data-status="locked" data-open-locked aria-label="Câu 2, chưa mở"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Câu 2</strong><span class="label">Chưa mở</span></button></li>
+      <li><button type="button" class="tile" data-status="locked" data-open-locked aria-label="Câu 3, chưa mở"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Câu 3</strong><span class="label">Chưa mở</span></button></li>
+      <li><button type="button" class="tile" data-status="locked" data-open-locked aria-label="Câu 4, chưa mở"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Câu 4</strong><span class="label">Chưa mở</span></button></li>
+      <li><button type="button" class="tile" data-status="locked" data-open-locked aria-label="Câu 5, chưa mở"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Câu 5</strong><span class="label">Chưa mở</span></button></li>
+      <li><button type="button" class="tile" data-status="locked" data-open-locked aria-label="Câu 6, chưa mở"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Câu 6</strong><span class="label">Chưa mở</span></button></li>
+    </ol>
+  </section>
+
+  <p class="note">
+    Gói đã kết thúc (ví dụ “Gói 0 – Khởi động”) không hiện trong danh sách.
+    Nếu không còn gói nào đang mở hoặc sắp mở, trang hiện thông báo “Hiện chưa có gói câu hỏi nào”.
+    <em>(Ghi chú cho bản duyệt, không thuộc giao diện.)</em>
+  </p>
+</main>
+
+<!-- Hộp thoại khi bấm câu hỏi của gói chưa mở -->
+<dialog id="locked-dialog" class="confirm-dialog" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">Chưa đến giờ làm bài</h2>
+  <p>Gói 2 – Các bí tích sẽ mở lúc <strong id="dlg-start">08:00, 04/12/2026</strong>. Bạn quay lại khi đồng hồ về 0 nhé!</p>
+  <div class="countdown" role="timer" aria-label="Thời gian còn lại đến khi mở gói">
+    <div><b id="cd-d">0</b><span>ngày</span></div>
+    <div><b id="cd-h">00</b><span>giờ</span></div>
+    <div><b id="cd-m">00</b><span>phút</span></div>
+    <div><b id="cd-s">00</b><span>giây</span></div>
+  </div>
+  <div class="actions">
+    <button class="button" type="button" onclick="this.closest('dialog').close()">Đã hiểu</button>
+  </div>
+</dialog>
+
+<script>
+  // Demo: giả lập gói 2 mở sau 5 ngày 3 giờ 20 phút kể từ lúc tải trang.
+  const start = Date.now() + ((5 * 24 + 3) * 60 + 20) * 60 * 1000;
+  const pad = (n) => String(n).padStart(2, '0');
+  const dialog = document.getElementById('locked-dialog');
+
+  function tick() {
+    const left = Math.max(0, start - Date.now());
+    const s = Math.floor(left / 1000);
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s % 60);
+    document.getElementById('inline-countdown').textContent = d > 0 ? `${d} ngày ${h} giờ` : `${pad(h)}:${pad(m)}:${pad(s % 60)}`;
+    if (left === 0 && dialog.open) location.reload(); // thật: chuyển pack sang "Đang mở"
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.querySelectorAll('[data-open-locked]').forEach((b) =>
+    b.addEventListener('click', () => { tick(); dialog.showModal(); }));
+  document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+</script>
+</body>
+</html>

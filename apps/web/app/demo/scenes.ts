@@ -40,8 +40,9 @@ export const demoScenes = [
     label: messages.scenes.results.title,
     pages: [
       { label: messages.scenes.results.pages.incompleteAttempt, path: '/ket-qua' },
-      { label: messages.scenes.results.pages.privateResult, path: '/ket-qua/mau' },
-      { label: messages.scenes.results.pages.publicResult, path: '/ket-qua/cong-khai' },
+      { label: messages.scenes.results.pages.packOpen, path: '/ket-qua/pack-1' },
+      { label: messages.scenes.results.pages.packEnded, path: '/ket-qua/pack-0' },
+      { label: messages.scenes.results.pages.packUpcoming, path: '/ket-qua/pack-2' },
       { label: messages.scenes.results.pages.leaderboard, path: '/xep-hang' },
       { label: messages.scenes.results.pages.leaderboardEmpty, path: '/xep-hang/trong' },
       { label: messages.scenes.results.pages.leaderboardGuest, path: '/xep-hang/khach' },

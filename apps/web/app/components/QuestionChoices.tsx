@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
+import { packOfQuestion, questionPacks } from '~/demo/packs';
 import { answerStatus, questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
 
@@ -13,15 +14,19 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
   question: Question;
   isUncertain: boolean;
 }>): JSX.Element {
-  const { answers, answeredCount, submitAnswer } = useDemo();
+  const { answers, submitAnswer } = useDemo();
   const [selection, setSelection] = useState('');
   const answer = answers[question.number];
   const status = answerStatus(answer, question);
   const isAnswered = status !== 'pending';
   const showsUncertain = isUncertain && !isAnswered;
-  const isComplete = answeredCount === questions.length;
-  const nextQuestion = questions.find((next) => next.number > question.number && answers[next.number] === undefined);
-  const nextPath = nextQuestion ? `/cau-hoi/${nextQuestion.number}` : '/cau-hoi';
+  const pack = packOfQuestion(questionPacks, question.number);
+  const nextQuestion = questions.find((next) => (
+    next.number > question.number
+    && pack?.questionNumbers.includes(next.number)
+    && answers[next.number] === undefined
+  ));
+  const nextPath = nextQuestion ? `/cau-hoi/${nextQuestion.number}` : `/ket-qua/${pack?.id ?? ''}`;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,8 +70,8 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
           <TransitionLink className="button button-primary" to={`/cau-hoi/${question.number}`}>{messages.question.reopen}</TransitionLink>
         )}
         {isAnswered && (
-          <TransitionLink className="button button-primary" to={isComplete ? '/ket-qua' : nextPath}>
-            {isComplete ? messages.question.viewResult : messages.question.next}
+          <TransitionLink className="button button-primary" to={nextPath}>
+            {nextQuestion ? messages.question.next : messages.question.viewResult}
           </TransitionLink>
         )}
         {!isAnswered && !showsUncertain && (

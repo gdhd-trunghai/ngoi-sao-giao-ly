@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 
-import { ResultView } from '~/components/ResultView';
+import { PackResultsView } from '~/components/PackResultsView';
 
 export default function UserResults(): JSX.Element {
-  return <ResultView />;
+  return <PackResultsView />;
 }

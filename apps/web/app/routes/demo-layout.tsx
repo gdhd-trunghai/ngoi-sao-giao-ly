@@ -36,10 +36,9 @@ function readAttempt(): DemoAttempt {
       if (typeof answer === 'string' && options.includes(answer)) answers[number] = answer;
     }
 
-    const isComplete = Object.keys(answers).length === questions.length;
     return {
       answers,
-      isPublished: isComplete && 'isPublished' in attempt && attempt.isPublished === true,
+      isPublished: 'isPublished' in attempt && attempt.isPublished === true,
       fullName: normalizeFullName('fullName' in attempt ? attempt.fullName : undefined) ?? initialAttempt.fullName,
     };
   } catch {

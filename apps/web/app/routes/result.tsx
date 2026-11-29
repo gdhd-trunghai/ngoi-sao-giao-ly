@@ -1,11 +1,11 @@
 import type { JSX } from 'react';
 
-import { ResultView } from '~/components/ResultView';
+import { PackResultsView } from '~/components/PackResultsView';
 
 export default function Result(): JSX.Element {
   return (
     <main className="page page-narrow">
-      <ResultView />
+      <PackResultsView />
     </main>
   );
 }

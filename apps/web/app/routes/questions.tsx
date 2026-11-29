@@ -1,15 +1,23 @@
 import type { JSX } from 'react';
 
+import { QuestionPackSection } from '~/components/QuestionPackSection';
 import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
-import { answerStatus, maximumScore, questions, statusLabels } from '~/demo/questions';
+import { questionPacks, visiblePacks } from '~/demo/packs';
+import { questions } from '~/demo/questions';
+import { useDemoClock } from '~/hooks/useDemoClock';
 import { messages } from '~/i18n/messages';
 
-const statusIcons = { pending: '', correct: '✓', incorrect: '×' };
+const clockIntervalMs = 1000;
 
 export default function QuestionGrid(): JSX.Element {
-  const { answers, answeredCount, score } = useDemo();
-  const nextQuestion = questions.find((question) => answers[question.number] === undefined);
+  const { answers } = useDemo();
+  const now = useDemoClock(clockIntervalMs);
+  const packs = visiblePacks(questionPacks, now);
+  const openPacks = packs.filter((pack) => now >= pack.startsAt);
+  const openNumbers = new Set(openPacks.flatMap((pack) => pack.questionNumbers));
+  const nextQuestion = questions.find(({ number }) => openNumbers.has(number) && answers[number] === undefined);
+  const heroPath = nextQuestion ? `/cau-hoi/${nextQuestion.number}` : openPacks[0] && `/ket-qua/${openPacks[0].id}`;
 
   return (
     <main className="page">
@@ -18,37 +26,19 @@ export default function QuestionGrid(): JSX.Element {
           <p className="eyebrow">{messages.familyName}</p>
           <h1 id="quiz-heading">{messages.quizGrid.heroTitle}</h1>
           <p>{messages.quizGrid.heroDescription}</p>
-          <TransitionLink className="button button-primary" to={nextQuestion ? `/cau-hoi/${nextQuestion.number}` : '/ket-qua'}>
-            {nextQuestion ? messages.quizGrid.continue : messages.quizGrid.viewResult}
-          </TransitionLink>
+          {heroPath ? (
+            <TransitionLink className="button button-primary" to={heroPath}>
+              {nextQuestion ? messages.quizGrid.continue : messages.quizGrid.viewResult}
+            </TransitionLink>
+          ) : null}
         </div>
         <div className="star-art" aria-hidden="true"><span>★</span></div>
       </section>
-      <section className="quiz-progress" aria-label={messages.quizGrid.progressLabel}>
-        <div>
-          <strong>{messages.quizGrid.progressTitle}</strong>
-          <p>{messages.quizGrid.answeredCount(answeredCount, questions.length)}</p>
-        </div>
-        <progress aria-label={messages.quizGrid.answeredProgressLabel} value={answeredCount} max={questions.length} />
-        <p className="score"><strong>{score}</strong> / {messages.common.points(maximumScore)}</p>
-      </section>
-      <section className="question-list" aria-labelledby="question-list-heading">
-        <h2 id="question-list-heading">{messages.quizGrid.questionListTitle}</h2>
-        <ol className="question-grid">
-          {questions.map((question) => {
-            const status = answerStatus(answers[question.number], question);
-            return (
-              <li key={question.number}>
-                <TransitionLink className="question-tile" to={`/cau-hoi/${question.number}`} data-status={status}>
-                  <span className="tile-status-icon" aria-hidden="true">{statusIcons[status]}</span>
-                  <strong>{messages.quizGrid.questionTile(question.number)}</strong>
-                  <span>{statusLabels[status]}</span>
-                </TransitionLink>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      {packs.length === 0 ? (
+        <p className="pack-empty">{messages.quizGrid.emptyTitle}</p>
+      ) : (
+        packs.map((pack) => <QuestionPackSection key={pack.id} pack={pack} answers={answers} now={now} />)
+      )}
     </main>
   );
 }

@@ -2,6 +2,7 @@ import { ClipboardCheck, LogOut, UserCog } from 'lucide-react';
 import { type JSX, useRef } from 'react';
 import { Outlet, useMatch } from 'react-router';
 
+import { ConfirmDialog } from '~/components/ConfirmDialog';
 import { TransitionLink, TransitionNavLink, useTransitionNavigate } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import { messages } from '~/i18n/messages';
@@ -37,14 +38,18 @@ export default function UserLayout(): JSX.Element {
       <div className="user-content">
         <Outlet context={demo} />
       </div>
-      <dialog className="confirm-dialog" ref={confirmRef} aria-labelledby="signout-title">
-        <h2 id="signout-title">{messages.user.signOutTitle}</h2>
+      <ConfirmDialog
+        ref={confirmRef}
+        title={messages.user.signOutTitle}
+        actions={(
+          <>
+            <button className="button button-secondary" type="button" onClick={() => confirmRef.current?.close()}>{messages.user.cancel}</button>
+            <button className="button button-primary" type="button" onClick={signOut}>{messages.user.signOut}</button>
+          </>
+        )}
+      >
         <p>{messages.user.signOutConfirm}</p>
-        <div className="actions">
-          <button className="button button-secondary" type="button" onClick={() => confirmRef.current?.close()}>{messages.user.cancel}</button>
-          <button className="button button-primary" type="button" onClick={signOut}>{messages.user.signOut}</button>
-        </div>
-      </dialog>
+      </ConfirmDialog>
     </main>
   );
 }

@@ -1,68 +1,71 @@
+import { Check, Trophy } from 'lucide-react';
 import type { JSX } from 'react';
+import { useId } from 'react';
 
 import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
-import { formatScore, type LeaderboardEntry } from '~/demo/leaderboard';
+import {
+  estimateStanding,
+  formatScore,
+  type LeaderboardEntry,
+  type PackResult,
+  type RankedEntry,
+  rankEntries,
+  sumResults,
+} from '~/demo/leaderboard';
+import { endedPacks, formatPackDate, questionPacks } from '~/demo/packs';
+import { useDemoClock } from '~/hooks/useDemoClock';
 import { messages } from '~/i18n/messages';
 
 const podiumSize = 3;
+const clockIntervalMs = 60_000;
+const iconSize = 16;
+const trophySize = 20;
 
-export function LeaderboardView({ leaders }: Readonly<{ leaders: readonly LeaderboardEntry[] }>): JSX.Element {
-  const { isPublished, score } = useDemo();
-  const playerEntry = { name: messages.examplePlayerName, score };
-  const entries = isPublished
-    ? [...leaders, playerEntry].sort((first, second) => second.score - first.score)
-    : leaders;
+type Board = Readonly<{ leaders: readonly LeaderboardEntry[]; playerScore: number }>;
+
+const emptyBoard: Board = { leaders: [], playerScore: 0 };
+
+export function LeaderboardView({ results, joinedOverride }: Readonly<{
+  results: readonly PackResult[];
+  joinedOverride?: boolean;
+}>): JSX.Element {
+  const { isPublished, setPublished } = useDemo();
+  const now = useDemoClock(clockIntervalMs);
+  const isJoined = joinedOverride ?? isPublished;
+  const overall = sumResults(results);
+  const resultByPack = new Map(results.map((result) => [result.packId, result]));
+  const packs = endedPacks(questionPacks, now).filter(({ id }) => resultByPack.has(id));
 
   return (
-    <main className="page page-narrow">
+    <main className="page page-narrow leaderboard-page">
       <div className="section-heading">
         <h1>{messages.leaderboard.title}</h1>
         <p>{messages.leaderboard.description}</p>
       </div>
-      {entries.length > 0 ? (
-        <div className="flow leaderboard-layout">
-          <section className="leaderboard-podium flow" aria-labelledby="podium-heading">
-            <h2 id="podium-heading" className="podium-heading">{messages.leaderboard.podiumTitle}</h2>
-            <ol className="podium-entries">
-              {entries.slice(0, podiumSize).map((entry, index) => {
-                const rank = index + 1;
-                return (
-                  <li className="podium-entry" key={entry.name} data-rank={rank}>
-                    <span className="visually-hidden">{messages.leaderboard.rank(rank)}</span>
-                    <strong>{entry.name}</strong>
-                    <span className="podium-score">{messages.common.points(formatScore(entry.score))}</span>
-                    <span className="podium-step" aria-hidden="true">{rank}</span>
-                  </li>
-                );
-              })}
-            </ol>
+      {results.length > 0 ? (
+        <>
+          <section className="flow" aria-label={messages.leaderboard.overallLabel}>
+            <Standing
+              board={overall}
+              onToggleJoin={joinedOverride === undefined ? () => setPublished(!isPublished) : undefined}
+              isJoined={isJoined}
+            />
+            <LeaderboardBoard board={overall} isJoined={isJoined} />
           </section>
-          <section className="flow" aria-labelledby="standings-heading">
-            <h2 id="standings-heading">{messages.leaderboard.allRanksTitle}</h2>
-            <div className="leaderboard-sheet">
-              <table className="leaderboard">
-                <caption className="visually-hidden">{messages.leaderboard.tableCaption}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{messages.leaderboard.rankColumn}</th>
-                    <th scope="col">{messages.leaderboard.displayNameColumn}</th>
-                    <th scope="col">{messages.leaderboard.scoreColumn}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {entries.map((entry, index) => (
-                    <tr key={entry.name} data-current-player={entry === playerEntry}>
-                      <td><span className="rank">{index + 1}</span></td>
-                      <th scope="row">{entry.name}</th>
-                      <td>{formatScore(entry.score)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <section className="flow" aria-label={messages.leaderboard.packsTitle}>
+            {packs.map((pack) => (
+              <PackBoard
+                key={pack.id}
+                id={pack.id}
+                title={pack.title}
+                endedOn={formatPackDate(pack.endsAt)}
+                board={resultByPack.get(pack.id) ?? emptyBoard}
+                isJoined={isJoined}
+              />
+            ))}
           </section>
-        </div>
+        </>
       ) : (
         <section className="empty-state flow">
           <h2>{messages.leaderboard.emptyTitle}</h2>
@@ -71,5 +74,118 @@ export function LeaderboardView({ leaders }: Readonly<{ leaders: readonly Leader
         </section>
       )}
     </main>
+  );
+}
+
+function Standing({ board, isJoined, onToggleJoin }: Readonly<{
+  board: Board;
+  isJoined: boolean;
+  onToggleJoin?: (() => void) | undefined;
+}>): JSX.Element {
+  const { rank, total } = estimateStanding(board.leaders, board.playerScore);
+
+  return (
+    <div className="standing">
+      <div className="standing-main">
+        <p className="standing-rank">
+          <span className="standing-trophy" aria-hidden="true"><Trophy size={trophySize} /></span>
+          {messages.leaderboard.standingRank(rank, total)}
+        </p>
+        <p className="score"><strong>{formatScore(board.playerScore)}</strong> {messages.common.points('').trim()}</p>
+      </div>
+      {onToggleJoin ? (
+        <button className="result-visibility" type="button" role="switch" aria-checked={isJoined} onClick={onToggleJoin}>
+          <span>{messages.leaderboard.joinLabel}</span>
+          <span className="result-visibility-track" aria-hidden="true" />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function PackBoard({ id, title, endedOn, board, isJoined }: Readonly<{
+  id: string;
+  title: string;
+  endedOn: string;
+  board: Board;
+  isJoined: boolean;
+}>): JSX.Element {
+  const headingId = `${id}-leaderboard-heading`;
+
+  return (
+    <article className="pack" aria-labelledby={headingId}>
+      <div className="pack-title-row">
+        <h3 id={headingId} className="pack-title">{title}</h3>
+        <span className="pack-badge" data-phase="ended">
+          <Check aria-hidden="true" size={iconSize} />
+          {messages.leaderboard.packEnded(endedOn)}
+        </span>
+      </div>
+      <Standing board={board} isJoined={isJoined} />
+      <LeaderboardTable entries={rankEntries(board.leaders, board.playerScore, isJoined)} />
+    </article>
+  );
+}
+
+function LeaderboardBoard({ board, isJoined }: Readonly<{ board: Board; isJoined: boolean }>): JSX.Element {
+  const entries = rankEntries(board.leaders, board.playerScore, isJoined);
+
+  return (
+    <div className="flow leaderboard-layout">
+      <Podium entries={entries.slice(0, podiumSize)} />
+      <LeaderboardTable entries={entries} />
+    </div>
+  );
+}
+
+function Podium({ entries }: Readonly<{ entries: readonly RankedEntry[] }>): JSX.Element {
+  const headingId = useId();
+
+  return (
+    <section className="leaderboard-podium flow" aria-labelledby={headingId}>
+      <h3 id={headingId} className="podium-heading">{messages.leaderboard.podiumTitle}</h3>
+      <ol className="podium-entries">
+        {entries.map((entry, index) => {
+          const rank = index + 1;
+          return (
+            <li className="podium-entry" key={entry.name} data-rank={rank} data-current-player={entry.isPlayer}>
+              <span className="visually-hidden">{messages.leaderboard.rank(rank)}</span>
+              <strong>{entry.name}</strong>
+              <span className="podium-score">{messages.common.points(formatScore(entry.score))}</span>
+              <span className="podium-step" aria-hidden="true">{rank}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function LeaderboardTable({ entries }: Readonly<{ entries: readonly RankedEntry[] }>): JSX.Element {
+  return (
+    <div className="leaderboard-sheet">
+      <table className="leaderboard">
+        <caption className="visually-hidden">{messages.leaderboard.tableCaption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{messages.leaderboard.rankColumn}</th>
+            <th scope="col">{messages.leaderboard.displayNameColumn}</th>
+            <th scope="col">{messages.leaderboard.scoreColumn}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map((entry, index) => {
+            const rank = index + 1;
+            return (
+              <tr key={entry.name} data-current-player={entry.isPlayer}>
+                <td><span className="rank" data-rank={rank <= podiumSize ? rank : undefined}>{rank}</span></td>
+                <th scope="row">{entry.name}</th>
+                <td>{formatScore(entry.score)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }

@@ -15,8 +15,7 @@ export default [
     route('cau-hoi/:number', 'routes/question.tsx'),
     route('cau-hoi/:number/mat-ket-noi', 'routes/question-connection-lost.tsx'),
     route('ket-qua', 'routes/result.tsx'),
-    route('ket-qua/mau', 'routes/result-private.tsx'),
-    route('ket-qua/cong-khai', 'routes/result-public.tsx'),
+    route('ket-qua/:packId', 'routes/pack-detail.tsx'),
     route('nguoi-dung', 'routes/user-layout.tsx', [
       index('routes/user-results.tsx'),
       route('ho-so', 'routes/profile-settings.tsx'),

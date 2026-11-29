@@ -68,10 +68,6 @@ export const messages = {
       title: 'Làm bài',
       pages: {
         questionList: 'Danh sách câu hỏi',
-        answeredCorrectly: 'Câu đã trả lời đúng',
-        answeredIncorrectly: 'Câu đã trả lời sai',
-        unanswered: 'Câu chưa trả lời',
-        connectionLost: 'Mất kết nối khi gửi đáp án',
       },
     },
     results: {
@@ -168,15 +164,11 @@ export const messages = {
     sacraments: 'Gói 2 – Các bí tích',
   },
   question: {
-    notFoundTitle: 'Không tìm thấy câu hỏi',
-    backToList: 'Danh sách',
+    close: 'Đóng câu hỏi',
     position: (number: number, total: number) => `Câu ${number} / ${total}`,
     answersLegend: (number: number) => `Đáp án cho câu ${number}`,
     correctAnswer: 'Đáp án đúng',
     yourChoice: 'Em đã chọn',
-    uncertainTitle: 'Chưa xác nhận được câu trả lời',
-    uncertainDescription: 'Hãy kiểm tra kết nối rồi mở lại câu hỏi để xem trạng thái đã lưu.',
-    reopen: 'Mở lại câu hỏi',
     viewResult: 'Xem kết quả',
     next: 'Tiếp tục',
     answer: 'Trả lời',

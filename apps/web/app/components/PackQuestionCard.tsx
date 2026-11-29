@@ -1,7 +1,7 @@
 import { Check, Lock, X } from 'lucide-react';
 import type { JSX } from 'react';
 
-import { TransitionLink } from '~/components/TransitionLink';
+import { useDemo } from '~/demo/DemoContext';
 import { answerStatus, questions, statusLabels } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
 
@@ -57,6 +57,7 @@ function QuestionBody({ question, answer, status, isEnded }: Readonly<{
   status: keyof typeof statusIcons;
   isEnded: boolean;
 }>): JSX.Element {
+  const { openQuestion } = useDemo();
   const showsCorrectAnswer = status === 'incorrect' || (status === 'pending' && isEnded);
   const canAnswer = !isEnded && status === 'pending';
 
@@ -72,9 +73,9 @@ function QuestionBody({ question, answer, status, isEnded }: Readonly<{
         ) : null}
       </dl>
       {canAnswer ? (
-        <TransitionLink to={`/ngoi-sao-giao-ly/${question.number}`}>
+        <button className="button button-secondary" type="button" onClick={() => openQuestion(question.number)}>
           {messages.packDetail.answerQuestion(question.number)}
-        </TransitionLink>
+        </button>
       ) : null}
     </>
   );

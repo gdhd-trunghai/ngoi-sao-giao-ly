@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
+import { QuestionModal } from '~/components/QuestionModal';
 import { TransitionLink, TransitionNavLink } from '~/components/TransitionLink';
 import { type DemoContext, profileNameMaxLength } from '~/demo/DemoContext';
 import { answerStatus, questions, sampleAnswers } from '~/demo/questions';
@@ -109,7 +110,12 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
 export default function DemoLayout(): JSX.Element {
   const [attempt, setAttempt] = useState<DemoAttempt>();
   const { answers, isPublished, fullName } = attempt ?? initialAttempt;
+  const [openQuestion, setOpenQuestion] = useState<number>();
   const { pathname } = useLocation();
+  useEffect(() => {
+    setOpenQuestion(undefined);
+  }, [pathname]);
+
   useEffect(() => {
     setAttempt(readAttempt());
   }, []);
@@ -133,6 +139,7 @@ export default function DemoLayout(): JSX.Element {
     answers,
     score,
     answeredCount,
+    openQuestion: setOpenQuestion,
     submitAnswer: (questionNumber, answer) => {
       setAttempt((previous = initialAttempt) => previous.answers[questionNumber] === undefined
         ? { ...previous, answers: { ...previous.answers, [questionNumber]: answer } }
@@ -160,6 +167,15 @@ export default function DemoLayout(): JSX.Element {
     <>
       <SiteHeader fullName={fullName} isGuest={isGuest} />
       <Outlet context={demo} />
+      {openQuestion === undefined ? null : (
+        <QuestionModal
+          number={openQuestion}
+          answers={answers}
+          submitAnswer={demo.submitAnswer}
+          onOpenQuestion={setOpenQuestion}
+          onClose={() => setOpenQuestion(undefined)}
+        />
+      )}
       <footer className="site-footer">
         <div className="site-footer-inner">
           <span>{messages.familyName}</span>

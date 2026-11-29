@@ -1,5 +1,4 @@
 import { messages } from '../i18n/messages';
-import { questions } from './questions';
 
 export const publishedExample = { name: messages.publishedExampleName, score: 25 } as const;
 
@@ -30,10 +29,6 @@ export const demoScenes = [
     label: messages.scenes.quiz.title,
     pages: [
       { label: messages.scenes.quiz.pages.questionList, path: '/ngoi-sao-giao-ly' },
-      { label: messages.scenes.quiz.pages.answeredCorrectly, path: '/ngoi-sao-giao-ly/1' },
-      { label: messages.scenes.quiz.pages.answeredIncorrectly, path: '/ngoi-sao-giao-ly/2' },
-      { label: messages.scenes.quiz.pages.unanswered, path: '/ngoi-sao-giao-ly/3' },
-      { label: messages.scenes.quiz.pages.connectionLost, path: '/ngoi-sao-giao-ly/3/mat-ket-noi' },
     ],
   },
   {
@@ -58,6 +53,5 @@ export const staticPaths = [
     '/demo',
     '/xep-hang/cong-khai',
     ...demoScenes.flatMap(scenePaths),
-    ...questions.map(({ number }) => `/ngoi-sao-giao-ly/${number}`),
   ]),
 ];

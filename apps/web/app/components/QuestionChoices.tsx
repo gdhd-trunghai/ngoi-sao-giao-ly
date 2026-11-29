@@ -2,7 +2,7 @@ import type { FormEvent, JSX } from 'react';
 import { useState } from 'react';
 
 import { TransitionLink } from '~/components/TransitionLink';
-import { useDemo } from '~/demo/DemoContext';
+import type { DemoContext } from '~/demo/DemoContext';
 import { packOfQuestion, questionPacks } from '~/demo/packs';
 import { answerStatus, questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
@@ -10,33 +10,33 @@ import { messages } from '~/i18n/messages';
 type Question = (typeof questions)[number];
 const optionLabels = ['A', 'B', 'C', 'D'];
 
-export function QuestionChoices({ question, isUncertain }: Readonly<{
+export function QuestionChoices({ question, answers, submitAnswer, onOpenQuestion }: Readonly<{
   question: Question;
-  isUncertain: boolean;
+  answers: DemoContext['answers'];
+  submitAnswer: DemoContext['submitAnswer'];
+  onOpenQuestion: (number: number) => void;
 }>): JSX.Element {
-  const { answers, submitAnswer } = useDemo();
   const [selection, setSelection] = useState('');
   const answer = answers[question.number];
   const status = answerStatus(answer, question);
   const isAnswered = status !== 'pending';
-  const showsUncertain = isUncertain && !isAnswered;
   const pack = packOfQuestion(questionPacks, question.number);
   const nextQuestion = questions.find((next) => (
     next.number > question.number
     && pack?.questionNumbers.includes(next.number)
     && answers[next.number] === undefined
   ));
-  const nextPath = nextQuestion ? `/ngoi-sao-giao-ly/${nextQuestion.number}` : `/ket-qua/${pack?.id ?? ''}`;
+  const nextProps = { nextQuestion, resultPath: `/ket-qua/${pack?.id ?? ''}`, onOpenQuestion };
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selection || isAnswered || isUncertain) return;
+    if (!selection || isAnswered) return;
     submitAnswer(question.number, selection);
   }
 
   return (
     <form className="flow" onSubmit={handleSubmit}>
-      <fieldset className="choices" disabled={isAnswered || isUncertain}>
+      <fieldset className="choices" disabled={isAnswered}>
         <legend className="visually-hidden">{messages.question.answersLegend(question.number)}</legend>
         {question.options.map((option, index) => (
           <label
@@ -59,28 +59,31 @@ export function QuestionChoices({ question, isUncertain }: Readonly<{
           </label>
         ))}
       </fieldset>
-      {showsUncertain && (
-        <div className="feedback" role="alert">
-          <strong>{messages.question.uncertainTitle}</strong>
-          <p>{messages.question.uncertainDescription}</p>
-        </div>
-      )}
       <div className="actions">
-        {showsUncertain && (
-          <TransitionLink className="button button-primary" to={`/ngoi-sao-giao-ly/${question.number}`}>{messages.question.reopen}</TransitionLink>
-        )}
-        {isAnswered && (
-          <TransitionLink className="button button-primary" to={nextPath}>
-            {nextQuestion ? messages.question.next : messages.question.viewResult}
-          </TransitionLink>
-        )}
-        {!isAnswered && !showsUncertain && (
+        {isAnswered ? <NextAction {...nextProps} /> : (
           <>
-            <TransitionLink className="button button-secondary" to={nextPath}>{messages.question.skip}</TransitionLink>
+            <NextAction {...nextProps} isSkip />
             <button className="button button-primary" type="submit" disabled={!selection}>{messages.question.answer}</button>
           </>
         )}
       </div>
     </form>
+  );
+}
+
+function NextAction({ nextQuestion, resultPath, onOpenQuestion, isSkip = false }: Readonly<{
+  nextQuestion: Question | undefined;
+  resultPath: string;
+  onOpenQuestion: (number: number) => void;
+  isSkip?: boolean;
+}>): JSX.Element {
+  const className = isSkip ? 'button button-secondary' : 'button button-primary';
+  const doneLabel = nextQuestion ? messages.question.next : messages.question.viewResult;
+  const label = isSkip ? messages.question.skip : doneLabel;
+
+  return nextQuestion ? (
+    <button className={className} type="button" onClick={() => onOpenQuestion(nextQuestion.number)}>{label}</button>
+  ) : (
+    <TransitionLink className={className} to={resultPath}>{label}</TransitionLink>
   );
 }

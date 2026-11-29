@@ -6,6 +6,7 @@ export type DemoContext = Readonly<{
   answers: Readonly<Record<number, string>>;
   score: number;
   answeredCount: number;
+  openQuestion: (questionNumber: number) => void;
   submitAnswer: (questionNumber: number, answer: string) => void;
   isPublished: boolean;
   setPublished: (isPublished: boolean) => void;

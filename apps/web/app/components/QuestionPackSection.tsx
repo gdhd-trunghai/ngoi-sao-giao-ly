@@ -16,10 +16,11 @@ const iconSize = 16;
 type Answers = Readonly<Record<number, string>>;
 type PackQuestion = (typeof questions)[number];
 
-export function QuestionPackSection({ pack, answers, now }: Readonly<{
+export function QuestionPackSection({ pack, answers, now, onOpenQuestion }: Readonly<{
   pack: QuestionPack;
   answers: Answers;
   now: number;
+  onOpenQuestion: (number: number) => void;
 }>): JSX.Element {
   const lockedRef = useRef<HTMLDialogElement>(null);
   const isUpcoming = now < pack.startsAt;
@@ -36,7 +37,7 @@ export function QuestionPackSection({ pack, answers, now }: Readonly<{
           <li key={question.number}>
             {isUpcoming
               ? <LockedTile number={question.number} onOpen={() => lockedRef.current?.showModal()} />
-              : <QuestionTile question={question} answers={answers} />}
+              : <QuestionTile question={question} answers={answers} onOpen={() => onOpenQuestion(question.number)} />}
           </li>
         ))}
       </ol>
@@ -44,9 +45,13 @@ export function QuestionPackSection({ pack, answers, now }: Readonly<{
         <LockedPackDialog pack={pack} now={now} dialogRef={lockedRef} />
       ) : (
         <div className="actions">
-          <TransitionLink className="button button-primary" to={nextQuestion ? `/ngoi-sao-giao-ly/${nextQuestion.number}` : `/ket-qua/${pack.id}`}>
-            {nextQuestion ? messages.quizGrid.continuePack(nextQuestion.number) : messages.quizGrid.viewResult}
-          </TransitionLink>
+          {nextQuestion ? (
+            <button className="button button-primary" type="button" onClick={() => onOpenQuestion(nextQuestion.number)}>
+              {messages.quizGrid.continuePack(nextQuestion.number)}
+            </button>
+          ) : (
+            <TransitionLink className="button button-primary" to={`/ket-qua/${pack.id}`}>{messages.quizGrid.viewResult}</TransitionLink>
+          )}
         </div>
       )}
     </section>
@@ -112,16 +117,20 @@ function PackProgress({ pack, summary, isUpcoming }: Readonly<{
   );
 }
 
-function QuestionTile({ question, answers }: Readonly<{ question: PackQuestion; answers: Answers }>): JSX.Element {
+function QuestionTile({ question, answers, onOpen }: Readonly<{
+  question: PackQuestion;
+  answers: Answers;
+  onOpen: () => void;
+}>): JSX.Element {
   const status = answerStatus(answers[question.number], question);
   const StatusIcon = statusIcons[status];
 
   return (
-    <TransitionLink className="question-tile" to={`/ngoi-sao-giao-ly/${question.number}`} data-status={status}>
+    <button className="question-tile" type="button" onClick={onOpen} data-status={status}>
       <span className="tile-status-icon" aria-hidden="true">{StatusIcon ? <StatusIcon size={iconSize} /> : null}</span>
       <strong>{messages.quizGrid.questionTile(question.number)}</strong>
       <span>{statusLabels[status]}</span>
-    </TransitionLink>
+    </button>
   );
 }
 

@@ -26,7 +26,7 @@ const countdownDigits = 2;
 
 export function PackDetailView(): JSX.Element {
   const { packId } = useParams();
-  const { answers } = useDemo();
+  const { answers, openQuestion } = useDemo();
   const now = useDemoClock(clockIntervalMs);
   const pack = questionPacks.find(({ id }) => id === packId);
 
@@ -43,6 +43,7 @@ export function PackDetailView(): JSX.Element {
 
   const phase = packPhase(pack, now);
   const summary = summarizePack(pack, answers);
+  const { nextQuestion } = summary;
   const isUpcoming = phase === 'upcoming';
   const isEnded = phase === 'ended';
   const result = packResults.find((item) => item.packId === pack.id);
@@ -81,11 +82,11 @@ export function PackDetailView(): JSX.Element {
             ))}
           </ol>
         </section>
-        {!isUpcoming && !isEnded && summary.nextQuestion ? (
+        {!isUpcoming && !isEnded && nextQuestion ? (
           <div className="actions">
-            <TransitionLink className="button button-primary" to={`/ngoi-sao-giao-ly/${summary.nextQuestion.number}`}>
-              {messages.quizGrid.continuePack(summary.nextQuestion.number)}
-            </TransitionLink>
+            <button className="button button-primary" type="button" onClick={() => openQuestion(nextQuestion.number)}>
+              {messages.quizGrid.continuePack(nextQuestion.number)}
+            </button>
           </div>
         ) : null}
       </div>

@@ -10,6 +10,8 @@ import {
   ScrollRestoration,
 } from 'react-router';
 
+import { messages } from '~/i18n/messages';
+
 import type { Route } from './+types/root';
 import { themeInitScript } from './theme/theme';
 
@@ -32,7 +34,7 @@ export function Layout({ children }: { children: React.ReactNode }): JSX.Element
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Ngôi Sao Giáo Lý</title>
+        <title>{messages.pageTitle}</title>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Meta />
         <Links />

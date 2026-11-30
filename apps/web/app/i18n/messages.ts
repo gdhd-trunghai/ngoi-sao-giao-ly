@@ -6,6 +6,7 @@ export const messages = {
   locale: 'vi-VN',
   appName: 'GĐHĐ Trung Hải',
   productName: 'Ngôi Sao Giáo Lý',
+  pageTitle: 'Ngôi Sao Giáo Lý',
   footer: 'Trung Hải 2026',
   examplePlayerName: 'Em',
   exampleLeaders: {
@@ -85,7 +86,8 @@ export const messages = {
     },
   },
   account: {
-    intro: 'Cùng học giáo lý, nuôi lòng nhân ái và tập giúp đỡ người khác.',
+    brandNameLines: ['GIA ĐÌNH HƯNG ĐẠO', 'TRUNG HẢI'],
+    intro: '2012 - 2026',
     createAccount: 'Tạo tài khoản',
     signIn: 'Đăng nhập',
     signUp: 'Đăng ký',

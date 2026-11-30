@@ -324,6 +324,18 @@ a {
   font-weight: 600;
 }
 
+.field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xxs);
+}
+
+.field-label-row a {
+  font-size: var(--size-ui);
+  font-weight: 400;
+}
+
 .field input {
   width: 100%;
   min-height: var(--box-control);

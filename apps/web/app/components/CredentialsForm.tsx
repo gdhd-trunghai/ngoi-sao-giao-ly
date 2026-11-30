@@ -8,9 +8,10 @@ import { messages } from '~/i18n/messages';
 
 import { AccountShell } from './AccountShell';
 
-export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
+export function CredentialsForm({ isRegistration, preview, passwordAction, footer }: Readonly<{
   isRegistration: boolean;
   preview: string | undefined;
+  passwordAction?: ReactNode;
   footer: ReactNode;
 }>): JSX.Element {
   const navigate = useTransitionNavigate();
@@ -49,14 +50,18 @@ export function CredentialsForm({ isRegistration, preview, footer }: Readonly<{
           {messages.common.email}
           <input type="email" autoComplete="off" placeholder={messages.common.emailPlaceholder} required />
         </label>
-        <label className="field">
-          {messages.account.password}
+        <div className="field">
+          <div className="field-label-row">
+            <label htmlFor="password">{messages.account.password}</label>
+            {passwordAction}
+          </div>
           <input
+            id="password"
             type="password"
             autoComplete={isRegistration ? 'new-password' : 'off'}
             required
           />
-        </label>
+        </div>
         <button className="button button-primary" type="submit">{title}</button>
       </form>
       {footer}

@@ -12,13 +12,11 @@ export default function SignIn(): JSX.Element {
     <CredentialsForm
       isRegistration={false}
       preview={preview}
+      passwordAction={<TransitionLink to="/xac-thuc/quen-mat-khau">{messages.account.forgotPasswordLink}</TransitionLink>}
       footer={(
-        <>
-          <p className="account-switch"><TransitionLink to="/xac-thuc/quen-mat-khau">{messages.account.forgotPasswordLink}</TransitionLink></p>
-          <p className="account-switch">
-            {messages.account.noAccount} <TransitionLink to="/xac-thuc/dang-ky">{messages.account.signUp}</TransitionLink>
-          </p>
-        </>
+        <p className="account-switch">
+          {messages.account.noAccount} <TransitionLink to="/xac-thuc/dang-ky">{messages.account.signUp}</TransitionLink>
+        </p>
       )}
     />
   );

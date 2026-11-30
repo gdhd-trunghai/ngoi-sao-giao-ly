@@ -6,7 +6,7 @@ export const demoScenes = [
   {
     label: messages.scenes.account.title,
     pages: [
-      { label: messages.scenes.account.pages.signIn, path: '/' },
+      { label: messages.scenes.account.pages.signIn, path: '/xac-thuc/dang-nhap' },
       { label: messages.scenes.account.pages.signUp, path: '/xac-thuc/dang-ky' },
       { label: messages.scenes.account.pages.signUpMissingInfo, path: '/xac-thuc/dang-ky/thieu-thong-tin' },
       { label: messages.scenes.account.pages.signUpInvalidEmail, path: '/xac-thuc/dang-ky/email-khong-hop-le' },

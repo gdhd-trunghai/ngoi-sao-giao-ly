@@ -8,14 +8,6 @@ export const messages = {
   productName: 'Ngôi Sao Giáo Lý',
   pageTitle: 'Ngôi Sao Giáo Lý',
   footer: 'Trung Hải 2026',
-  examplePlayerName: 'Em',
-  exampleLeaders: {
-    first: 'Minh Anh',
-    second: 'Bảo Ngọc',
-    third: 'Gia Huy',
-    fourth: 'Thu Hà',
-  },
-  publishedExampleName: 'Nguyễn An',
   common: {
     signIn: 'Đăng nhập',
     signUp: 'Đăng ký',
@@ -43,47 +35,6 @@ export const messages = {
     title: 'Danh mục màn hình',
     restoreAttempt: 'Khôi phục bài làm ban đầu',
     restoreDescription: 'Thao tác này sẽ thay thế bài đang làm.',
-  },
-  scenes: {
-    account: {
-      title: 'Tài khoản',
-      pages: {
-        signIn: 'Đăng nhập',
-        signUp: 'Đăng ký',
-        signUpMissingInfo: 'Thiếu thông tin đăng ký',
-        signUpInvalidEmail: 'Email không hợp lệ',
-        signUpEmailTaken: 'Email đã được dùng',
-        signInWrongCredentials: 'Sai thông tin đăng nhập',
-        forgotPassword: 'Quên mật khẩu',
-        forgotPasswordInvalidEmail: 'Email không hợp lệ khi quên mật khẩu',
-        forgotPasswordUnknownEmail: 'Email chưa đăng ký',
-        forgotPasswordSent: 'Chuyển đến bước đặt lại mật khẩu',
-        resetPassword: 'Đặt lại mật khẩu',
-        resetPasswordTooShort: 'Mật khẩu mới quá ngắn',
-        resetPasswordMismatch: 'Hai mật khẩu không khớp',
-        resetPasswordExpired: 'Liên kết hết hạn',
-        resetPasswordDone: 'Hoàn tất bước đặt lại mật khẩu',
-        userResults: 'Kết quả của em',
-        profileSettings: 'Hồ sơ',
-      },
-    },
-    quiz: {
-      title: 'Làm bài',
-      pages: {
-        questionList: 'Danh sách bài ôn tập',
-      },
-    },
-    results: {
-      title: 'Kết quả và bảng xếp hạng',
-      pages: {
-        incompleteAttempt: 'Kết quả từng bài',
-        packOpen: 'Bài đang mở',
-        packEnded: 'Bài đã hết hạn làm',
-        packUpcoming: 'Bài chưa đến giờ làm',
-        leaderboard: 'Bảng xếp hạng có kết quả',
-        leaderboardEmpty: 'Bảng xếp hạng trống',
-      },
-    },
   },
   account: {
     brandNameLines: ['GIA ĐÌNH HƯNG ĐẠO', 'TRUNG HẢI'],
@@ -154,10 +105,6 @@ export const messages = {
     remainingDays: (days: number, hours: number) => `${days} ngày ${hours} giờ`,
     remainingHours: (hours: number, minutes: number) => `${hours} giờ ${minutes} phút`,
     remainingMinutes: (minutes: number) => `${minutes} phút`,
-  },
-  packs: {
-    intro: 'Làm quen',
-    warmUp: 'Khởi động',
   },
   question: {
     close: 'Đóng câu hỏi',

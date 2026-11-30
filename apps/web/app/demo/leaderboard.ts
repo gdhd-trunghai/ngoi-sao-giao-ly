@@ -1,3 +1,4 @@
+import leaderboardData from '../data/leaderboard.json';
 import { messages } from '../i18n/messages';
 
 export type LeaderboardEntry = Readonly<{ name: string; score: number }>;
@@ -10,26 +11,7 @@ export type PackResult = Readonly<{
 }>;
 
 /** Demo results of ended packs; the player's score is fixed because those packs can no longer be played. */
-export const packResults: readonly PackResult[] = [
-  {
-    packId: 'pack-0',
-    leaders: [
-      { name: messages.exampleLeaders.first, score: 4 },
-      { name: messages.exampleLeaders.third, score: 3.5 },
-      { name: messages.exampleLeaders.second, score: 2.5 },
-    ],
-    playerScore: 3.5,
-  },
-  {
-    packId: 'pack-intro',
-    leaders: [
-      { name: messages.exampleLeaders.second, score: 5 },
-      { name: messages.exampleLeaders.first, score: 4.5 },
-      { name: messages.exampleLeaders.fourth, score: 4 },
-    ],
-    playerScore: 4,
-  },
-];
+export const { packResults }: Readonly<{ packResults: readonly PackResult[] }> = leaderboardData;
 
 /** Leaders first, then the player when joined; on equal scores the player ranks after the others. */
 export function rankEntries(
@@ -38,7 +20,7 @@ export function rankEntries(
   isJoined: boolean,
 ): readonly RankedEntry[] {
   const entries: RankedEntry[] = leaders.map((leader) => ({ ...leader, isPlayer: false }));
-  if (isJoined) entries.push({ name: messages.examplePlayerName, score: playerScore, isPlayer: true });
+  if (isJoined) entries.push({ name: leaderboardData.playerName, score: playerScore, isPlayer: true });
   return entries.sort((first, second) => second.score - first.score);
 }
 

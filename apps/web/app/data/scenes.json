@@ -1,0 +1,123 @@
+{
+  "publishedExample": {
+    "name": "Nguyễn An",
+    "score": 25
+  },
+  "extraStaticPaths": [
+    "/demo",
+    "/xep-hang/cong-khai"
+  ],
+  "scenes": [
+    {
+      "label": "Tài khoản",
+      "pages": [
+        {
+          "label": "Đăng nhập",
+          "path": "/xac-thuc/dang-nhap"
+        },
+        {
+          "label": "Đăng ký",
+          "path": "/xac-thuc/dang-ky"
+        },
+        {
+          "label": "Thiếu thông tin đăng ký",
+          "path": "/xac-thuc/dang-ky/thieu-thong-tin"
+        },
+        {
+          "label": "Email không hợp lệ",
+          "path": "/xac-thuc/dang-ky/email-khong-hop-le"
+        },
+        {
+          "label": "Email đã được dùng",
+          "path": "/xac-thuc/dang-ky/email-da-dung"
+        },
+        {
+          "label": "Sai thông tin đăng nhập",
+          "path": "/xac-thuc/dang-nhap/sai-thong-tin"
+        },
+        {
+          "label": "Quên mật khẩu",
+          "path": "/xac-thuc/quen-mat-khau"
+        },
+        {
+          "label": "Email không hợp lệ khi quên mật khẩu",
+          "path": "/xac-thuc/quen-mat-khau/email-khong-hop-le"
+        },
+        {
+          "label": "Email chưa đăng ký",
+          "path": "/xac-thuc/quen-mat-khau/email-khong-ton-tai"
+        },
+        {
+          "label": "Chuyển đến bước đặt lại mật khẩu",
+          "path": "/xac-thuc/quen-mat-khau/da-gui"
+        },
+        {
+          "label": "Đặt lại mật khẩu",
+          "path": "/xac-thuc/dat-lai-mat-khau"
+        },
+        {
+          "label": "Mật khẩu mới quá ngắn",
+          "path": "/xac-thuc/dat-lai-mat-khau/mat-khau-ngan"
+        },
+        {
+          "label": "Hai mật khẩu không khớp",
+          "path": "/xac-thuc/dat-lai-mat-khau/mat-khau-khong-khop"
+        },
+        {
+          "label": "Liên kết hết hạn",
+          "path": "/xac-thuc/dat-lai-mat-khau/het-han"
+        },
+        {
+          "label": "Hoàn tất bước đặt lại mật khẩu",
+          "path": "/xac-thuc/dat-lai-mat-khau/thanh-cong"
+        },
+        {
+          "label": "Kết quả của em",
+          "path": "/nguoi-dung"
+        },
+        {
+          "label": "Hồ sơ",
+          "path": "/nguoi-dung/ho-so"
+        }
+      ]
+    },
+    {
+      "label": "Làm bài",
+      "pages": [
+        {
+          "label": "Danh sách bài ôn tập",
+          "path": "/ngoi-sao-giao-ly"
+        }
+      ]
+    },
+    {
+      "label": "Kết quả và bảng xếp hạng",
+      "pages": [
+        {
+          "label": "Kết quả từng bài",
+          "path": "/ket-qua"
+        },
+        {
+          "label": "Bài đang mở",
+          "path": "/ket-qua/pack-1"
+        },
+        {
+          "label": "Bài đã hết hạn làm",
+          "path": "/ket-qua/pack-0"
+        },
+        {
+          "label": "Bài chưa đến giờ làm",
+          "path": "/ket-qua/pack-2"
+        },
+        {
+          "label": "Bảng xếp hạng có kết quả",
+          "path": "/xep-hang"
+        },
+        {
+          "label": "Bảng xếp hạng trống",
+          "path": "/xep-hang/trong"
+        }
+      ]
+    }
+  ]
+}

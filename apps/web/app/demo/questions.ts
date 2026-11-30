@@ -1,3 +1,4 @@
+import questionsData from '../data/questions.json';
 import { messages } from '../i18n/messages';
 import quizOne from '../quiz/quiz-1.json';
 import quizTwo from '../quiz/quiz-2.json';
@@ -9,8 +10,6 @@ type Question = Readonly<{
   correct: string;
   points: number;
 }>;
-
-const QUESTION_POINTS = 5;
 
 type QuizFile = Readonly<{
   questions: readonly Readonly<{
@@ -28,7 +27,7 @@ function toQuestion({ id, question, options, correctAnswer }: QuizFile['question
     prompt: question,
     options: options.map(({ text }) => text),
     correct: correctOption?.text ?? '',
-    points: QUESTION_POINTS,
+    points: questionsData.questionPoints,
   };
 }
 
@@ -36,10 +35,7 @@ export const questions: readonly Question[] = [...quizOne.questions, ...quizTwo.
 
 export const maximumScore = questions.reduce((total, question) => total + question.points, 0);
 
-export const sampleAnswers: Readonly<Record<number, string>> = {
-  1: 'Thiên Chúa',
-  2: 'Nadarét',
-};
+export const { sampleAnswers }: Readonly<{ sampleAnswers: Readonly<Record<number, string>> }> = questionsData;
 
 export const statusLabels = messages.status;
 

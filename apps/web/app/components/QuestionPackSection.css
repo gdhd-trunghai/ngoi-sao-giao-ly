@@ -1,0 +1,172 @@
+.pack-time,
+.pack-empty {
+  color: var(--color-muted);
+}
+
+.pack-head {
+  display: grid;
+  gap: var(--space-xxs);
+}
+
+.pack-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-sm);
+  font-size: var(--size-ui);
+}
+
+.pack-time span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.pack-time strong {
+  color: var(--color-ink);
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xxs);
+}
+
+@media (min-width: 48rem) {
+  .question-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+}
+
+.question-tile {
+  display: grid;
+  gap: var(--space-xxs);
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-xs);
+  border: var(--border-thin) solid var(--answer-surface, var(--color-neutral));
+  border-radius: var(--radius-xs);
+  background: var(--answer-surface, var(--color-paper));
+  box-shadow: 0 var(--border-thick) 0 var(--answer-edge, var(--color-neutral));
+  color: var(--answer-ink, var(--color-muted));
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.question-tile[data-status="locked"] {
+  --answer-surface: color-mix(in srgb, var(--color-neutral) 30%, var(--color-paper));
+  border: var(--border-thin) dashed var(--color-neutral);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .question-tile:is([data-status="correct"], [data-status="incorrect"]) {
+  --answer-surface: var(--tile-light-surface);
+  --answer-ink: var(--tile-light-ink);
+}
+
+:root[data-theme="dark"] .question-tile[data-status="correct"] {
+  --tile-light-surface: var(--color-correct-ink);
+  --tile-light-ink: var(--color-correct-surface);
+}
+
+:root[data-theme="dark"] .question-tile[data-status="incorrect"] {
+  --tile-light-surface: var(--color-incorrect-ink);
+  --tile-light-ink: var(--color-incorrect-surface);
+}
+
+:root[data-theme="dark"] .question-tile:is([data-status="correct"], [data-status="incorrect"]) :is(strong, .tile-status-icon) {
+  background: transparent;
+  color: var(--answer-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .question-tile:is([data-status="correct"], [data-status="incorrect"]) {
+    --answer-surface: var(--tile-light-surface);
+    --answer-ink: var(--tile-light-ink);
+  }
+
+  :root:not([data-theme="light"]) .question-tile[data-status="correct"] {
+    --tile-light-surface: var(--color-correct-ink);
+    --tile-light-ink: var(--color-correct-surface);
+  }
+
+  :root:not([data-theme="light"]) .question-tile[data-status="incorrect"] {
+    --tile-light-surface: var(--color-incorrect-ink);
+    --tile-light-ink: var(--color-incorrect-surface);
+  }
+
+  :root:not([data-theme="light"]) .question-tile:is([data-status="correct"], [data-status="incorrect"]) :is(strong, .tile-status-icon) {
+    background: transparent;
+    color: var(--answer-ink);
+  }
+}
+
+.question-tile[data-status="pending"] {
+  --answer-surface: color-mix(in srgb, var(--color-neutral) 55%, var(--color-paper));
+  --answer-edge: color-mix(in srgb, var(--color-muted) 40%, var(--color-neutral));
+}
+
+:root[data-theme="dark"] .question-tile[data-status="pending"] {
+  --answer-surface: var(--color-muted);
+  --answer-ink: var(--color-canvas);
+  --answer-edge: color-mix(in srgb, var(--color-muted) 65%, var(--color-canvas));
+}
+
+:root[data-theme="dark"] .question-tile[data-status="pending"] :is(strong, .tile-status-icon) {
+  background: transparent;
+  color: var(--answer-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .question-tile[data-status="pending"] {
+    --answer-surface: var(--color-muted);
+    --answer-ink: var(--color-canvas);
+    --answer-edge: color-mix(in srgb, var(--color-muted) 65%, var(--color-canvas));
+  }
+
+  :root:not([data-theme="light"]) .question-tile[data-status="pending"] :is(strong, .tile-status-icon) {
+    background: transparent;
+    color: var(--answer-ink);
+  }
+}
+
+.question-tile[data-status="locked"] strong {
+  color: var(--color-muted);
+}
+
+.question-tile strong {
+  color: var(--color-ink);
+  font-size: var(--space-sm);
+}
+
+@media (max-width: 47.99rem) {
+  .question-tile {
+    padding: var(--space-xxs);
+  }
+
+  .question-tile .tile-status-icon {
+    width: var(--box-status-icon);
+    min-height: var(--box-status-icon);
+  }
+
+  .question-tile strong {
+    font-size: var(--size-body);
+  }
+
+  .question-tile > span:last-child {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.pack-title-link {
+  color: inherit;
+  text-decoration-color: var(--color-neutral);
+}

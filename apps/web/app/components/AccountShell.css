@@ -1,0 +1,68 @@
+.page-account {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.account-intro {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-xs) var(--space-sm);
+  text-align: center;
+}
+
+.account-panel {
+  align-content: center;
+  width: min(100%, var(--width-narrow));
+  margin-inline: auto;
+}
+
+.account-intro p {
+  max-inline-size: 40ch;
+}
+
+@media (min-width: 48rem) {
+  .account-panel {
+      padding-block: var(--space-sm);
+    }
+
+  .page-account {
+      gap: var(--space-md);
+    }
+}
+
+@media (min-width: 48rem) {
+  .account-intro {
+      gap: var(--space-xs);
+      padding: var(--space-xl);
+    }
+
+  .account-intro .star-art {
+      display: grid;
+    }
+}
+
+@media (min-width: 80rem) {
+  .account-intro {
+      padding-block: var(--space-sm);
+    }
+
+  .page.page-account {
+      flex: 1;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      align-items: stretch;
+      gap: var(--space-md);
+    }
+
+  .page-account .account-intro {
+      align-content: center;
+      padding: var(--space-xxl) var(--space-xl);
+    }
+
+  .page-account .account-panel {
+      width: 100%;
+      margin-inline: 0;
+      padding: var(--space-xl) 0;
+    }
+}

@@ -1,3 +1,5 @@
+import './demo-layout.css';
+
 import { ClipboardList, Menu, Trophy, UserRound, X } from 'lucide-react';
 import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';

@@ -1,3 +1,5 @@
+import './QuestionMarkdown.css';
+
 import type { JSX } from 'react';
 import Markdown from 'react-markdown';
 

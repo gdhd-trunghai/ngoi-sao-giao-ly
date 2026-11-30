@@ -1,3 +1,5 @@
+import './PackQuestionCard.css';
+
 import { Check, Lock, X } from 'lucide-react';
 import type { JSX } from 'react';
 

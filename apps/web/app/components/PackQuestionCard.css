@@ -1,0 +1,61 @@
+.pack-question {
+  display: grid;
+  gap: var(--space-xxs);
+  padding: var(--space-xs);
+  border: var(--border-thin) solid var(--answer-edge, var(--color-neutral));
+  border-radius: var(--radius-xs);
+  background: var(--color-paper);
+  color: var(--answer-ink, var(--color-muted));
+}
+
+.pack-question[data-status="locked"] {
+  border-style: dashed;
+}
+
+.pack-question .tile-status-icon {
+  background: var(--answer-surface, var(--color-paper));
+}
+
+.pack-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xxs);
+}
+
+.pack-question-number {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-weight: 600;
+}
+
+.pack-question-points {
+  font-size: var(--size-ui);
+  font-weight: 600;
+}
+
+.pack-question-prompt {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.pack-question-answers {
+  display: grid;
+  gap: var(--space-3xs);
+  font-size: var(--size-ui);
+}
+
+.pack-question-answers div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-2xs);
+}
+
+.pack-question-answers dd {
+  font-weight: 600;
+}
+
+.pack-question > .button {
+  inline-size: fit-content;
+}

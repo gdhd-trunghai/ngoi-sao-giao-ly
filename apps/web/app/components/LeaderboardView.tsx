@@ -1,3 +1,5 @@
+import './LeaderboardView.css';
+
 import { Crown, Trophy } from 'lucide-react';
 import { type JSX, useState } from 'react';
 

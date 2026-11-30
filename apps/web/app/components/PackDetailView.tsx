@@ -1,3 +1,5 @@
+import './PackDetailView.css';
+
 import { CalendarCheck, CalendarDays, Check, Clock, Lock, type LucideIcon } from 'lucide-react';
 import type { JSX } from 'react';
 import { useParams } from 'react-router';

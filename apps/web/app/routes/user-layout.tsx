@@ -1,3 +1,5 @@
+import './user-layout.css';
+
 import { ClipboardCheck, LogOut, UserCog } from 'lucide-react';
 import { type JSX, useRef } from 'react';
 import { Outlet, useMatch } from 'react-router';

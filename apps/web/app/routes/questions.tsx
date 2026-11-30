@@ -1,3 +1,5 @@
+import './questions.css';
+
 import type { JSX } from 'react';
 
 import { QuestionPackSection } from '~/components/QuestionPackSection';

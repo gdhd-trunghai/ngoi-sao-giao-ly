@@ -1,3 +1,5 @@
+import './AccountShell.css';
+
 import type { JSX, ReactNode } from 'react';
 
 import { messages } from '~/i18n/messages';

@@ -1,3 +1,5 @@
+import './QuestionChoices.css';
+
 import type { FormEvent, JSX } from 'react';
 import { useState } from 'react';
 

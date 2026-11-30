@@ -1,3 +1,5 @@
+import './ThemeToggle.css';
+
 import { Moon, Sun } from 'lucide-react';
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';

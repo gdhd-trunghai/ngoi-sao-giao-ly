@@ -1,3 +1,5 @@
+import './ConfirmDialog.css';
+
 import type { JSX, ReactNode, Ref } from 'react';
 import { useId } from 'react';
 

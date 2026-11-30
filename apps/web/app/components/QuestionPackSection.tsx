@@ -1,3 +1,5 @@
+import './QuestionPackSection.css';
+
 import { CalendarCheck, CalendarDays, Check, Clock, Lock, X } from 'lucide-react';
 import type { JSX, RefObject } from 'react';
 import { useRef } from 'react';

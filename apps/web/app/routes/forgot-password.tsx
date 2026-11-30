@@ -14,7 +14,7 @@ export default function ForgotPassword(): JSX.Element {
 
   function continuePasswordReset(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void navigate('/tai-khoan/quen-mat-khau/da-gui');
+    void navigate('/xac-thuc/quen-mat-khau/da-gui');
   }
 
   return (

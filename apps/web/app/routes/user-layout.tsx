@@ -18,7 +18,7 @@ export default function UserLayout(): JSX.Element {
   function signOut() {
     confirmRef.current?.close();
     demo.signOut();
-    void navigate('/');
+    void navigate('/xac-thuc/dang-nhap');
   }
 
   return (

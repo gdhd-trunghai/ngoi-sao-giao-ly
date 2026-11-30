@@ -61,13 +61,13 @@ function SiteHeader({ fullName, isGuest }: Readonly<{ fullName: string; isGuest:
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <TransitionLink className="brand" to={isGuest ? '/' : '/ngoi-sao-giao-ly'}>
+        <TransitionLink className="brand" to={isGuest ? '/xac-thuc/dang-nhap' : '/ngoi-sao-giao-ly'}>
           <img className="brand-mark" src="/GDHD.svg" alt="" aria-hidden="true" />
           <span>{messages.appName}</span>
         </TransitionLink>
         {isGuest ? (
           <nav className="site-nav" aria-label={messages.layout.mainNavigation}>
-            <TransitionNavLink to="/tai-khoan/dang-ky">{messages.common.signUp}</TransitionNavLink>
+            <TransitionNavLink to="/xac-thuc/dang-ky">{messages.common.signUp}</TransitionNavLink>
           </nav>
         ) : (
           <>
@@ -164,7 +164,7 @@ export default function DemoLayout(): JSX.Element {
   };
 
   const pagePath = pathname.replace(/\/$/, '') || '/';
-  const isGuest = pagePath === '/' || pagePath.startsWith('/tai-khoan/');
+  const isGuest = pagePath.startsWith('/xac-thuc/');
 
   return (
     <>

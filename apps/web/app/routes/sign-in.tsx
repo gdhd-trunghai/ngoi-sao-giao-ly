@@ -14,9 +14,9 @@ export default function SignIn(): JSX.Element {
       preview={preview}
       footer={(
         <>
-          <p className="account-switch"><TransitionLink to="/tai-khoan/quen-mat-khau">{messages.account.forgotPasswordLink}</TransitionLink></p>
+          <p className="account-switch"><TransitionLink to="/xac-thuc/quen-mat-khau">{messages.account.forgotPasswordLink}</TransitionLink></p>
           <p className="account-switch">
-            {messages.account.noAccount} <TransitionLink to="/tai-khoan/dang-ky">{messages.account.signUp}</TransitionLink>
+            {messages.account.noAccount} <TransitionLink to="/xac-thuc/dang-ky">{messages.account.signUp}</TransitionLink>
           </p>
         </>
       )}

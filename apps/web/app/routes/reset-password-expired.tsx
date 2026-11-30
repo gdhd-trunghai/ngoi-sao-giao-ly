@@ -8,7 +8,7 @@ export default function ResetPasswordExpired(): JSX.Element {
   return (
     <AccountShell title={messages.resetPassword.title}>
       <p className="feedback" role="alert">{messages.resetPassword.expired}</p>
-      <TransitionLink className="button button-primary" to="/tai-khoan/quen-mat-khau">{messages.resetPassword.retry}</TransitionLink>
+      <TransitionLink className="button button-primary" to="/xac-thuc/quen-mat-khau">{messages.resetPassword.retry}</TransitionLink>
     </AccountShell>
   );
 }

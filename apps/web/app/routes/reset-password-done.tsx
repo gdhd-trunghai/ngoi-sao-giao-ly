@@ -7,7 +7,7 @@ import { messages } from '~/i18n/messages';
 export default function ResetPasswordDone(): JSX.Element {
   return (
     <AccountShell title={messages.resetPassword.doneTitle}>
-      <TransitionLink className="button button-primary" to="/">{messages.common.signIn}</TransitionLink>
+      <TransitionLink className="button button-primary" to="/xac-thuc/dang-nhap">{messages.common.signIn}</TransitionLink>
     </AccountShell>
   );
 }

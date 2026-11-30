@@ -27,7 +27,7 @@ export default function ResetPassword(): JSX.Element {
       setSubmitError(resetPasswordFeedback['mat-khau-khong-khop']);
       return;
     }
-    void navigate('/tai-khoan/dat-lai-mat-khau/thanh-cong');
+    void navigate('/xac-thuc/dat-lai-mat-khau/thanh-cong');
   }
 
   return (

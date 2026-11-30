@@ -14,7 +14,7 @@ export default function SignUp(): JSX.Element {
       preview={preview}
       footer={(
         <p className="account-switch">
-          {messages.account.haveAccount} <TransitionLink to="/">{messages.account.signIn}</TransitionLink>
+          {messages.account.haveAccount} <TransitionLink to="/xac-thuc/dang-nhap">{messages.account.signIn}</TransitionLink>
         </p>
       )}
     />

@@ -76,16 +76,3 @@
   margin-inline: auto;
   padding-block: var(--space-sm);
 }
-
-.question-modal-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--box-control);
-  block-size: var(--box-control);
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}

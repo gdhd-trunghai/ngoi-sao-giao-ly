@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add weekly and monthly activity calendars with group programs and same-day self check-in in the web demo.
 - Add a dark theme that starts from the system setting, with a footer button to switch between light and dark.
 - Give the web app a paper-inspired theme with brighter quiz states and Vietnamese-friendly typography.
 - Use a consistent scale effect when hovering over web controls.

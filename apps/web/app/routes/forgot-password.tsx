@@ -2,6 +2,7 @@ import type { FormEvent, JSX } from 'react';
 import { useParams } from 'react-router';
 
 import { AccountShell } from '~/components/AccountShell';
+import { TextField } from '~/components/Field';
 import { RememberedPassword } from '~/components/RememberedPassword';
 import { useTransitionNavigate } from '~/components/TransitionLink';
 import { findPreviewFeedback } from '~/demo/findPreviewFeedback';
@@ -21,10 +22,8 @@ export default function ForgotPassword(): JSX.Element {
     <AccountShell title={messages.forgotPassword.title}>
       {error && <p className="feedback" role="alert">{error}</p>}
       <form className="flow" onSubmit={continuePasswordReset}>
-        <label className="field">
-          {messages.common.email}
-          <input type="email" autoComplete="email" placeholder={messages.common.emailPlaceholder} required />
-        </label>
+        <TextField label={messages.common.email} type="email" autoComplete="email"
+          placeholder={messages.common.emailPlaceholder} required />
         <button className="button button-primary" type="submit">{messages.forgotPassword.continue}</button>
       </form>
       <RememberedPassword />

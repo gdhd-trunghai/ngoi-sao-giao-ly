@@ -1,0 +1,71 @@
+.dialog {
+  width: calc(100% - 2 * var(--space-xs));
+  margin: auto;
+  padding: var(--space-sm);
+  gap: var(--space-xs);
+  max-block-size: calc(100dvh - 2 * var(--mobile-gutter));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--border-thin) solid var(--color-neutral);
+  border-radius: var(--radius-xs);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.dialog-sm {
+  max-inline-size: var(--width-popover);
+}
+
+.dialog-md {
+  max-inline-size: var(--width-dialog);
+}
+
+.dialog-lg {
+  max-inline-size: var(--width-content);
+}
+
+.dialog[open] {
+  display: grid;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+}
+
+.dialog::backdrop {
+  background: var(--color-paper-shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog,
+  .dialog::backdrop {
+    transition:
+      opacity 180ms ease-out,
+      translate 180ms ease-out,
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  .dialog:not([open]),
+  .dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  .dialog:not([open]) {
+    translate: 0 var(--space-2xs);
+  }
+
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .dialog[open] {
+      translate: 0 var(--space-2xs);
+    }
+  }
+}

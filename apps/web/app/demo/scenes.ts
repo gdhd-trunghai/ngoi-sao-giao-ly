@@ -1,3 +1,4 @@
+import { activityMessages } from '../activities/activityMessages';
 import { messages } from '../i18n/messages';
 
 export const publishedExample = { name: messages.publishedExampleName, score: 25 } as const;
@@ -30,6 +31,10 @@ export const demoScenes = [
     pages: [
       { label: messages.scenes.quiz.pages.questionList, path: '/ngoi-sao-giao-ly' },
     ],
+  },
+  {
+    label: activityMessages.title,
+    pages: [{ label: activityMessages.title, path: '/lich-hoat-dong' }],
   },
   {
     label: messages.scenes.results.title,

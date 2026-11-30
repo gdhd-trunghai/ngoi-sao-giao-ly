@@ -4,7 +4,7 @@ import { ClipboardCheck, LogOut, UserCog } from 'lucide-react';
 import { type JSX, useRef } from 'react';
 import { Outlet, useMatch } from 'react-router';
 
-import { ConfirmDialog } from '~/components/ConfirmDialog';
+import { Dialog } from '~/components/Dialog';
 import { TransitionLink, TransitionNavLink, useTransitionNavigate } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import { messages } from '~/i18n/messages';
@@ -41,7 +41,7 @@ export default function UserLayout(): JSX.Element {
         <div className="user-content">
           <Outlet context={demo} />
         </div>
-        <ConfirmDialog
+        <Dialog
           ref={confirmRef}
           title={messages.user.signOutTitle}
           actions={(
@@ -52,7 +52,7 @@ export default function UserLayout(): JSX.Element {
           )}
         >
           <p>{messages.user.signOutConfirm}</p>
-        </ConfirmDialog>
+        </Dialog>
       </div>
     </main>
   );

@@ -1,0 +1,37 @@
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--box-control);
+  block-size: var(--box-control);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: inherit;
+}
+
+.icon-button:not(:disabled) {
+  cursor: pointer;
+}
+
+.icon-button:disabled {
+  color: var(--color-muted);
+  opacity: 0.55;
+}
+
+.icon-button svg {
+  inline-size: var(--box-icon);
+  block-size: var(--box-icon);
+}
+
+.icon-button[data-variant='primary'] {
+  background: var(--color-primary);
+  box-shadow: 0 var(--border-thick) 0 var(--color-primary-ink);
+  color: var(--color-on-primary);
+}
+
+.icon-button[data-variant='primary']:disabled {
+  opacity: 0.7;
+  box-shadow: none;
+}

@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import type { JSX } from 'react';
 import { useEffect, useRef } from 'react';
 
+import { IconButton } from '~/components/IconButton';
 import type { DemoContext } from '~/demo/DemoContext';
 import { questions } from '~/demo/questions';
 import { messages } from '~/i18n/messages';
@@ -53,14 +54,7 @@ export function QuestionModal({ number, answers, submitAnswer, onOpenQuestion, o
       <div className="question-modal-body">
         <div className="question-toolbar">
           <p className="question-position">{position}</p>
-          <button
-            className="question-modal-close"
-            type="button"
-            aria-label={messages.question.close}
-            onClick={requestClose}
-          >
-            <X aria-hidden="true" />
-          </button>
+          <IconButton icon={X} label={messages.question.close} onClick={requestClose} />
         </div>
         <div className="question-prompt">
           <QuestionMarkdown>{question.prompt}</QuestionMarkdown>

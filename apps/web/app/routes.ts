@@ -15,6 +15,7 @@ export default [
     ]),
     layout('routes/site-layout.tsx', [
       route('ngoi-sao-giao-ly', 'routes/questions.tsx'),
+      route('lich-hoat-dong', 'routes/activities.tsx'),
       route('ket-qua', 'routes/result.tsx'),
       route('ket-qua/:packId', 'routes/pack-detail.tsx'),
       route('nguoi-dung', 'routes/user-layout.tsx', [

@@ -4,7 +4,7 @@ import { CalendarCheck, CalendarDays, Check, Clock, Lock, X } from 'lucide-react
 import type { JSX, RefObject } from 'react';
 import { useRef } from 'react';
 
-import { ConfirmDialog } from '~/components/ConfirmDialog';
+import { Dialog } from '~/components/Dialog';
 import { TransitionLink } from '~/components/TransitionLink';
 import { formatPackTime, formatRemaining, type QuestionPack, toCountdown } from '~/demo/packs';
 import { type PackSummary, summarizePack } from '~/demo/packSummary';
@@ -168,7 +168,7 @@ function LockedPackDialog({ pack, now, dialogRef }: Readonly<{
   ] as const;
 
   return (
-    <ConfirmDialog
+    <Dialog
       ref={dialogRef}
       title={messages.quizGrid.lockedTitle}
       actions={(
@@ -186,6 +186,6 @@ function LockedPackDialog({ pack, now, dialogRef }: Readonly<{
           </div>
         ))}
       </div>
-    </ConfirmDialog>
+    </Dialog>
   );
 }

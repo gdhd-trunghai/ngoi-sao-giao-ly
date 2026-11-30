@@ -89,15 +89,15 @@
     :where(.tile, .button):hover { scale: 1.02; }
   }
 
-  /* Sao chép nguyên từ .confirm-dialog trong app.css (bản thật dùng chung class, không thêm CSS dialog) */
-  .confirm-dialog { width: min(24rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; gap: 1rem; border: 1px solid var(--neutral); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
-  .confirm-dialog[open] { display: grid; }
-  .confirm-dialog::backdrop { background: var(--shadow); }
+  /* Sao chép nguyên từ .dialog trong app.css (bản thật dùng chung class, không thêm CSS dialog) */
+  .dialog { width: min(24rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; gap: 1rem; border: 1px solid var(--neutral); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+  .dialog[open] { display: grid; }
+  .dialog::backdrop { background: var(--shadow); }
   /* Khoá cuộn trang khi có dialog mở; scrollbar-gutter giữ bố cục không bị nhảy */
   html { scrollbar-gutter: stable; }
   body:has(dialog[open]) { overflow: hidden; }
-  .confirm-dialog h2 { font-size: 1.5rem; }
-  .confirm-dialog p { color: var(--muted); }
+  .dialog h2 { font-size: 1.5rem; }
+  .dialog p { color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 
   /* Phần duy nhất thêm mới: khối đồng hồ đếm ngược */
@@ -191,7 +191,7 @@
 </main>
 
 <!-- Hộp thoại khi bấm câu hỏi của gói chưa mở -->
-<dialog id="locked-dialog" class="confirm-dialog" aria-labelledby="dlg-title">
+<dialog id="locked-dialog" class="dialog" aria-labelledby="dlg-title">
   <h2 id="dlg-title">Chưa đến giờ làm bài</h2>
   <p>Gói 2 – Các bí tích sẽ mở lúc <strong id="dlg-start">08:00, 04/12/2026</strong>. Bạn quay lại khi đồng hồ về 0 nhé!</p>
   <div class="countdown" role="timer" aria-label="Thời gian còn lại đến khi mở gói">

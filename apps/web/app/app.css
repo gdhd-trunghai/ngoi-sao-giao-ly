@@ -181,7 +181,7 @@ a {
     }
 }
 
-:where(a, button, input):focus-visible {
+:where(a, button, input, textarea):focus-visible {
   outline: var(--border-medium) solid var(--color-focus);
   outline-offset: var(--border-thick);
 }
@@ -336,7 +336,7 @@ a {
   font-weight: 400;
 }
 
-.field input {
+.field :is(input:not([type='checkbox']), textarea) {
   width: 100%;
   min-height: var(--box-control);
   padding: var(--space-xxs) var(--space-xs);

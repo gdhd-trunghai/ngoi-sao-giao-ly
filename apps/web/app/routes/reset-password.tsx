@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 
 import { AccountShell } from '~/components/AccountShell';
+import { TextField } from '~/components/Field';
 import { useTransitionNavigate } from '~/components/TransitionLink';
 import { findPreviewFeedback } from '~/demo/findPreviewFeedback';
 import { messages } from '~/i18n/messages';
@@ -35,14 +36,10 @@ export default function ResetPassword(): JSX.Element {
       <p>{messages.resetPassword.choosePassword(passwordMinLength)}</p>
       {error && <p className="feedback" role="alert">{error}</p>}
       <form className="flow" onSubmit={resetPassword}>
-        <label className="field">
-          {messages.resetPassword.newPassword}
-          <input name="password" type="password" autoComplete="new-password" minLength={passwordMinLength} required />
-        </label>
-        <label className="field">
-          {messages.resetPassword.confirmPassword}
-          <input name="confirm" type="password" autoComplete="new-password" minLength={passwordMinLength} required />
-        </label>
+        <TextField label={messages.resetPassword.newPassword} name="password" type="password"
+          autoComplete="new-password" minLength={passwordMinLength} required />
+        <TextField label={messages.resetPassword.confirmPassword} name="confirm" type="password"
+          autoComplete="new-password" minLength={passwordMinLength} required />
         <button className="button button-primary" type="submit">{messages.resetPassword.submit}</button>
       </form>
     </AccountShell>

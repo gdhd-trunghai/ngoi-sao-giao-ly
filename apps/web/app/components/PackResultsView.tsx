@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 
+import { EmptyState } from '~/components/EmptyState';
 import { phaseBadge } from '~/components/PackDetailView';
 import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
@@ -32,10 +33,9 @@ export function PackResultsView(): JSX.Element {
       <h1 id="pack-results-heading">{messages.packResults.title}</h1>
       <div>
         {packs.length === 0 ? (
-          <div className="empty-state flow">
-            <h2>{messages.packResults.emptyTitle}</h2>
+          <EmptyState title={messages.packResults.emptyTitle}>
             <p>{messages.packResults.emptyDescription}</p>
-          </div>
+          </EmptyState>
         ) : (
           packs.map((pack) => (
             <PackResultCard key={pack.id} pack={pack} summary={summarizePack(pack, answers)} now={now} />

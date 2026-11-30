@@ -1,0 +1,24 @@
+.card {
+  --card-edge: var(--color-neutral);
+
+  padding: var(--space-xs);
+  border: var(--border-thin) solid var(--card-edge);
+  border-radius: var(--radius-xs);
+  background: var(--color-paper);
+}
+
+.card[data-raised] {
+  box-shadow: var(--shadow-paper);
+}
+
+.card[data-tone='primary'] {
+  --card-edge: var(--color-primary);
+}
+
+.card[data-tone='correct'] {
+  --card-edge: var(--color-correct-edge);
+}
+
+.card[data-tone='incorrect'] {
+  --card-edge: var(--color-incorrect-edge);
+}

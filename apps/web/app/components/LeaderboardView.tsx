@@ -3,6 +3,8 @@ import './LeaderboardView.css';
 import { Crown, Trophy } from 'lucide-react';
 import { type JSX, useState } from 'react';
 
+import { EmptyState } from '~/components/EmptyState';
+import { SectionHeading } from '~/components/SectionHeading';
 import { TransitionLink } from '~/components/TransitionLink';
 import { useDemo } from '~/demo/DemoContext';
 import {
@@ -61,14 +63,12 @@ export function LeaderboardView({ results, joinedOverride }: Readonly<{
     return (
       <main>
         <div className="page page-narrow leaderboard-page">
-          <div className="section-heading">
-            <h1>{messages.leaderboard.title}</h1>
+          <SectionHeading title={messages.leaderboard.title}>
             <p>{messages.leaderboard.description}</p>
-          </div>
-          <section className="empty-state flow">
-            <h2>{messages.leaderboard.emptyTitle}</h2>
+          </SectionHeading>
+          <EmptyState title={messages.leaderboard.emptyTitle}>
             <TransitionLink to="/ngoi-sao-giao-ly">{messages.common.backToQuestionList}</TransitionLink>
-          </section>
+          </EmptyState>
         </div>
       </main>
     );

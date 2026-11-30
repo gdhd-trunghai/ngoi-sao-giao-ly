@@ -1,0 +1,191 @@
+[
+  {
+    "id": "schedule-2026-11-08",
+    "day": "2026-11-08",
+    "title": "Sinh hoạt định kỳ",
+    "startTime": "08:00",
+    "endTime": "10:30",
+    "lunarDay": "30/09",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Lộc"], "content": ""},
+      "children": {"leads": ["Hoà"], "content": "Môn đệ đầu tiên"},
+      "juniors": {"leads": ["Linh"], "content": "Chủ đề: Giáo sử\nLịch sử đạo Cao Đài - Thời kỳ khai đạo 1"},
+      "youth": {"leads": ["Tùng"], "content": "Hoạt động: Giáo lý\nTìm hiểu Vũ trụ quan của Đạo Cao Đài"}
+    }
+  },
+  {
+    "id": "schedule-2026-11-15",
+    "day": "2026-11-15",
+    "title": "Sinh hoạt định kỳ",
+    "startTime": "08:00",
+    "endTime": "10:30",
+    "lunarDay": "07/10",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Hường"], "content": ""},
+      "children": {"leads": ["Nguyên"], "content": "Ôn tập 12 bài năm thứ nhất"},
+      "juniors": {"leads": ["Thi"], "content": "Chủ đề: Giáo sử\nLịch sử đạo Cao Đài - Thời kỳ khai đạo 2"},
+      "youth": {"leads": [], "content": "Hoạt động: Tự trị"}
+    }
+  },
+  {
+    "id": "schedule-2026-11-22",
+    "day": "2026-11-22",
+    "title": "Kỷ niệm khai Đạo",
+    "startTime": "07:00",
+    "endTime": "10:00",
+    "lunarDay": "14/10",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Hưng"], "content": "Cúng cầu nguyện"},
+      "children": {"leads": ["Nguyên"], "content": "Bài Lễ Khai minh Đại Đạo và Ôn tập các bài 13, 14, 16, 21, 22"},
+      "juniors": {"leads": ["Lộc"], "content": "Chủ đề: Giáo luận\nÝ nghĩa ngày kỷ niệm Khai minh Đại Đạo"},
+      "youth": {"leads": [], "content": "Hoạt động: Giao Lưu\nTrung Thành"}
+    }
+  },
+  {
+    "id": "schedule-2026-11-29",
+    "day": "2026-11-29",
+    "title": "Họp giao ban",
+    "startTime": "19:30",
+    "endTime": "21:00",
+    "lunarDay": "21/10",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Tùng"], "content": ""},
+      "children": {"leads": ["Hạnh"], "content": "Ôn tập các bài 23, 24, 27, 34, 40, 44, 51"},
+      "juniors": {"leads": ["Linh"], "content": "Chủ đề: Kỹ năng\nLịch sử đạo Cao Đài - Thời kỳ khai đạo 3"},
+      "youth": {"leads": [], "content": "Hoạt động: Ôn tập"}
+    }
+  },
+  {
+    "id": "schedule-2026-12-06",
+    "day": "2026-12-06",
+    "title": "Kỷ niệm thành lập Thanh Đoàn Thanh Long",
+    "startTime": "08:00",
+    "endTime": "11:30",
+    "lunarDay": "28/10",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Linh"], "content": "Ngày thành lập Thanh Đoàn Thanh Long: 06/12/2017 (10/11 âm lịch).\nBài hát: Ôn bài hát"},
+      "children": {"leads": ["Hoà"], "content": "Ôn tập các bài kỹ năng: \nĐội hình chữ U\nTư thế quay trái, phải, đằng sau\nDi chuyển tiến, lùi, sang trái, phải\nMorse 8 chữ cơ bản (E, I, S, H, T, M, O, CH)\nChâm ngôn đồng nhi và đoàn phục của em"},
+      "juniors": {"leads": ["Thi"], "content": "Chủ đề: Kỹ năng\nMật thư (kết hợp kiến thức giáo sử khai đạo)"},
+      "youth": {"leads": [], "content": "Hoạt động: Hoạt động sinh nhật Thanh Đoàn"}
+    }
+  },
+  {
+    "id": "schedule-2026-12-13",
+    "day": "2026-12-13",
+    "title": "Cúng cầu nguyện",
+    "startTime": "06:00",
+    "endTime": "07:30",
+    "lunarDay": "05/11",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Nguyên"], "content": ""},
+      "juniors": {"leads": ["Lộc"], "content": "Chủ đề: Giáo luận\nKhái quát 3 thời kỳ phổ độ"},
+      "youth": {"leads": [], "content": "Hoạt động: Thảo luận nhóm\nTinh Thần Tam Giáo Đồng Nguyên: Sống Bình Đẳng Và Tôn Trọng Sự Khác Biệt"}
+    }
+  },
+  {
+    "id": "schedule-2026-12-20",
+    "day": "2026-12-20",
+    "title": "Mừng Chúa giáng sinh",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "lunarDay": "12/11",
+    "attendance": true,
+    "program": {
+      "all": {"leads": [], "content": ""}
+    }
+  },
+  {
+    "id": "schedule-2026-12-27",
+    "day": "2026-12-27",
+    "title": "Họp giao ban",
+    "startTime": "19:30",
+    "endTime": "21:00",
+    "lunarDay": "19/11",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Thi"], "content": ""},
+      "children": {"leads": ["Hường"], "content": ""},
+      "juniors": {"leads": ["Linh"], "content": "Chủ đề: Sinh hoạt tự trị\nRung động và tình bạn khác giới"},
+      "youth": {"leads": [], "content": "Hoạt động: Kỹ năng"}
+    }
+  },
+  {
+    "id": "schedule-2027-01-03",
+    "day": "2027-01-03",
+    "title": "Sinh nhật quý1(2027)",
+    "startTime": "08:00",
+    "endTime": "11:00",
+    "lunarDay": "26/11",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Lộc"], "content": ""},
+      "children": {"leads": ["Nguyên"], "content": ""},
+      "juniors": {"leads": ["Lộc"], "content": "Chủ đề: Kinh lễ\nKinh đi ngủ - Kinh thức dậy"},
+      "youth": {"leads": ["Tùng"], "content": "Hoạt động: Giáo lý\nTiểu sử và con đường hành đạo của Đức Bảo Pháp Chơn Quân Thanh Long Lương Vĩnh Thuật"}
+    }
+  },
+  {
+    "id": "schedule-2027-01-10",
+    "day": "2027-01-10",
+    "title": "Sinh hoạt định kỳ",
+    "startTime": "08:00",
+    "endTime": "10:30",
+    "lunarDay": "03/12",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Hường"], "content": ""},
+      "children": {"leads": ["Hạnh"], "content": ""},
+      "juniors": {"leads": ["Thi"], "content": "Chủ đề: Giáo luật\nThế luật: Điều thứ ba"},
+      "youth": {"leads": [], "content": "Hoạt động: Tự trị"}
+    }
+  },
+  {
+    "id": "schedule-2027-01-17",
+    "day": "2027-01-17",
+    "title": "Cúng cầu nguyện",
+    "startTime": "06:00",
+    "endTime": "07:30",
+    "lunarDay": "10/12",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Hưng"], "content": ""},
+      "children": {"leads": ["Hoà"], "content": ""},
+      "juniors": {"leads": ["Linh"], "content": "Chủ đề: Giáo luật\nThế luật: Điều thứ ba"},
+      "youth": {"leads": [], "content": "Hoạt động: Giao Lưu\nTrung Bửu"}
+    }
+  },
+  {
+    "id": "schedule-2027-01-24",
+    "day": "2027-01-24",
+    "title": "Họp giao ban",
+    "startTime": "19:30",
+    "endTime": "21:00",
+    "lunarDay": "17/12",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Tùng"], "content": ""},
+      "children": {"leads": ["Hường"], "content": ""},
+      "juniors": {"leads": ["Thi"], "content": "Chủ đề: Giáo sử\nÔn tập toàn bộ giáo sử trong kế hoạch\nPhụ tá: Lộc"},
+      "youth": {"leads": [], "content": "Hoạt động: Ôn tập"}
+    }
+  },
+  {
+    "id": "schedule-2027-01-31",
+    "day": "2027-01-31",
+    "title": "Hoạt động chuẩn bị tết Nguyên Đán",
+    "startTime": "08:00",
+    "endTime": "16:00",
+    "lunarDay": "24/12",
+    "attendance": true,
+    "program": {
+      "all": {"leads": ["Linh"], "content": ""},
+      "juniors": {"leads": ["Lộc"], "content": "Chủ đề: Tu dưỡng sống đạo\nTuân thủ nội quy"}
+    }
+  }
+]

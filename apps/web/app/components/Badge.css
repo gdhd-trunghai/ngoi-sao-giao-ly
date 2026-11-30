@@ -1,0 +1,34 @@
+.badge {
+  --badge-surface: color-mix(in srgb, var(--color-primary) 22%, var(--color-paper));
+  --badge-ink: var(--color-primary-ink);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-4xs) var(--space-2xs);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
+  background: var(--badge-surface);
+  color: var(--badge-ink);
+  font-size: var(--size-caption);
+  font-weight: 600;
+}
+
+.badge[data-tone='neutral'] {
+  --badge-surface: color-mix(in srgb, var(--color-neutral) 55%, var(--color-paper));
+  --badge-ink: var(--color-ink);
+}
+
+.badge[data-tone='celebration'] {
+  --badge-surface: var(--color-celebration);
+  --badge-ink: var(--color-celebration-ink);
+}
+
+.badge[data-tone='correct'] {
+  --badge-surface: var(--color-correct-surface);
+  --badge-ink: var(--color-correct-ink);
+}
+
+.badge[data-tone='incorrect'] {
+  --badge-surface: var(--color-incorrect-surface);
+  --badge-ink: var(--color-incorrect-ink);
+}

@@ -1,0 +1,21 @@
+.tabs {
+  display: flex;
+  gap: var(--space-xs);
+  border-block-end: var(--border-thin) solid var(--color-neutral);
+}
+
+.tab {
+  min-block-size: var(--box-control-lg);
+  margin-block-end: calc(-1 * var(--border-thin));
+  padding-inline: var(--space-xxs);
+  border-block-end: var(--border-thick) solid transparent;
+  color: var(--color-muted);
+  font-size: var(--size-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-block-end-color: var(--color-primary);
+  color: var(--color-primary-ink);
+}
